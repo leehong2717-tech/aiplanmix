@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../upgrade.css">
 <script defer src="../logos.js"></script>
 <script defer src="./app.js"></script>
+<script defer src="./advisor-i18n.js"></script>
 <script defer src="./advisor.js"></script>
 <script defer src="./savings.js"></script>
 <link rel="canonical" href="https://aiplanmix.app/zh-cn/">
@@ -39,7 +40,7 @@
 
 <div class="mobile-summary"><div class="mobile-summary-values" aria-live="polite" aria-atomic="true"><span>每月 <strong id="mobileMonthly"></strong></span><span>每年 <strong id="mobileAnnual"></strong></span><span id="mobileCount"></span></div><a class="btn" id="mobileDetails" href="#result">详情</a></div>
 </div>
-<section id="advisorView" hidden><div class="hero"><div class="eyebrow">AI 方案推荐</div><h1>寻找适合自己的<br><span>AI 订阅方案</span></h1><p>根据用途、使用频率和预算推荐组合。</p></div><div class="panel advisor"><div id="advisorBody" aria-live="polite"></div></div></section>
+<section id="advisorView" hidden><div class="hero"><div class="eyebrow">AI · OTT 套餐推荐</div><h1>AI 还是 OTT，<br><span>该选哪个？</span></h1><p>先选择 AI 服务还是 OTT·会员，再按用途和预算给出组合建议。</p></div><div class="panel advisor"><div id="advisorBody" aria-live="polite"></div></div></section>
 <dialog id="shareDialog" aria-labelledby="shareTitle"><div class="head"><h2 id="shareTitle">分享计算结果</h2><form method="dialog"><button class="btn" aria-label="关闭分享窗口">关闭</button></form></div><canvas id="sharePreview" class="share-preview" width="1000" height="470" role="img" aria-label="AI 订阅分享卡片预览"></canvas><div class="advisor-controls"><button class="btn" type="button" id="copyShareImage">复制图片</button><a class="btn" id="shareX" target="_blank" rel="noopener">打开 X 发帖窗口 ↗</a><button class="btn" type="button" id="saveShareImage">保存图片</button><button class="btn" type="button" id="copy">复制结果和链接</button></div><p class="quiet">复制图片，然后在 X 发帖窗口中按 Ctrl+V 或 ⌘V 粘贴。</p><div class="quiet" id="shareStatus" role="status"></div></dialog>
 <dialog id="saveDialog" class="save-dialog" aria-labelledby="saveTitle"><div class="head"><h2 id="saveTitle">节省订阅费用</h2><form method="dialog"><button class="btn" autofocus>关闭</button></form></div><div id="saveBody"></div></dialog>
 <dialog id="resetCalculatorDialog" class="exclude-dialog" aria-labelledby="resetCalculatorTitle" aria-describedby="resetCalculatorMessage"><h2 id="resetCalculatorTitle">要重置计算吗？</h2><p id="resetCalculatorMessage">清除所有已选方案和手动输入的金额吗？</p><form method="dialog" class="advisor-controls"><button class="btn" value="cancel" autofocus>取消</button><button class="btn exclude-confirm" value="reset">重置</button></form></dialog>

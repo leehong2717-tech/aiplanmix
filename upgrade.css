@@ -245,3 +245,30 @@ button:disabled{opacity:.55;cursor:default}
 .preset-chip.is-hidden{display:none}
 .plan-pick{max-width:100%;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .name{min-width:0}
+
+/* ---- 요금제 추천: 분기(AI / OTT / 둘 다) + 진행 바 ------------------------------ */
+.advisor-progress{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.advisor-progress-track{flex:1;height:6px;border-radius:99px;background:var(--card-3);border:1px solid var(--line);overflow:hidden}
+.advisor-progress-bar{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#332dcc,#4a40db);transition:width .25s ease}
+[data-theme="dark"] .advisor-progress-bar{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.advisor-step-label{flex:none;font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.choices-stack{grid-template-columns:1fr}
+.choice{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.choice-label{font-weight:800}
+.choice-desc{color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.45}
+.choice[aria-pressed="true"] .choice-desc{color:var(--blue)}
+.branch-choices .choice{padding:13px 15px}
+.budget-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.advice-kind{display:inline-block;margin-left:6px;font-size:13px;vertical-align:middle}
+.advice-lines{min-width:0}
+.advice-lines h3{margin:0 0 6px}
+.advice-lines .quiet{margin:0 0 3px;font-size:12.5px;line-height:1.5}
+.saving-tips{background:var(--card-2)}
+.tip-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.tip-item{font-size:13px;line-height:1.55;color:var(--muted)}
+.tip-item strong{display:flex;align-items:flex-start;gap:8px;font-weight:600;color:var(--navy)}
+.tip-item .bundle-tag{flex:none;margin-top:1px;background:var(--pill);color:var(--blue);border:1px solid var(--pill-border)}
+.tip-item .bundle-tag.is-save{background:#d9f7ea;color:#0b5c3f;border-color:#9be4c5}
+[data-theme="dark"] .tip-item .bundle-tag{border-color:var(--pill-border)}
+[data-theme="dark"] .tip-item .bundle-tag.is-save{background:#10382a;color:#7fe6b8;border-color:#1e5c46}
+@media(max-width:600px){.advice-summary{flex-wrap:wrap}.budget-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}

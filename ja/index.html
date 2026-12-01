@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../upgrade.css">
 <script defer src="../logos.js"></script>
 <script defer src="./app.js"></script>
+<script defer src="./advisor-i18n.js"></script>
 <script defer src="./advisor.js"></script>
 <script defer src="./savings.js"></script>
 <link rel="canonical" href="https://aiplanmix.app/ja/">
@@ -39,7 +40,7 @@
 
 <div class="mobile-summary"><div class="mobile-summary-values" aria-live="polite" aria-atomic="true"><span>月額<strong id="mobileMonthly"></strong></span><span>年間<strong id="mobileAnnual"></strong></span><span id="mobileCount"></span></div><a class="btn" id="mobileDetails" href="#result">詳細</a></div>
 </div>
-<section id="advisorView" hidden><div class="hero"><div class="eyebrow">AI プラン診断</div><h1>自分に合う<br><span>AIプランを探す</span></h1><p>用途・利用頻度・予算に合う組み合わせを提案します。</p></div><div class="panel advisor"><div id="advisorBody" aria-live="polite"></div></div></section>
+<section id="advisorView" hidden><div class="hero"><div class="eyebrow">AI・OTT プラン診断</div><h1>AIもOTTも<br><span>どれを選ぶ？</span></h1><p>AIサービスかOTT・メンバーシップかを先に選ぶと、用途と予算に合う組み合わせを提案します。</p></div><div class="panel advisor"><div id="advisorBody" aria-live="polite"></div></div></section>
 <dialog id="shareDialog" aria-labelledby="shareTitle"><div class="head"><h2 id="shareTitle">計算結果を共有</h2><form method="dialog"><button class="btn" aria-label="共有メニューを閉じる">閉じる</button></form></div><canvas id="sharePreview" class="share-preview" width="1000" height="470" role="img" aria-label="AIサブスク共有カードのプレビュー"></canvas><div class="advisor-controls"><button class="btn" type="button" id="copyShareImage">画像をコピー</button><a class="btn" id="shareX" target="_blank" rel="noopener">Xの投稿画面を開く ↗</a><button class="btn" type="button" id="saveShareImage">画像を保存</button><button class="btn" type="button" id="copy">結果とリンクをコピー</button></div><p class="quiet">画像をコピーし、Xの投稿画面でCtrl+Vまたは⌘Vで貼り付けてください。</p><div class="quiet" id="shareStatus" role="status"></div></dialog>
 <dialog id="saveDialog" class="save-dialog" aria-labelledby="saveTitle"><div class="head"><h2 id="saveTitle">サブスク料金を節約</h2><form method="dialog"><button class="btn" autofocus>閉じる</button></form></div><div id="saveBody"></div></dialog>
 <dialog id="resetCalculatorDialog" class="exclude-dialog" aria-labelledby="resetCalculatorTitle" aria-describedby="resetCalculatorMessage"><h2 id="resetCalculatorTitle">計算をリセットしますか？</h2><p id="resetCalculatorMessage">選択したプランと入力した金額をすべて消去しますか？</p><form method="dialog" class="advisor-controls"><button class="btn" value="cancel" autofocus>キャンセル</button><button class="btn exclude-confirm" value="reset">リセットする</button></form></dialog>

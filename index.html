@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="./upgrade.css">
 <script defer src="./logos.js"></script>
 <script defer src="./app.js"></script>
+<script defer src="./advisor-i18n.js"></script>
 <script defer src="./advisor.js"></script>
 <script defer src="./savings.js"></script>
 <link rel="canonical" href="https://aiplanmix.app/">
@@ -39,7 +40,7 @@
 
 <div class="mobile-summary"><div class="mobile-summary-values" aria-live="polite" aria-atomic="true"><span>월 <strong id="mobileMonthly"></strong></span><span>연 <strong id="mobileAnnual"></strong></span><span id="mobileCount"></span></div><a class="btn" id="mobileDetails" href="#result">자세히</a></div>
 </div>
-<section id="advisorView" hidden><div class="hero"><div class="eyebrow">AI 요금제 추천</div><h1>나에게 맞는<br><span>AI 요금제 찾기</span></h1><p>용도, 사용 빈도, 예산에 맞는 조합을 추천해요.</p></div><div class="panel advisor"><div id="advisorBody" aria-live="polite"></div></div></section>
+<section id="advisorView" hidden><div class="hero"><div class="eyebrow">AI · OTT 요금제 추천</div><h1>AI와 OTT,<br><span>뭘 골라야 할까?</span></h1><p>AI 서비스인지 OTT·멤버십인지 먼저 고르면, 용도와 예산에 맞는 조합을 추천해요.</p></div><div class="panel advisor"><div id="advisorBody" aria-live="polite"></div></div></section>
 <dialog id="shareDialog" aria-labelledby="shareTitle"><div class="head"><h2 id="shareTitle">계산 결과 공유</h2><form method="dialog"><button class="btn" aria-label="공유 메뉴 닫기">닫기</button></form></div><canvas id="sharePreview" class="share-preview" width="1000" height="470" role="img" aria-label="AI 구독료 공유 카드 미리보기"></canvas><div class="advisor-controls"><button class="btn" type="button" id="copyShareImage">이미지 복사</button><a class="btn" id="shareX" target="_blank" rel="noopener">X 작성창 열기 ↗</a><button class="btn" type="button" id="saveShareImage">이미지 저장</button><button class="btn" type="button" id="copy">결과와 링크 복사</button></div><p class="quiet">이미지를 복사한 뒤 X 작성창에서 Ctrl+V 또는 ⌘V로 붙여넣으세요.</p><div class="quiet" id="shareStatus" role="status"></div></dialog>
 <dialog id="saveDialog" class="save-dialog" aria-labelledby="saveTitle"><div class="head"><h2 id="saveTitle">구독료 아끼기</h2><form method="dialog"><button class="btn" autofocus>닫기</button></form></div><div id="saveBody"></div></dialog>
 <dialog id="resetCalculatorDialog" class="exclude-dialog" aria-labelledby="resetCalculatorTitle" aria-describedby="resetCalculatorMessage"><h2 id="resetCalculatorTitle">계산을 초기화할까요?</h2><p id="resetCalculatorMessage">선택한 플랜과 직접 입력한 금액을 모두 지울까요?</p><form method="dialog" class="advisor-controls"><button class="btn" value="cancel" autofocus>취소</button><button class="btn exclude-confirm" value="reset">초기화하기</button></form></dialog>
