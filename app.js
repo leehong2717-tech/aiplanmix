@@ -165,16 +165,19 @@ const PRESETS = {
   }
 }[locale];
 const plans = [
-  {id:"chatgpt",name:"ChatGPT",icon:"◉",bg:"#e8f7f2",fg:"#12755e"},
-  {id:"gemini",name:"Gemini",icon:"✦",bg:"#eef0ff",fg:"#3a46ce"},
-  {id:"claude",name:"Claude",icon:"✳",bg:"#f9eee5",fg:"#a34b23"},
-  ...Object.entries(extraServices).map(([id,[name]]) => ({id,name,icon:name[0],bg:"#edf0ff",fg:"#3543bf"})),
+  {id:"chatgpt",name:"ChatGPT",icon:"◉"},
+  {id:"gemini",name:"Gemini",icon:"✦"},
+  {id:"claude",name:"Claude",icon:"✳"},
+  ...Object.entries(extraServices).map(([id,[name]]) => ({id,name,icon:name[0]})),
   ...Object.entries(ottServices).map(([id,meta]) => ({
     id,
     name:typeof meta.name === "string" ? meta.name : (meta.name[locale] || meta.name.ko),
     icon:meta.icon, bg:meta.bg, fg:meta.fg, category:"ott"
   }))
-].map(plan => ({category:"ai", ...plan, price:0, enabled:false, currency:localCurrency}));
+].map(plan => {
+  const [bg,fg] = plan.bg ? [plan.bg,plan.fg] : (aiTiles[plan.id] || ["#edf0ff","#3543bf"]);
+  return {category:"ai", ...plan, bg, fg, price:0, enabled:false, currency:localCurrency};
+});
 let exchange = null;
 const exchangeKey = "planmeter-usd-rates-v2";
 const normalize = (value, currency) => {

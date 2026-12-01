@@ -16,6 +16,13 @@ const catalog = {
   ]
 };
 
+
+// AI 서비스 타일 배경·글자색. 로고 SVG는 logos.js의 embeddedLogos에 같은 id로 들어 있습니다.
+const aiTiles = {
+  chatgpt:["#e9f7f3","#12755e"], gemini:["#eef0ff","#3a46ce"], claude:["#f9eee5","#a34b23"], perplexity:["#e4f6f8","#0f6b76"], copilot:["#e8f2ff","#2b5fc7"], grok:["#f1f2f4","#242424"], notebook:["#eef1f6","#333a45"], deepseek:["#e9eeff","#3a52c9"],
+  cursor:["#f0f1f3","#242424"], github:["#eef1f5","#2b3440"], lovable:["#fdeef2","#d6277f"], replit:["#fdeee6","#c14d05"], windsurf:["#e8f6f6","#0b3b39"], bolt:["#eef0f2","#242424"],
+  midjourney:["#eeeef7","#333a45"], firefly:["#fdeaea","#b30c00"], runway:["#f0f0ee","#242424"], elevenlabs:["#eef0f4","#242424"], canva:["#e5f7fb","#0b7b85"], capcut:["#edeef3","#242424"], kling:["#edeff6","#333a45"], suno:["#f3eefb","#5b3fa8"],
+};
 const serviceGroups = {
   "대화·검색": ["chatgpt","gemini","claude","perplexity","copilot","grok","notebook","deepseek"],
   "코딩·앱 제작": ["cursor","github","lovable","replit","windsurf","bolt"],
