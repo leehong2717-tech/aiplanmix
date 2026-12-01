@@ -388,5 +388,5 @@ button:disabled{opacity:.55;cursor:default}
   text-transform:uppercase;color:var(--muted);opacity:.62}
 .ad-slot-wrap:has(>.ad-slot[data-ad-status="filled"]) .ad-slot-label{display:block;margin:0 0 6px}
 .ad-slot{display:block;width:100%;max-width:970px;margin:0 auto;overflow:hidden;border-radius:14px}
-.ad-slot[data-ad-status="unfilled"]{display:none}
+.ad-slot[data-ad-status="unfilled"]{display:none!important}  /* 미게재 슬롯은 공간도 남기지 않는다(인라인 height 무시) */
 @media (max-width:700px){.ad-slot-wrap:has(>.ad-slot[data-ad-status="filled"]){margin:18px 0 14px}}
