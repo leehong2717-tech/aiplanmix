@@ -28,6 +28,12 @@
   --save-ink:#aef8dc;--save-chip-bg:#aef8dc;--save-chip-ink:#0c3a29;
   --ring:#38bdf83d;--ring-2:#38bdf818;--ring-3:#ffffff10;--ring-4:#ffffff0a;
   --total-accent:#7dd3fc;--ghost-edge:#ffffff75;--ghost-wash:#ffffff1c;--status-ink:#ffffff;
+  /* 모바일 플로팅 요약 바 — 결과 카드(딥 네이비)와 같은 반전 대비 */
+  --bar-bg:linear-gradient(135deg,#0f172a 0%,#16295e 58%,#1e3a8a 100%);
+  --bar-ink:#ffffff;--bar-ink-soft:#d8e7fb;
+  --bar-btn-bg:linear-gradient(135deg,#38bdf8,#7dd3fc);--bar-btn-ink:#08243b;--bar-btn-edge:#bae6fd;
+  --bar-hair:#ffffff66;
+  --bar-shadow:0 0 0 1.5px #38bdf8d9,0 18px 38px #0f172a66,0 4px 12px #0f172a3d;
 }
 [data-theme="dark"]{
   color-scheme:dark;
@@ -59,6 +65,12 @@
   --on-result:#0f172a;--on-result-soft:#3f5169;
   --btn-on-result:#0f172a;--btn-on-result-text:#f8fafc;
   --select-on-result:#ffffff;--select-on-result-text:#0f172a;
+  /* 모바일 플로팅 요약 바 — 어두운 화면·밝은 결과 카드 위에서 모두 떠 보이게 */
+  --bar-bg:linear-gradient(135deg,#ffffff 0%,#f1f5f9 46%,#e0f2fe 100%);
+  --bar-ink:#0f172a;--bar-ink-soft:#33506c;
+  --bar-btn-bg:linear-gradient(135deg,#1e3a8a,#1d4ed8);--bar-btn-ink:#ffffff;--bar-btn-edge:#93c5fd;
+  --bar-hair:#ffffffd9;
+  --bar-shadow:0 0 0 1px #ffffffa8,0 18px 40px #0000008f,0 4px 12px #00000059;
 }
 
 *{box-sizing:border-box}

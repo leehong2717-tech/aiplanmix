@@ -133,7 +133,10 @@ const L10N = {
     receiptFun:"1년이면 치킨 약 {n}마리 값!", receiptSave:"정리하면 월 {amount} 아낄 수 있어요",
     receiptEmpty:"아직 고른 구독이 없어요. 계산기에 구독을 추가해 보세요.",
     receiptTag:"AI · OTT 구독료 계산기", receiptFilename:"planmix-receipt.png",
-    receiptPrint:"영수증 뽑기", receiptHide:"영수증 접기",
+    receiptPrint:"🧾 영수증 출력", receiptHide:"영수증 접기", receiptReprint:"다시 출력",
+    receiptConfirmTitle:"놓친 구독은 없나요?",
+    receiptConfirmBody:"현재 선택한 {n}개 구독(월 {amount})으로 영수증을 출력할까요? AI 서비스와 OTT·멤버십을 모두 확인해 보세요.",
+    receiptConfirmCancel:"더 확인하기", receiptConfirmPrint:"영수증 출력하기",
     receiptSaveImage:"영수증 이미지 저장 (PNG)", receiptCopyImage:"이미지 복사",
     receiptCopyText:"결과와 링크 복사", receiptOpenX:"X 작성창 열기 ↗",
     receiptCopiedImage:"이미지를 복사했어요. X 작성창에서 Ctrl+V 또는 ⌘V로 붙여넣으세요.",
@@ -152,7 +155,10 @@ const L10N = {
     receiptFun:"That is about {n} lattes a year!", receiptSave:"Trimming overlaps saves {amount} a month",
     receiptEmpty:"No paid subscriptions picked yet. Add a few in the calculator.",
     receiptTag:"AI · streaming subscription calculator", receiptFilename:"planmix-receipt.png",
-    receiptPrint:"Print receipt", receiptHide:"Hide receipt",
+    receiptPrint:"🧾 Print Receipt", receiptHide:"Hide receipt", receiptReprint:"Print again",
+    receiptConfirmTitle:"Any subscriptions missing?",
+    receiptConfirmBody:"Print a receipt for your selection — {n} subscription(s), {amount}/month? Check your AI services and OTT/membership plans too.",
+    receiptConfirmCancel:"Keep checking", receiptConfirmPrint:"Print receipt",
     receiptSaveImage:"Save receipt image (PNG)", receiptCopyImage:"Copy image",
     receiptCopyText:"Copy results and link", receiptOpenX:"Open X composer ↗",
     receiptCopiedImage:"Image copied. Paste it in X with Ctrl+V or ⌘V.",
@@ -172,7 +178,10 @@ const L10N = {
     receiptFun:"1年でラーメン約{n}杯分！", receiptSave:"見直すと月{amount}節約できます",
     receiptEmpty:"まだ契約を選んでいません。計算機で追加してください。",
     receiptTag:"AI・動画サブスク料金計算ツール", receiptFilename:"planmix-receipt.png",
-    receiptPrint:"レシートを印刷", receiptHide:"レシートを閉じる",
+    receiptPrint:"🧾 レシート出力", receiptHide:"レシートを閉じる", receiptReprint:"再出力",
+    receiptConfirmTitle:"選び忘れたサブスクはありませんか？",
+    receiptConfirmBody:"選択中の{n}件のサブスク（月{amount}）でレシートを出力しますか？AIサービスとOTT・メンバーシップをすべて確認してみてください。",
+    receiptConfirmCancel:"まだ確認する", receiptConfirmPrint:"レシートを出力",
     receiptSaveImage:"レシート画像を保存（PNG）", receiptCopyImage:"画像をコピー",
     receiptCopyText:"結果とリンクをコピー", receiptOpenX:"Xの投稿画面を開く ↗",
     receiptCopiedImage:"画像をコピーしました。Xの投稿画面で Ctrl+V または ⌘V で貼り付けてください。",
@@ -191,7 +200,10 @@ const L10N = {
     receiptFun:"一年约 {n} 杯奶茶的钱！", receiptSave:"整理后每月可省 {amount}",
     receiptEmpty:"还没有选择订阅。先去计算器添加吧。",
     receiptTag:"AI · 流媒体订阅费用计算器", receiptFilename:"planmix-receipt.png",
-    receiptPrint:"打印账单", receiptHide:"收起账单",
+    receiptPrint:"🧾 打印账单", receiptHide:"收起账单", receiptReprint:"重新打印",
+    receiptConfirmTitle:"有没有漏掉的订阅？",
+    receiptConfirmBody:"要用当前选择的 {n} 项订阅（每月 {amount}）打印账单吗？请确认 AI 服务和 OTT/会员订阅是否都已选好。",
+    receiptConfirmCancel:"再检查一下", receiptConfirmPrint:"打印账单",
     receiptSaveImage:"保存账单图片（PNG）", receiptCopyImage:"复制图片",
     receiptCopyText:"复制结果和链接", receiptOpenX:"打开 X 发布窗口 ↗",
     receiptCopiedImage:"图片已复制，在 X 发布窗口按 Ctrl+V 或 ⌘V 粘贴。",
@@ -329,11 +341,7 @@ function update() {
   }
   calculated = {monthly};
   renderBundles(active);
-  const receiptView = document.getElementById("receiptDrawer");
-  if (receiptView && receiptView.classList.contains("is-open")) {
-    renderReceiptPaper();
-    sizeReceipt();
-  }
+  // 영수증은 출력 시점의 스냅샷을 그대로 보여 준다(자동 갱신 없음).
   for (const plan of plans) {
     const equivalent = get("eq-" + plan.id);
     if (!equivalent) continue;
@@ -649,8 +657,10 @@ function receiptLevel(value) {
   const [a,b,c] = L10N.thresholds;
   return value >= c ? 3 : value >= b ? 2 : value >= a ? 1 : 0;
 }
+let receiptSnapshot = null;
 function receiptTotals() {
-  const active = plans.filter(plan => plan.enabled && plan.price > 0);
+  const source = receiptSnapshot || plans;
+  const active = source.filter(plan => plan.enabled && plan.price > 0);
   const monthly = amounts(active);
   const currency = currencies.find(code => monthly[code] !== null) || localCurrency;
   return {active, monthly, currency, value:monthly[currency]};
@@ -705,7 +715,7 @@ async function makeShareCard() {
   const summaryHeight = 178;
   const funHeight = active.length ? 92 : 0;
   const saveHeight = saving ? 62 : 0;
-  const footerHeight = 188;
+  const footerHeight = 212;
   const paperH = headerHeight + listHeight + summaryHeight + funHeight + saveHeight + footerHeight;
   const canvas = get("sharePreview");
   canvas.width = 1000;
@@ -891,13 +901,20 @@ async function makeShareCard() {
   ctx.fillStyle = soft;
   ctx.font = '600 16px "Noto Sans KR",sans-serif';
   ctx.fillText(L10N.receiptTag,canvas.width / 2,footY + 76);
-  let barX = canvas.width / 2 - 150;
+  const barSpan = 348, qrSide = 99, qrGap = 26;
+  const groupW = barSpan + qrGap + qrSide;
+  const groupX = canvas.width / 2 - groupW / 2;
+  let barX = groupX;
   for (let i = 0; i < 58; i++) {
     const width = i % 4 === 0 ? 4 : i % 3 === 0 ? 2 : 3;
     ctx.fillStyle = i % 5 === 0 ? "#0f172a" : "#334155";
     ctx.fillRect(barX,footY + 88,width,24);
     barX += width + 3;
   }
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(receiptQrCanvas(3),groupX + barSpan + qrGap,footY + 50,qrSide,qrSide);
+  ctx.restore();
   ctx.restore();
 
   const bytes = Uint8Array.from(atob(canvas.toDataURL("image/png").split(",")[1]), char => char.charCodeAt(0));
@@ -915,13 +932,80 @@ async function saveShareCard() {
   setTimeout(() => URL.revokeObjectURL(url),1000);
 }
 
-// 감열지 영수증 프린터 효과음 — 외부 파일 없이 Web Audio 로 합성한다.
-// 사용자가 영수증 뽑기 버튼을 누른 순간에만 재생하고, 실패해도 조용히 넘어간다.
+// https://aiplanmix.app QR (25×25 모듈, EC level M) — 외부 CDN 없이 오프라인에서도 그린다.
+const RECEIPT_QR_URL = "https://aiplanmix.app";
+const RECEIPT_QR = [
+  "1111111010101010101111111",
+  "1000001010010000001000001",
+  "1011101011110101101011101",
+  "1011101001001101001011101",
+  "1011101011110010101011101",
+  "1000001001101000001000001",
+  "1111111010101010101111111",
+  "0000000000001100000000000",
+  "1001111110110010110010111",
+  "0001000100000001000111110",
+  "0011001010010011110111001",
+  "1111010100110000001001111",
+  "1001001111101000101100001",
+  "1000100011100101110010010",
+  "1100101110111101101011111",
+  "1011110010110011001101101",
+  "1010001011000010111110110",
+  "0000000011011100100010110",
+  "1111111010010000101010001",
+  "1000001010001011100010011",
+  "1011101011101111111110011",
+  "1011101011000011111000011",
+  "1011101000101011010011111",
+  "1000001000100010000110111",
+  "1111111010100110111001001"
+];
+let receiptQrCache = null;
+// 조용한 여백(quiet zone) 4모듈을 포함해 정수 배율로 그린 캔버스를 돌려준다.
+function receiptQrCanvas(scale) {
+  const px = scale || 12;
+  if (receiptQrCache && receiptQrCache.dataset.scale === String(px)) return receiptQrCache;
+  const quiet = 4;
+  const side = (RECEIPT_QR.length + quiet * 2) * px;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = side;
+  canvas.dataset.scale = String(px);
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0,0,side,side);
+  ctx.fillStyle = "#0f172a";
+  for (let y = 0; y < RECEIPT_QR.length; y++) {
+    const row = RECEIPT_QR[y];
+    for (let x = 0; x < row.length; x++) {
+      if (row[x] === "1") ctx.fillRect((x + quiet) * px,(y + quiet) * px,px,px);
+    }
+  }
+  receiptQrCache = canvas;
+  return canvas;
+}
+function receiptQrDataUrl() { return receiptQrCanvas().toDataURL("image/png"); }
+
+// 감열지 영수증 프린터 효과 — 종이가 실제로 급지되는 동안 화면 애니메이션과
+// 같은 리듬으로 지직거리는 소리를 Web Audio 로 합성한다(외부 파일 없음).
+const PRINT_FEED_MS = 1680;   // 종이가 다 나올 때까지 (1.5~1.8초)
+const PRINT_STEPS = 9;        // 급지 9회: 지직-지직-지직 … 탁
+const PRINT_BURST = 0.74;     // 한 번의 급지 중 종이가 실제로 움직이는 구간 비율
+
+// t(0~1) → 종이가 나온 비율(0~1). 급지 사이에 살짝 멈칫하는 프린터 리듬.
+function printFeed(t) {
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  const span = 1 / PRINT_STEPS;
+  const index = Math.min(PRINT_STEPS - 1, Math.floor(t / span));
+  const local = (t - index * span) / span;
+  const x = Math.min(1,local / PRINT_BURST);
+  const eased = x * x * (3 - 2 * x);   // 급지 시작·정지가 부드러운 스텝 모터 느낌
+  return (index + eased) / PRINT_STEPS;
+}
+
 let audioContext = null;
-let printerSoundOn = true;
-try { printerSoundOn = localStorage.getItem("planmix-print-sound") !== "off"; } catch {}
 function printerSound() {
-  if (!printerSoundOn) return;
   try {
     const AudioCtor = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtor) return;
@@ -929,68 +1013,66 @@ function printerSound() {
     if (audioContext.state === "suspended") audioContext.resume();
     const ctx = audioContext;
     const now = ctx.currentTime;
-    const duration = 0.46;
-    const buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * duration), ctx.sampleRate);
+    const duration = PRINT_FEED_MS / 1000;
+    const buffer = ctx.createBuffer(1,Math.floor(ctx.sampleRate * duration),ctx.sampleRate);
     const data = buffer.getChannelData(0);
+    const span = 1 / PRINT_STEPS;
     for (let i = 0; i < data.length; i++) {
-      const pulse = 0.55 + 0.45 * Math.sin((i / data.length) * Math.PI * 2 * 34);
-      data[i] = (Math.random() * 2 - 1) * pulse;
+      const t = i / data.length;
+      const index = Math.min(PRINT_STEPS - 1,Math.floor(t / span));
+      const local = (t - index * span) / span;
+      let amp = 0;
+      if (local < PRINT_BURST) {
+        amp = Math.min(1,local / 0.08,(PRINT_BURST - local) / 0.1);
+      }
+      const grain = 0.72 + 0.28 * Math.sin(i * 0.11 + index);
+      data[i] = (Math.random() * 2 - 1) * amp * grain;
     }
     const noise = ctx.createBufferSource();
     noise.buffer = buffer;
     const band = ctx.createBiquadFilter();
     band.type = "bandpass";
     band.frequency.value = 2300;
-    band.Q.value = 0.8;
+    band.Q.value = 0.9;
     const high = ctx.createBiquadFilter();
     high.type = "highpass";
-    high.frequency.value = 1100;
+    high.frequency.value = 1050;
     const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.15, now + 0.05);
-    gain.gain.setValueAtTime(0.15, now + duration - 0.1);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    gain.gain.value = 0.14;
     noise.connect(band);
     band.connect(high);
     high.connect(gain);
     gain.connect(ctx.destination);
     noise.start(now);
     noise.stop(now + duration);
-    const clickAt = now + duration + 0.015;
+    // 종이가 다 나온 순간의 "탁"
+    const clickAt = now + duration + 0.02;
     const click = ctx.createOscillator();
     const clickGain = ctx.createGain();
     click.type = "triangle";
-    click.frequency.setValueAtTime(1500, clickAt);
-    click.frequency.exponentialRampToValueAtTime(300, clickAt + 0.05);
-    clickGain.gain.setValueAtTime(0.13, clickAt);
-    clickGain.gain.exponentialRampToValueAtTime(0.0001, clickAt + 0.06);
+    click.frequency.setValueAtTime(1400,clickAt);
+    click.frequency.exponentialRampToValueAtTime(260,clickAt + 0.06);
+    clickGain.gain.setValueAtTime(0.16,clickAt);
+    clickGain.gain.exponentialRampToValueAtTime(0.0001,clickAt + 0.09);
     click.connect(clickGain);
     clickGain.connect(ctx.destination);
     click.start(clickAt);
-    click.stop(clickAt + 0.08);
+    click.stop(clickAt + 0.1);
   } catch {}
-}
-const soundToggle = get("receiptSound");
-function paintSoundToggle() {
-  if (!soundToggle) return;
-  soundToggle.textContent = printerSoundOn ? "🔊" : "🔇";
-  soundToggle.setAttribute("aria-pressed", String(printerSoundOn));
-}
-paintSoundToggle();
-if (soundToggle) {
-  soundToggle.addEventListener("click", () => {
-    printerSoundOn = !printerSoundOn;
-    try { localStorage.setItem("planmix-print-sound", printerSoundOn ? "on" : "off"); } catch {}
-    paintSoundToggle();
-  });
 }
 const receiptDrawer = get("receiptDrawer");
 const receiptPaper = get("receiptPaper");
 const receiptSlot = get("receiptSlot");
 const receiptToggle = get("shareOpen");
 let receiptOpen = false;
+let printing = false;
+let printFrame = 0;
+let printTimer = 0;
+let printPaper = 0;
+let printFull = 0;
 
 function receiptItem(plan) {
+
   const li = element("li","rp-item");
   const name = element("span","rp-name",plan.name);
   const logo = serviceLogo(plan.id);
@@ -1048,15 +1130,21 @@ function renderReceiptPaper() {
   nodes.push(element("div","rp-rule"));
   const foot = element("div","rp-foot");
   foot.append(element("strong","",new URL(shareData().url).hostname),element("span","",L10N.receiptTag));
+  const codes = element("div","rp-codes");
   const barcode = element("div","rp-barcode");
   barcode.setAttribute("aria-hidden","true");
-  foot.append(barcode);
+  const qrImage = document.createElement("img");
+  qrImage.className = "rp-qr";
+  qrImage.src = receiptQrDataUrl();
+  qrImage.alt = RECEIPT_QR_URL;
+  codes.append(barcode,qrImage);
+  foot.append(codes);
   nodes.push(foot);
   receiptPaper.replaceChildren(...nodes);
   receiptPaper.setAttribute("aria-label",L10N.receiptSub + " · " + L10N.levels[receiptLevel(value || 0)]);
 }
 function sizeReceipt() {
-  if (!receiptOpen) return;
+  if (!receiptOpen || printing) return;
   const previous = receiptDrawer.style.maxHeight;
   receiptDrawer.style.maxHeight = "none";
   const target = receiptDrawer.scrollHeight;
@@ -1064,44 +1152,107 @@ function sizeReceipt() {
   void receiptDrawer.offsetHeight;
   receiptDrawer.style.maxHeight = target + "px";
 }
+function finishPrint() {
+  printing = false;
+  cancelAnimationFrame(printFrame);
+  clearTimeout(printTimer);
+  receiptDrawer.style.maxHeight = printFull + "px";
+  receiptDrawer.classList.remove("is-printing");
+  receiptPaper.style.transform = "";
+  receiptPaper.classList.add("is-printed");
+  sizeReceipt();
+}
+// 출력구 위쪽에서 종이를 한 줄씩 밀어 내리듯 — 종이 아래쪽이 먼저 나오고
+// 맨 윗부분(절취선)이 마지막에 출력구 입구에 딱 붙으며 멈춘다.
+function printReceipt() {
+  receiptPaper.classList.remove("is-printed");
+  receiptDrawer.classList.add("is-open");
+  receiptDrawer.style.maxHeight = "none";
+  printFull = receiptDrawer.scrollHeight;
+  printPaper = receiptPaper.offsetHeight;
+  receiptPaper.style.transform = "translateY(-" + printPaper + "px)";
+  receiptDrawer.style.maxHeight = "0px";
+  void receiptDrawer.offsetHeight;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { finishPrint(); return; }
+  receiptDrawer.classList.add("is-printing");
+  printing = true;
+  const started = performance.now();
+  const step = (now) => {
+    if (!printing) return;
+    const t = Math.min(1,(now - started) / PRINT_FEED_MS);
+    const p = printFeed(t);
+    receiptDrawer.style.maxHeight = (p * printFull).toFixed(2) + "px";
+    receiptPaper.style.transform = "translateY(" + (-(1 - p) * printPaper).toFixed(2) + "px)";
+    if (t >= 1) { finishPrint(); return; }
+    printFrame = requestAnimationFrame(step);
+  };
+  printFrame = requestAnimationFrame(step);
+  clearTimeout(printTimer);
+  printTimer = setTimeout(() => { if (printing) finishPrint(); },PRINT_FEED_MS + 500);
+}
 function openReceipt() {
+  receiptSnapshot = plans.map(plan => ({...plan}));
   renderReceiptPaper();
   receiptOpen = true;
   receiptDrawer.hidden = false;
   receiptSlot.hidden = false;
-  receiptDrawer.style.maxHeight = "0px";
-  receiptPaper.classList.remove("is-printed");
-  requestAnimationFrame(() => {
-    sizeReceipt();
-    receiptDrawer.classList.add("is-open");
-    receiptPaper.classList.add("is-printed");
-  });
-  printerSound();
   receiptToggle.setAttribute("aria-expanded","true");
   receiptToggle.textContent = L10N.receiptHide + " ↑";
   get("shareStatus").textContent = "";
+  printReceipt();
+  printerSound();
   makeShareCard().catch(() => { get("shareStatus").textContent = L10N.receiptFailed; });
 }
 function closeReceipt() {
   receiptOpen = false;
+  receiptSnapshot = null;
+  if (receiptReprint) receiptReprint.hidden = true;
+  printing = false;
+  cancelAnimationFrame(printFrame);
+  clearTimeout(printTimer);
+  receiptDrawer.classList.remove("is-printing");
+  const paperHeight = receiptPaper.offsetHeight;
+  receiptPaper.style.transition = "transform .42s cubic-bezier(.4,0,.7,.2)";
+  receiptPaper.style.transform = "translateY(-" + paperHeight + "px)";
   receiptDrawer.style.maxHeight = "0px";
   receiptDrawer.classList.remove("is-open");
-  receiptPaper.classList.remove("is-printed");
   receiptToggle.setAttribute("aria-expanded","false");
   receiptToggle.textContent = S.shareButton;
+  setTimeout(() => {
+    receiptPaper.style.transition = "";
+    receiptPaper.style.transform = "";
+    receiptPaper.classList.remove("is-printed");
+  },460);
   setTimeout(() => { if (!receiptOpen) { receiptDrawer.hidden = true; receiptSlot.hidden = true; } },620);
 }
 receiptToggle.setAttribute("aria-expanded","false");
 receiptToggle.setAttribute("aria-controls","receiptDrawer");
-receiptToggle.addEventListener("click",() => {
-  if (receiptOpen) { closeReceipt(); return; }
+const receiptReprint = get("receiptReprint");
+const receiptConfirm = get("receiptConfirm");
+// 놓친 구독이 없는지 한 번 더 확인시킨 뒤 출력한다.
+function askPrintReceipt() {
+  const {active, value, currency} = receiptTotals();
+  get("receiptConfirmTitle").textContent = L10N.receiptConfirmTitle;
+  get("receiptConfirmBody").textContent = fillTemplate(L10N.receiptConfirmBody,{
+    n:String(active.length),
+    amount:value === null ? "—" : format(value,currency)
+  });
+  if (typeof receiptConfirm.showModal === "function") receiptConfirm.showModal();
+  else openReceipt();
+}
+receiptConfirm.addEventListener("close",() => {
+  if (receiptConfirm.returnValue !== "print") return;
   openReceipt();
+  if (receiptReprint) receiptReprint.hidden = false;
   receiptToggle.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
 });
-get("receiptHide").addEventListener("click",() => {
-  closeReceipt();
-  receiptToggle.focus({preventScroll:true});
+receiptToggle.addEventListener("click",() => {
+  if (receiptOpen) { closeReceipt(); return; }
+  askPrintReceipt();
 });
+if (receiptReprint) {
+  receiptReprint.addEventListener("click",() => { askPrintReceipt(); });
+}
 get("receiptSave").addEventListener("click",async () => {
   try { await makeShareCard(); await saveShareCard(); }
   catch { get("shareStatus").textContent = L10N.receiptFailed; }
