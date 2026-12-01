@@ -657,8 +657,8 @@ function receiptLevel(value) {
   return value >= c ? 3 : value >= b ? 2 : value >= a ? 1 : 0;
 }
 let receiptSnapshot = null;
-function receiptTotals() {
-  const source = receiptSnapshot || plans;
+function receiptTotals(live) {
+  const source = live ? plans : receiptSnapshot || plans;
   const active = source.filter(plan => plan.enabled && plan.price > 0);
   const monthly = amounts(active);
   const currency = currencies.find(code => monthly[code] !== null) || localCurrency;
@@ -1302,7 +1302,7 @@ const receiptReprint = get("receiptReprint");
 const receiptConfirm = get("receiptConfirm");
 // 놓친 구독이 없는지 한 번 더 확인시킨 뒤 출력한다.
 function askPrintReceipt() {
-  const {active, value, currency} = receiptTotals();
+  const {active, value, currency} = receiptTotals(true);
   get("receiptConfirmTitle").textContent = L10N.receiptConfirmTitle;
   get("receiptConfirmBody").textContent = fillTemplate(L10N.receiptConfirmBody,{
     n:String(active.length),
