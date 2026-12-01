@@ -128,7 +128,13 @@ const L10N = {
     receiptKicker:"PLANMIX RECEIPT", receiptDate:"2026.12",
     receiptSub:"내 구독료 영수증", receiptCount:"유료 구독 {n}개",
     receiptMonth:"월 합계", receiptYear:"연 합계",
-    receiptLevel:"구독 레벨", levels:["구독 미니멀리스트","스마트 구독러","알짜 헤비 구독러","VIP 풀구독 마스터"],
+    receiptLevel:"구독 레벨", levels:{
+      frugal:"무지출 수호자", "ai-entry":"AI 갓생 입문자", "ai-craft":"프롬프트 장인",
+      "ai-master":"AI 풀스택 마스터", "ai-architect":"AI 풀스택 아키텍트",
+      "ott-value":"가성비 정주행러", "ott-critic":"방구석 OTT 평론가", "ott-king":"리모컨 제왕",
+      "mix-light":"실속 하이브리드러", "mix-mid":"일·휴식 밸런서", "mix-full":"갓생 풀옵션 구독러",
+      "logout-vip":"월급 로그아웃 VIP"
+    },
     receiptFun:"1년이면 치킨 약 {n}마리 값!", receiptSave:"정리하면 월 {amount} 아낄 수 있어요",
     receiptEmpty:"아직 고른 구독이 없어요. 계산기에 구독을 추가해 보세요.",
     receiptTag:"AI · OTT 구독료 계산기", receiptFilename:"planmix-receipt.png",
@@ -142,7 +148,7 @@ const L10N = {
     receiptCopiedText:"결과와 링크를 복사했어요.",
     receiptFailed:"영수증 이미지를 만들지 못했어요. 다시 시도해 주세요.",
     receiptCopyBlocked:"이 브라우저에서는 이미지 복사를 지원하지 않아요. ‘영수증 이미지 저장 (PNG)’으로 저장해 첨부하세요.",
-    thresholds:[10000,30000,70000], treat:20000
+    levelBands:{low:10000, ai:[30000,80000], ott:[20000,50000], mix:[35000,80000], high:150000}, treat:20000
   },
   en: {
     cancelLink:"Cancel plan", cancelAria:"Open the official cancellation page",
@@ -151,7 +157,13 @@ const L10N = {
     receiptKicker:"PLANMIX RECEIPT", receiptDate:"2026.12",
     receiptSub:"Your subscription receipt", receiptCount:"{n} paid subscriptions",
     receiptMonth:"Monthly total", receiptYear:"Yearly total",
-    receiptLevel:"Subscriber level", levels:["Subscription minimalist","Smart subscriber","Heavy but savvy subscriber","VIP all-in master"],
+    receiptLevel:"Subscriber level", levels:{
+      frugal:"Zero-spend guardian", "ai-entry":"AI fresh starter", "ai-craft":"Prompt artisan",
+      "ai-master":"Full-stack AI master", "ai-architect":"AI stack architect",
+      "ott-value":"Budget binge-watcher", "ott-critic":"Couch critic", "ott-king":"Remote-control royalty",
+      "mix-light":"Lean hybrid subscriber", "mix-mid":"Work-life balancer", "mix-full":"Full-option life maximalist",
+      "logout-vip":"Paycheck-logout VIP"
+    },
     receiptFun:"That is about {n} lattes a year!", receiptSave:"Trimming overlaps saves {amount} a month",
     receiptEmpty:"No paid subscriptions picked yet. Add a few in the calculator.",
     receiptTag:"AI · streaming subscription calculator", receiptFilename:"planmix-receipt.png",
@@ -164,7 +176,7 @@ const L10N = {
     receiptCopiedImage:"Image copied. Paste it in X with Ctrl+V or ⌘V.",
     receiptCopiedText:"Results and link copied.",
     receiptFailed:"Could not build the receipt image. Please try again.",
-    thresholds:[8,25,55], treat:5
+    levelBands:{low:8, ai:[24,64], ott:[16,40], mix:[28,64], high:120}, treat:5
   },
   ja: {
     cancelLink:"解約する", cancelAria:"公式の解約ページを開く",
@@ -173,7 +185,13 @@ const L10N = {
     receiptKicker:"PLANMIX RECEIPT", receiptDate:"2026.12",
     receiptSub:"サブスク料金のレシート", receiptCount:"有料契約 {n}件",
     receiptMonth:"月合計", receiptYear:"年合計",
-    receiptLevel:"サブスクレベル", levels:["サブスクミニマリスト","スマートサブスクラー","お得ヘビー契約者","VIPフルサブスクマスター"],
+    receiptLevel:"サブスクレベル", levels:{
+      frugal:"ゼロ円ガーディアン", "ai-entry":"AIデビュー初心者", "ai-craft":"プロンプト職人",
+      "ai-master":"AIフルスタックマスター", "ai-architect":"AIスタック設計士",
+      "ott-value":"コスパ一気見派", "ott-critic":"ソファの映画評論家", "ott-king":"リモコン帝王",
+      "mix-light":"実力派ハイブリッド", "mix-mid":"仕事と趣味のバランサー", "mix-full":"フルオプション生活者",
+      "logout-vip":"給料ログアウトVIP"
+    },
     receiptFun:"1年でラーメン約{n}杯分！", receiptSave:"見直すと月{amount}節約できます",
     receiptEmpty:"まだ契約を選んでいません。計算機で追加してください。",
     receiptTag:"AI・動画サブスク料金計算ツール", receiptFilename:"planmix-receipt.png",
@@ -186,7 +204,7 @@ const L10N = {
     receiptCopiedImage:"画像をコピーしました。Xの投稿画面で Ctrl+V または ⌘V で貼り付けてください。",
     receiptCopiedText:"結果とリンクをコピーしました。",
     receiptFailed:"レシート画像を作成できませんでした。もう一度お試しください。",
-    thresholds:[1000,3000,8000], treat:1000
+    levelBands:{low:1000, ai:[3000,8000], ott:[2000,5000], mix:[3500,8000], high:15000}, treat:1000
   },
   "zh-CN": {
     cancelLink:"退订", cancelAria:"打开官方退订页面",
@@ -195,7 +213,13 @@ const L10N = {
     receiptKicker:"PLANMIX RECEIPT", receiptDate:"2026.12",
     receiptSub:"我的订阅账单", receiptCount:"付费订阅 {n} 项",
     receiptMonth:"月合计", receiptYear:"年合计",
-    receiptLevel:"订阅等级", levels:["订阅极简派","精明订阅者","省钱的重度用户","VIP 全订阅大师"],
+    receiptLevel:"订阅等级", levels:{
+      frugal:"零花费守门员", "ai-entry":"AI 小白入门", "ai-craft":"提示词工匠",
+      "ai-master":"AI 全栈大师", "ai-architect":"AI 全栈架构师",
+      "ott-value":"性价比追剧党", "ott-critic":"沙发影评人", "ott-king":"遥控器之王",
+      "mix-light":"精打细算混合派", "mix-mid":"工作娱乐平衡家", "mix-full":"全配人生订阅家",
+      "logout-vip":"工资登出 VIP"
+    },
     receiptFun:"一年约 {n} 杯奶茶的钱！", receiptSave:"整理后每月可省 {amount}",
     receiptEmpty:"还没有选择订阅。先去计算器添加吧。",
     receiptTag:"AI · 流媒体订阅费用计算器", receiptFilename:"planmix-receipt.png",
@@ -208,7 +232,7 @@ const L10N = {
     receiptCopiedImage:"图片已复制，在 X 发布窗口按 Ctrl+V 或 ⌘V 粘贴。",
     receiptCopiedText:"结果和链接已复制。",
     receiptFailed:"无法生成账单图片，请重试。",
-    thresholds:[50,150,400], treat:20
+    levelBands:{low:50, ai:[150,400], ott:[100,250], mix:[175,400], high:750}, treat:20
   }
 }[locale] || STRINGS.ko;
 const LABEL_TOKENS = {
@@ -652,9 +676,34 @@ function roundRect(ctx,x,y,w,h,r) {
   ctx.arcTo(x,y,x+w,y,radius);
   ctx.closePath();
 }
-function receiptLevel(value) {
-  const [a,b,c] = L10N.thresholds;
-  return value >= c ? 3 : value >= b ? 2 : value >= a ? 1 : 0;
+// 구독 레벨: 유료 구독의 AI / OTT 비중과 월 총액을 함께 보는 12단계.
+// 특수 금액대(1만 원 이하·15만 원 이상)를 먼저 가르고, 그다음 몰빵형과 밸런스형으로 나눈다.
+// 금액 구간은 언어별 통화 기준이라 L10N.levelBands 에 있다.
+function receiptLevel(active, totals) {
+  const bands = L10N.levelBands;
+  const currency = totals && totals.currency ? totals.currency : localCurrency;
+  const ai = active.filter(plan => plan.category !== "ott");
+  const ott = active.filter(plan => plan.category === "ott");
+  const sum = list => amounts(list)[currency];
+  const aiValue = sum(ai);
+  const ottValue = sum(ott);
+  const money = Number.isFinite(aiValue) && Number.isFinite(ottValue) && aiValue + ottValue > 0;
+  const aiShare = money ? aiValue / (aiValue + ottValue) : (active.length ? ai.length / active.length : 0);
+  const ottShare = money ? ottValue / (aiValue + ottValue) : (active.length ? ott.length / active.length : 0);
+  const value = totals && Number.isFinite(totals.value) ? totals.value : null;
+  if (value === null) {
+    // 환율을 못 받아 금액을 못 낼 때는 개수 비중으로만 가른다.
+    if (!active.length) return "frugal";
+    return aiShare >= 0.7 ? "ai-entry" : ottShare >= 0.7 ? "ott-value" : "mix-light";
+  }
+  if (value <= bands.low) return "frugal";
+  if (value >= bands.high) return aiShare >= 0.9 ? "ai-architect" : "logout-vip";
+  if (aiShare >= 0.7) return value <= bands.ai[0] ? "ai-entry" : value <= bands.ai[1] ? "ai-craft" : "ai-master";
+  if (ottShare >= 0.7) return value <= bands.ott[0] ? "ott-value" : value <= bands.ott[1] ? "ott-critic" : "ott-king";
+  return value <= bands.mix[0] ? "mix-light" : value <= bands.mix[1] ? "mix-mid" : "mix-full";
+}
+function receiptLevelName(active, totals) {
+  return L10N.levels[receiptLevel(active, totals)] || L10N.levels.frugal;
 }
 let receiptSnapshot = null;
 function receiptTotals(live) {
@@ -713,7 +762,7 @@ function makeTornEdge(seed) {
       notch = {start:x, end:Math.min(1, x + 0.02 + rnd() * 0.03), depth:0.62 + rnd() * 0.18};
     }
     if (notch && x <= notch.end) {
-      const t = Math.min(1, Math.max(0, (x - notch.start) / (notch.end - notch.start)));
+      const t = Math.min(1, Math.max(0, (x - notch.start) / Math.max(1e-4, notch.end - notch.start)));
       y = base + (notch.depth - base) * Math.sin(Math.PI * t);
     } else notch = null;
     if (rnd() < 0.018) y = Math.min(y, 0.015 + rnd() * 0.05);  // 얇게 붙어 남은 섬유
@@ -777,7 +826,8 @@ function tornPaperPath(ctx,x,y,w,h,edge,topDepth,bottomDepth) {
 }
 async function makeShareCard() {
   if (document.fonts?.ready) { try { await document.fonts.ready; } catch {} }
-  const {active, value:monthValue, currency} = receiptTotals();
+  const receiptData = receiptTotals();
+  const {active, value:monthValue, currency} = receiptData;
   const money = amount => amount === null ? "—" : format(amount, currency);
   const logos = await Promise.all(active.map(async plan => {
     const src = serviceLogo(plan.id);
@@ -936,13 +986,20 @@ async function makeShareCard() {
   ctx.fillText(monthValue === null ? "—" : money(monthValue * 12),right,y + 2);
   y += 38;
 
-  const level = L10N.levels[receiptLevel(monthValue || 0)];
+  const level = receiptLevelName(active, receiptData);
   ctx.textAlign = "left";
   ctx.font = '800 15px "Noto Sans KR",sans-serif';
   const labelW = ctx.measureText(L10N.receiptLevel).width;
-  ctx.font = '800 19px "Noto Sans KR",sans-serif';
-  const levelW = ctx.measureText(level).width;
-  const pillW = labelW + levelW + 62;
+  const pillRoom = paperW - 108;
+  let levelFont = 19, levelW = 0;
+  // 긴 레벨 이름도 종이 폭 안에 들어오도록 글자를 줄이고, 마지막에는 가로만 눌러 그린다.
+  do {
+    ctx.font = `800 ${levelFont}px "Noto Sans KR",sans-serif`;
+    levelW = ctx.measureText(level).width;
+    if (labelW + levelW + 62 <= pillRoom || levelFont === 13) break;
+    levelFont -= 1;
+  } while (levelFont >= 13);
+  const pillW = Math.min(labelW + levelW + 62, pillRoom);
   ctx.save();
   ctx.fillStyle = "#0f172a";
   roundRect(ctx,left,y,pillW,46,23);
@@ -952,8 +1009,8 @@ async function makeShareCard() {
   ctx.font = '800 15px "Noto Sans KR",sans-serif';
   ctx.fillText(L10N.receiptLevel,left + 20,y + 29);
   ctx.fillStyle = "#ffffff";
-  ctx.font = '800 19px "Noto Sans KR",sans-serif';
-  ctx.fillText(level,left + 20 + labelW + 22,y + 29);
+  ctx.font = `800 ${levelFont}px "Noto Sans KR",sans-serif`;
+  ctx.fillText(level,left + 20 + labelW + 22,y + 29,pillW - labelW - 42);
   y += 66;
 
   if (active.length && monthValue !== null) {
@@ -1180,7 +1237,8 @@ function receiptItem(plan) {
   return li;
 }
 function renderReceiptPaper() {
-  const {active, value, currency} = receiptTotals();
+  const receiptData = receiptTotals();
+  const {active, value, currency} = receiptData;
   const money = amount => amount === null ? "—" : format(amount, currency);
   const saving = receiptSaving(active);
   const nodes = [];
@@ -1208,7 +1266,7 @@ function renderReceiptPaper() {
   totals.append(monthRow,yearRow);
   nodes.push(totals);
   const badge = element("p","rp-level");
-  badge.append(element("span","",L10N.receiptLevel),element("strong","",L10N.levels[receiptLevel(value || 0)]));
+  badge.append(element("span","",L10N.receiptLevel),element("strong","",receiptLevelName(active, receiptData)));
   nodes.push(badge);
   if (active.length && value !== null) {
     const count = Math.max(1,Math.round(value * 12 / L10N.treat));
@@ -1234,7 +1292,7 @@ function renderReceiptPaper() {
   if (!receiptTear) receiptTear = {bottom:makeTornEdge(tornSeed()), top:makeTornEdge(tornSeed())};
   nodes.push(tornEdgeNode(receiptTear.bottom));
   receiptPaper.replaceChildren(...nodes);
-  receiptPaper.setAttribute("aria-label",L10N.receiptSub + " · " + L10N.levels[receiptLevel(value || 0)]);
+  receiptPaper.setAttribute("aria-label",L10N.receiptSub + " · " + receiptLevelName(active, receiptData));
 }
 function sizeReceipt() {
   if (!receiptOpen || printing) return;
