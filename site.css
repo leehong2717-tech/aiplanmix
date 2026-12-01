@@ -177,4 +177,4 @@ footer strong{color:var(--navy)}
 .tips{padding-left:20px;color:var(--muted);font-size:14px}
 .tips li+li{margin-top:8px}
 @media(max-width:750px){.row{grid-template-columns:32px minmax(0,1fr) minmax(92px,115px) 39px}.money{padding:6px 4px}.plan-pick{font-size:11px}}
-@media(max-width:420px){.lang-flag{width:18px;height:13px}.language-switch a{font-size:11px;gap:3px;padding:4px 5px}.theme-toggle{width:32px;height:30px}}
+@media(max-width:420px){.lang-flag{width:18px;height:13px}.theme-toggle{width:32px;height:30px}}
