@@ -77,6 +77,27 @@ function renderSavingsResult(subscriptions, tasks, lightUse, protectedIds) {
     list.append(row);
   }
   savingsBody.append(list,element("p","quiet","절약액은 다음 결제부터 모든 변경을 적용한 경우의 추정치예요. 사용 한도, 저장공간, 번들 혜택, 갱신일을 확인한 뒤 변경하세요."));
+  const shortcuts = element("section","cancel-shortcuts","");
+  shortcuts.append(element("h3","",L10N.cancelTitle));
+  const shortcutList = element("ul","cancel-list","");
+  for (const plan of subscriptions) {
+    const url = typeof cancelPages !== "undefined" ? cancelPages[plan.id] : "";
+    const item = element("li","cancel-item","");
+    const name = element("span","cancel-name",plan.name);
+    const price = element("span","cancel-price",format(plan.price,plan.currency));
+    item.append(name,price);
+    if (url) {
+      const link = element("a","cancel-link",L10N.cancelLink + " ↗");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.title = plan.name + " — " + L10N.cancelAria;
+      item.append(link);
+    }
+    shortcutList.append(item);
+  }
+  shortcuts.append(shortcutList,element("p","quiet",L10N.cancelNote));
+  savingsBody.append(shortcuts);
   const back = element("button","btn","다시 답하기");
   back.type = "button";
   back.addEventListener("click",() => renderSavingsForm(subscriptions));

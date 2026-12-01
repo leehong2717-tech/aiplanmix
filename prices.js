@@ -152,3 +152,40 @@ const official = {
   ...Object.fromEntries(Object.entries(extraServices).map(([id,[,url]]) => [id,url])),
   ...Object.fromEntries(Object.entries(ottServices).map(([id,meta]) => [id,meta.official]))
 };
+
+// 각 서비스의 공식 해지·구독 관리 페이지. 2026년 12월 1일 하나씩 열어 확인한 주소만 넣었습니다.
+// 로그인이 필요한 페이지가 많고, 앱스토어·통신사 결제분은 해당 결제처에서 해지해야 합니다.
+const cancelPages = {
+  chatgpt:"https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription",
+  gemini:"https://support.google.com/gemini/answer/14517446",
+  claude:"https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription",
+  perplexity:"https://www.perplexity.ai/help-center/en/articles/10354283-canceling-a-subscription",
+  copilot:"https://support.microsoft.com/accounts-billing/subscriptions/cancel-your-microsoft-subscription",
+  grok:"https://grok.com/dashboard/billing",
+  notebook:"https://support.google.com/gemini/answer/14517446",
+  deepseek:"https://platform.deepseek.com/usage",
+  cursor:"https://cursor.com/help/account-and-billing/cancel",
+  github:"https://docs.github.com/en/copilot/how-tos/manage-your-account/view-and-change-your-copilot-plan",
+  lovable:"https://docs.lovable.dev/introduction/manage-subscription",
+  replit:"https://docs.replit.com/help/subscriptions",
+  windsurf:"https://app.devin.ai/settings/plans",
+  bolt:"https://support.bolt.new/account/billing",
+  midjourney:"https://docs.midjourney.com/hc/en-us/articles/25384024738573-Canceling-Your-Subscription",
+  firefly:"https://account.adobe.com/plans",
+  runway:"https://help.runwayml.com/hc/en-us/articles/21668396605971-How-do-I-cancel-my-plan",
+  elevenlabs:"https://elevenlabs.io/docs/help-center/account/cancellation-refunds/how-do-i-cancel-my-subscription",
+  canva:"https://www.canva.com/help/cancel-canva-plan/",
+  capcut:"https://www.capcut.com/help/cancel-subscription",
+  kling:"https://kling.ai/app/membership",
+  suno:"https://help.suno.com/en/articles/4797249",
+  netflix:"https://www.netflix.com/cancelplan",
+  disney:"https://help.disneyplus.com/article/disneyplus-cancel",
+  tving:"https://www.tving.com/my/pay",
+  wavve:"https://www.wavve.com/my",
+  watcha:"https://watcha.com/ko/settings",
+  appletv:"https://support.apple.com/118428",
+  coupang:"https://news.coupang.com/archives/64216/",
+  naverplus:"https://nid.naver.com/membership/subscribe",
+  youtube:"https://support.google.com/youtube/answer/6308278",
+  spotify:"https://www.spotify.com/account/subscription/"
+};

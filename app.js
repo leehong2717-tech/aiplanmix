@@ -118,6 +118,87 @@ const STRINGS = {
   }
 };
 const S = STRINGS[locale] || STRINGS.ko;
+S.shareButton = document.getElementById("shareOpen")?.textContent.trim() || "공유하기";
+
+// 영수증·해지 링크 문구. app.js 는 네 언어가 같은 코드를 쓰고 <html lang> 으로만 갈립니다.
+const L10N = {
+  ko: {
+    cancelLink:"구독 해지", cancelAria:"공식 해지 페이지 열기",
+    cancelTitle:"선택한 구독 해지 바로가기",
+    cancelNote:"공식 해지·구독 관리 페이지가 새 창에서 열립니다. 로그인한 뒤 진행하세요.",
+    receiptKicker:"PLANMIX RECEIPT", receiptDate:"2026.12",
+    receiptSub:"내 구독료 영수증", receiptCount:"유료 구독 {n}개",
+    receiptMonth:"월 합계", receiptYear:"연 합계",
+    receiptLevel:"구독 레벨", levels:["구독 미니멀리스트","스마트 구독러","알짜 헤비 구독러","VIP 풀구독 마스터"],
+    receiptFun:"1년이면 치킨 약 {n}마리 값!", receiptSave:"정리하면 월 {amount} 아낄 수 있어요",
+    receiptEmpty:"아직 고른 구독이 없어요. 계산기에 구독을 추가해 보세요.",
+    receiptTag:"AI · OTT 구독료 계산기", receiptFilename:"planmix-receipt.png",
+    receiptPrint:"영수증 뽑기", receiptHide:"영수증 접기",
+    receiptSaveImage:"영수증 이미지 저장 (PNG)", receiptCopyImage:"이미지 복사",
+    receiptCopyText:"결과와 링크 복사", receiptOpenX:"X 작성창 열기 ↗",
+    receiptCopiedImage:"이미지를 복사했어요. X 작성창에서 Ctrl+V 또는 ⌘V로 붙여넣으세요.",
+    receiptCopiedText:"결과와 링크를 복사했어요.",
+    receiptFailed:"영수증 이미지를 만들지 못했어요. 다시 시도해 주세요.",
+    thresholds:[10000,30000,70000], treat:20000
+  },
+  en: {
+    cancelLink:"Cancel plan", cancelAria:"Open the official cancellation page",
+    cancelTitle:"Cancellation shortcuts for your picks",
+    cancelNote:"Each link opens the provider's official cancel or subscription page in a new tab. Sign in there to finish.",
+    receiptKicker:"PLANMIX RECEIPT", receiptDate:"2026.12",
+    receiptSub:"Your subscription receipt", receiptCount:"{n} paid subscriptions",
+    receiptMonth:"Monthly total", receiptYear:"Yearly total",
+    receiptLevel:"Subscriber level", levels:["Subscription minimalist","Smart subscriber","Heavy but savvy subscriber","VIP all-in master"],
+    receiptFun:"That is about {n} lattes a year!", receiptSave:"Trimming overlaps saves {amount} a month",
+    receiptEmpty:"No paid subscriptions picked yet. Add a few in the calculator.",
+    receiptTag:"AI · streaming subscription calculator", receiptFilename:"planmix-receipt.png",
+    receiptPrint:"Print receipt", receiptHide:"Hide receipt",
+    receiptSaveImage:"Save receipt image (PNG)", receiptCopyImage:"Copy image",
+    receiptCopyText:"Copy results and link", receiptOpenX:"Open X composer ↗",
+    receiptCopiedImage:"Image copied. Paste it in X with Ctrl+V or ⌘V.",
+    receiptCopiedText:"Results and link copied.",
+    receiptFailed:"Could not build the receipt image. Please try again.",
+    thresholds:[8,25,55], treat:5
+  },
+  ja: {
+    cancelLink:"解約する", cancelAria:"公式の解約ページを開く",
+    cancelTitle:"選んだサービスの解約リンク",
+    cancelNote:"各リンクは公式の解約・契約管理ページを新しいタブで開きます。ログインして手続きしてください。",
+    receiptKicker:"PLANMIX RECEIPT", receiptDate:"2026.12",
+    receiptSub:"サブスク料金のレシート", receiptCount:"有料契約 {n}件",
+    receiptMonth:"月合計", receiptYear:"年合計",
+    receiptLevel:"サブスクレベル", levels:["サブスクミニマリスト","スマートサブスクラー","お得ヘビー契約者","VIPフルサブスクマスター"],
+    receiptFun:"1年でラーメン約{n}杯分！", receiptSave:"見直すと月{amount}節約できます",
+    receiptEmpty:"まだ契約を選んでいません。計算機で追加してください。",
+    receiptTag:"AI・動画サブスク料金計算ツール", receiptFilename:"planmix-receipt.png",
+    receiptPrint:"レシートを印刷", receiptHide:"レシートを閉じる",
+    receiptSaveImage:"レシート画像を保存（PNG）", receiptCopyImage:"画像をコピー",
+    receiptCopyText:"結果とリンクをコピー", receiptOpenX:"Xの投稿画面を開く ↗",
+    receiptCopiedImage:"画像をコピーしました。Xの投稿画面で Ctrl+V または ⌘V で貼り付けてください。",
+    receiptCopiedText:"結果とリンクをコピーしました。",
+    receiptFailed:"レシート画像を作成できませんでした。もう一度お試しください。",
+    thresholds:[1000,3000,8000], treat:1000
+  },
+  "zh-CN": {
+    cancelLink:"退订", cancelAria:"打开官方退订页面",
+    cancelTitle:"已选服务的退订入口",
+    cancelNote:"每个链接会在新窗口打开官方退订或订阅管理页面，登录后即可办理。",
+    receiptKicker:"PLANMIX RECEIPT", receiptDate:"2026.12",
+    receiptSub:"我的订阅账单", receiptCount:"付费订阅 {n} 项",
+    receiptMonth:"月合计", receiptYear:"年合计",
+    receiptLevel:"订阅等级", levels:["订阅极简派","精明订阅者","省钱的重度用户","VIP 全订阅大师"],
+    receiptFun:"一年约 {n} 杯奶茶的钱！", receiptSave:"整理后每月可省 {amount}",
+    receiptEmpty:"还没有选择订阅。先去计算器添加吧。",
+    receiptTag:"AI · 流媒体订阅费用计算器", receiptFilename:"planmix-receipt.png",
+    receiptPrint:"打印账单", receiptHide:"收起账单",
+    receiptSaveImage:"保存账单图片（PNG）", receiptCopyImage:"复制图片",
+    receiptCopyText:"复制结果和链接", receiptOpenX:"打开 X 发布窗口 ↗",
+    receiptCopiedImage:"图片已复制，在 X 发布窗口按 Ctrl+V 或 ⌘V 粘贴。",
+    receiptCopiedText:"结果和链接已复制。",
+    receiptFailed:"无法生成账单图片，请重试。",
+    thresholds:[50,150,400], treat:20
+  }
+}[locale] || STRINGS.ko;
 const LABEL_TOKENS = {
   en:[["광고형 스탠다드","Standard with ads"],["Premium 베이직","Premium Basic"],["Premium 개인","Premium Individual"],["Premium 학생","Premium Student"],["Premium 듀오 (2인)","Premium Duo (2 people)"],["와우 멤버십","WOW membership"],["멤버십 연간 월 환산","Annual ÷ 12"],["멤버십 월간","Monthly"],["Apple TV (단일 요금)","Apple TV (single plan)"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","annual ÷ 12"],["12개월 월 환산","12 months ÷ 12"],["스탠다드","Standard"],["프리미엄","Premium"],["베이직","Basic"],["월 결제","monthly"]],
   ja:[["광고형 스탠다드","広告付きスタンダード"],["Premium 베이직","Premiumベーシック"],["Premium 개인","Premium個人"],["Premium 학생","Premium学生"],["Premium 듀오 (2인)","Premiumデュオ（2人）"],["와우 멤버십","WOWメンバーシップ"],["멤버십 연간 월 환산","年会費の月換算"],["멤버십 월간","月額"],["Apple TV (단일 요금)","Apple TV（単一料金）"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","年払いの月換算"],["12개월 월 환산","12か月の月換算"],["스탠다드","スタンダード"],["프리미엄","プレミアム"],["베이직","ベーシック"],["월 결제","月払い"]],
@@ -433,9 +514,19 @@ function planRow(plan) {
     });
     name.append(picker);
   }
+  const links = element("div", "service-links");
   const source = element("a", "service-source", S.official);
   source.href = official[plan.id]; source.target = "_blank"; source.rel = "noopener";
-  name.append(source);
+  links.append(source);
+  const cancelUrl = typeof cancelPages !== "undefined" ? cancelPages[plan.id] : "";
+  if (cancelUrl) {
+    const cancel = element("a", "service-cancel", L10N.cancelLink + " ↗");
+    cancel.href = cancelUrl; cancel.target = "_blank"; cancel.rel = "noopener";
+    cancel.title = plan.name + " — " + L10N.cancelAria;
+    cancel.setAttribute("aria-label", plan.name + " " + L10N.cancelLink);
+    links.append(cancel);
+  }
+  name.append(links);
   function clearPreset() {
     delete plan.preset;
     if (picker) picker.value = "";
@@ -538,11 +629,58 @@ function shareData() {
   return {title:"내 구독료 · 플랜믹스", text:lines.join("\n"), url:location.protocol === "file:" ? "https://ai-plan-meter-kr.vcgrywnf6v.chatgpt.site/" : location.origin + location.pathname};
 }
 let shareImage = null;
-async function makeShareCard() {
-  const {monthly} = calculated;
+function roundRect(ctx,x,y,w,h,r) {
+  const radius = Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+radius,y);
+  ctx.arcTo(x+w,y,x+w,y+h,radius);
+  ctx.arcTo(x+w,y+h,x,y+h,radius);
+  ctx.arcTo(x,y+h,x,y,radius);
+  ctx.arcTo(x,y,x+w,y,radius);
+  ctx.closePath();
+}
+function receiptLevel(value) {
+  const [a,b,c] = L10N.thresholds;
+  return value >= c ? 3 : value >= b ? 2 : value >= a ? 1 : 0;
+}
+function receiptTotals() {
   const active = plans.filter(plan => plan.enabled && plan.price > 0);
-  const visible = active;
-  const logos = await Promise.all(visible.map(async plan => {
+  const monthly = amounts(active);
+  const currency = currencies.find(code => monthly[code] !== null) || localCurrency;
+  return {active, monthly, currency, value:monthly[currency]};
+}
+function receiptSaving(active) {
+  const items = typeof bundleItems === "function" ? bundleItems(active) : [];
+  let total = 0, currency = null, mixed = false;
+  for (const item of items) {
+    if (!item.saving) continue;
+    if (currency && currency !== item.saving.currency) mixed = true;
+    currency = item.saving.currency;
+    total += item.saving.amount;
+  }
+  return currency && !mixed && total > 0 ? {amount:total, currency} : null;
+}
+function tornPath(ctx,x,y,w,h,notch) {
+  ctx.beginPath();
+  ctx.moveTo(x,y);
+  for (let px = x; px < x + w; px += notch * 2) {
+    ctx.lineTo(Math.min(px + notch, x + w), y + notch * 0.62);
+    ctx.lineTo(Math.min(px + notch * 2, x + w), y);
+  }
+  ctx.lineTo(x + w, y);
+  ctx.lineTo(x + w, y + h);
+  for (let px = x + w; px > x; px -= notch * 2) {
+    ctx.lineTo(Math.max(px - notch, x), y + h - notch * 0.62);
+    ctx.lineTo(Math.max(px - notch * 2, x), y + h);
+  }
+  ctx.lineTo(x, y + h);
+  ctx.closePath();
+}
+async function makeShareCard() {
+  if (document.fonts?.ready) { try { await document.fonts.ready; } catch {} }
+  const {active, value:monthValue, currency} = receiptTotals();
+  const money = amount => amount === null ? "—" : format(amount, currency);
+  const logos = await Promise.all(active.map(async plan => {
     const src = serviceLogo(plan.id);
     if (!src) return null;
     const image = new Image();
@@ -550,93 +688,425 @@ async function makeShareCard() {
     try { await image.decode(); return image; } catch { return null; }
   }));
   const brand = new Image();
-  brand.src = new URL("/brand.svg",location.href).href;
+  brand.src = new URL("brand.svg",location.href).href;
   try { await brand.decode(); } catch {}
+
+  const saving = receiptSaving(active);
+  const rowHeight = 54;
+  const paperX = 52, paperW = 896;
+  const headerHeight = 232;
+  const listHeight = Math.max(active.length, 1) * rowHeight;
+  const summaryHeight = 178;
+  const funHeight = active.length ? 92 : 0;
+  const saveHeight = saving ? 62 : 0;
+  const footerHeight = 188;
+  const paperH = headerHeight + listHeight + summaryHeight + funHeight + saveHeight + footerHeight;
   const canvas = get("sharePreview");
-  canvas.height = 470 + Math.ceil(visible.length / 2) * 54;
+  canvas.width = 1000;
+  canvas.height = paperH + 96;
+
   const ctx = canvas.getContext("2d");
-  const gradient = ctx.createLinearGradient(0,0,canvas.width,canvas.height);
-  gradient.addColorStop(0,"#0f172a");
-  gradient.addColorStop(1,"#1e3a8a");
-  ctx.fillStyle = gradient;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const back = ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+  back.addColorStop(0,"#0b1120");
+  back.addColorStop(1,"#1e3a8a");
+  ctx.fillStyle = back;
   ctx.fillRect(0,0,canvas.width,canvas.height);
-  const glow = ctx.createRadialGradient(970,5,0,970,5,520);
-  glow.addColorStop(0,"#38bdf8");
+  const glow = ctx.createRadialGradient(880,-40,0,880,-40,700);
+  glow.addColorStop(0,"#38bdf866");
   glow.addColorStop(1,"#38bdf800");
   ctx.fillStyle = glow;
   ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.strokeStyle = "#38bdf833";
-  ctx.lineWidth = 48;
-  for (const radius of [229,277,325]) {
+  ctx.strokeStyle = "#38bdf81f";
+  ctx.lineWidth = 26;
+  for (const radius of [300,352,404]) {
     ctx.beginPath();
-    ctx.arc(835,84,radius,0,Math.PI * 2);
+    ctx.arc(905,10,radius,0,Math.PI * 2);
     ctx.stroke();
   }
-  const line = (text,size,y,x=52,width=canvas.width-104,color="#f4f3ff") => {
-    ctx.fillStyle = color;
-    ctx.font = "700 " + size + 'px "Noto Sans KR", sans-serif';
-    ctx.fillText(text,x,y,width);
+
+  const paperY = 48;
+  ctx.save();
+  ctx.shadowColor = "#02061780";
+  ctx.shadowBlur = 34;
+  ctx.shadowOffsetY = 14;
+  tornPath(ctx,paperX,paperY,paperW,paperH,14);
+  ctx.fillStyle = "#FCFCFA";
+  ctx.fill();
+  ctx.restore();
+  tornPath(ctx,paperX,paperY,paperW,paperH,14);
+  ctx.clip();
+
+  const ink = "#1e293b", soft = "#5a6b84", accent = "#0284c7";
+  const left = paperX + 54, right = paperX + paperW - 54;
+  let y = paperY + 26;
+
+  if (brand.naturalWidth) ctx.drawImage(brand,left,y,58,58);
+  ctx.fillStyle = ink;
+  ctx.font = '800 33px "Manrope","Noto Sans KR",sans-serif';
+  ctx.textAlign = "left";
+  ctx.fillText(L10N.receiptKicker,left + 74,y + 27);
+  ctx.font = '700 19px "Manrope","Noto Sans KR",sans-serif';
+  ctx.fillStyle = accent;
+  ctx.fillText(L10N.receiptDate,left + 74,y + 53);
+  ctx.textAlign = "right";
+  ctx.font = '700 19px "Noto Sans KR",sans-serif';
+  ctx.fillStyle = soft;
+  ctx.fillText(fillTemplate(L10N.receiptCount,{n:String(active.length)}),right,y + 28);
+  ctx.fillStyle = ink;
+  ctx.font = '800 26px "Noto Sans KR",sans-serif';
+  ctx.fillText(L10N.receiptSub,right,y + 60);
+  y += 100;
+
+  const rule = (yy,dash) => {
+    ctx.save();
+    ctx.strokeStyle = "#c7d3e2";
+    ctx.lineWidth = 2;
+    ctx.setLineDash(dash ? [9,9] : []);
+    ctx.beginPath();
+    ctx.moveTo(left,yy);
+    ctx.lineTo(right,yy);
+    ctx.stroke();
+    ctx.restore();
   };
-  line("플랜믹스  /  내 구독료",26,64,118,806,"#bfdbfe");
-  if (brand.naturalWidth) ctx.drawImage(brand,52,30,52,52);
-  line("월 " + showAmounts(monthly),57,157,52,896,"#7dd3fc");
-  line("연 " + showAmounts(monthly,12),35,223);
-  line("계산에 포함된 유료 구독 " + active.length + "개",25,290,52,896,"#c7dbf5");
-  visible.forEach((plan,index) => {
+  rule(y,true);
+  y += 26;
+
+  if (!active.length) {
+    ctx.textAlign = "left";
+    ctx.fillStyle = soft;
+    ctx.font = '700 22px "Noto Sans KR",sans-serif';
+    ctx.fillText(L10N.receiptEmpty,left,y + 30,paperW - 108);
+  }
+  for (const plan of active) {
+    const index = active.indexOf(plan);
     const label = planLabel(catalog[plan.id]?.[plan.preset]?.[0]);
-    const x = 52 + index % 2 * 450;
-    const y = 365 + Math.floor(index / 2) * 54;
-    ctx.fillStyle = "#fff";
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x,y-28,38,38,9); ctx.fill(); }
-    else ctx.fillRect(x,y-28,38,38);
+    ctx.textAlign = "left";
+    ctx.fillStyle = ink;
+    ctx.font = '800 23px "Noto Sans KR",sans-serif';
+    ctx.fillText(plan.name,left,y + 32,470);
+    if (label) {
+      ctx.fillStyle = soft;
+      ctx.font = '600 16px "Noto Sans KR",sans-serif';
+      ctx.fillText(label,left,y + 52,470);
+    }
+    ctx.textAlign = "right";
+    ctx.fillStyle = ink;
+    ctx.font = '800 23px "Manrope","Noto Sans KR",sans-serif';
+    const converted = plan.currency === currency ? plan.price : convert(plan.price,plan.currency,currency);
+    ctx.fillText(converted === null ? "—" : money(converted),right,y + 34);
     const logo = logos[index];
-    if (logo) ctx.drawImage(logo,x+6,y-22,26,26);
-    else line(plan.icon,20,y-2,x+8,22,"#1e3a8a");
-    line(plan.name,20,y-6,x+49,370);
-    if (label) line(label,15,y+15,x+49,370,"#c7dbf5");
-  });
-  line(new URL(shareData().url).hostname,21,canvas.height-48,52,896,"#93c5fd");
+    if (logo) {
+      ctx.save();
+      ctx.fillStyle = "#eef3fa";
+      roundRect(ctx,right - 186,y + 10,34,34,9);
+      ctx.fill();
+      ctx.restore();
+      ctx.drawImage(logo,right - 181,y + 15,24,24);
+    }
+    y += rowHeight;
+  }
+  y += 4;
+  rule(y,true);
+  y += 44;
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = soft;
+  ctx.font = '700 21px "Noto Sans KR",sans-serif';
+  ctx.fillText(L10N.receiptMonth,left,y);
+  ctx.textAlign = "right";
+  ctx.fillStyle = ink;
+  ctx.font = '900 40px "Manrope","Noto Sans KR",sans-serif';
+  ctx.fillText(money(monthValue),right,y + 6);
+  y += 54;
+  ctx.textAlign = "left";
+  ctx.fillStyle = soft;
+  ctx.font = '700 19px "Noto Sans KR",sans-serif';
+  ctx.fillText(L10N.receiptYear,left,y);
+  ctx.textAlign = "right";
+  ctx.font = '800 24px "Manrope","Noto Sans KR",sans-serif';
+  ctx.fillText(monthValue === null ? "—" : money(monthValue * 12),right,y + 2);
+  y += 38;
+
+  const level = L10N.levels[receiptLevel(monthValue || 0)];
+  ctx.textAlign = "left";
+  ctx.font = '800 15px "Noto Sans KR",sans-serif';
+  const labelW = ctx.measureText(L10N.receiptLevel).width;
+  ctx.font = '800 19px "Noto Sans KR",sans-serif';
+  const levelW = ctx.measureText(level).width;
+  const pillW = labelW + levelW + 62;
+  ctx.save();
+  ctx.fillStyle = "#0f172a";
+  roundRect(ctx,left,y,pillW,46,23);
+  ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = "#7dd3fc";
+  ctx.font = '800 15px "Noto Sans KR",sans-serif';
+  ctx.fillText(L10N.receiptLevel,left + 20,y + 29);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = '800 19px "Noto Sans KR",sans-serif';
+  ctx.fillText(level,left + 20 + labelW + 22,y + 29);
+  y += 66;
+
+  if (active.length && monthValue !== null) {
+    const count = Math.max(1,Math.round(monthValue * 12 / L10N.treat));
+    ctx.save();
+    ctx.fillStyle = "#e0f2fe";
+    roundRect(ctx,left,y - 14,paperW - 108,68,16);
+    ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = "#0c4a6e";
+    ctx.font = '800 24px "Noto Sans KR",sans-serif';
+    ctx.textAlign = "left";
+    ctx.fillText(fillTemplate(L10N.receiptFun,{n:String(count)}),left + 24,y + 29,paperW - 160);
+    y += funHeight;
+  }
+
+  if (saving) {
+    ctx.save();
+    ctx.fillStyle = "#dcfce7";
+    roundRect(ctx,left,y - 14,paperW - 108,58,16);
+    ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = "#14532d";
+    ctx.font = '800 21px "Noto Sans KR",sans-serif';
+    ctx.textAlign = "left";
+    const savedValue = saving.currency === currency ? saving.amount : convert(saving.amount,saving.currency,currency);
+    ctx.fillText(fillTemplate(L10N.receiptSave,{amount:savedValue === null ? format(saving.amount,saving.currency) : format(savedValue,currency)}),left + 24,y + 24,paperW - 160);
+    y += saveHeight;
+  }
+
+  const footY = paperY + paperH - footerHeight + 34;
+  rule(footY,true);
+  ctx.textAlign = "center";
+  ctx.fillStyle = ink;
+  ctx.font = '900 26px "Manrope","Noto Sans KR",sans-serif';
+  ctx.fillText(new URL(shareData().url).hostname,canvas.width / 2,footY + 48);
+  ctx.fillStyle = soft;
+  ctx.font = '600 16px "Noto Sans KR",sans-serif';
+  ctx.fillText(L10N.receiptTag,canvas.width / 2,footY + 76);
+  let barX = canvas.width / 2 - 150;
+  for (let i = 0; i < 58; i++) {
+    const width = i % 4 === 0 ? 4 : i % 3 === 0 ? 2 : 3;
+    ctx.fillStyle = i % 5 === 0 ? "#0f172a" : "#334155";
+    ctx.fillRect(barX,footY + 88,width,24);
+    barX += width + 3;
+  }
+  ctx.restore();
+
   const bytes = Uint8Array.from(atob(canvas.toDataURL("image/png").split(",")[1]), char => char.charCodeAt(0));
-  shareImage = new File([bytes],"planmix.png",{type:"image/png"});
+  shareImage = new File([bytes],L10N.receiptFilename,{type:"image/png"});
+  return shareImage;
 }
 async function saveShareCard() {
-  const file = shareImage;
-  if (!file) return;
-  const url = URL.createObjectURL(file);
+  if (!shareImage) await makeShareCard();
+  if (!shareImage) return;
+  const url = URL.createObjectURL(shareImage);
   const link = element("a","");
   link.href = url;
-  link.download = file.name;
+  link.download = shareImage.name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url),1000);
 }
-const shareDialog = get("shareDialog");
-get("shareOpen").addEventListener("click", async () => {
-  const {title,text,url} = shareData();
-  get("shareX").href = "https://x.com/intent/tweet?" + new URLSearchParams({text:title + "\n" + text,url});
-  shareImage = null;
-  get("sharePreview").hidden = true;
-  get("copyShareImage").disabled = true;
-  get("saveShareImage").disabled = true;
-  get("shareStatus").textContent = "공유 이미지를 만드는 중…";
-  shareDialog.showModal();
+
+// 감열지 영수증 프린터 효과음 — 외부 파일 없이 Web Audio 로 합성한다.
+// 사용자가 영수증 뽑기 버튼을 누른 순간에만 재생하고, 실패해도 조용히 넘어간다.
+let audioContext = null;
+let printerSoundOn = true;
+try { printerSoundOn = localStorage.getItem("planmix-print-sound") !== "off"; } catch {}
+function printerSound() {
+  if (!printerSoundOn) return;
+  try {
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return;
+    audioContext = audioContext || new AudioCtor();
+    if (audioContext.state === "suspended") audioContext.resume();
+    const ctx = audioContext;
+    const now = ctx.currentTime;
+    const duration = 0.46;
+    const buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * duration), ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      const pulse = 0.55 + 0.45 * Math.sin((i / data.length) * Math.PI * 2 * 34);
+      data[i] = (Math.random() * 2 - 1) * pulse;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const band = ctx.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = 2300;
+    band.Q.value = 0.8;
+    const high = ctx.createBiquadFilter();
+    high.type = "highpass";
+    high.frequency.value = 1100;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + 0.05);
+    gain.gain.setValueAtTime(0.15, now + duration - 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    noise.connect(band);
+    band.connect(high);
+    high.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+    noise.stop(now + duration);
+    const clickAt = now + duration + 0.015;
+    const click = ctx.createOscillator();
+    const clickGain = ctx.createGain();
+    click.type = "triangle";
+    click.frequency.setValueAtTime(1500, clickAt);
+    click.frequency.exponentialRampToValueAtTime(300, clickAt + 0.05);
+    clickGain.gain.setValueAtTime(0.13, clickAt);
+    clickGain.gain.exponentialRampToValueAtTime(0.0001, clickAt + 0.06);
+    click.connect(clickGain);
+    clickGain.connect(ctx.destination);
+    click.start(clickAt);
+    click.stop(clickAt + 0.08);
+  } catch {}
+}
+const soundToggle = get("receiptSound");
+function paintSoundToggle() {
+  if (!soundToggle) return;
+  soundToggle.textContent = printerSoundOn ? "🔊" : "🔇";
+  soundToggle.setAttribute("aria-pressed", String(printerSoundOn));
+}
+paintSoundToggle();
+if (soundToggle) {
+  soundToggle.addEventListener("click", () => {
+    printerSoundOn = !printerSoundOn;
+    try { localStorage.setItem("planmix-print-sound", printerSoundOn ? "on" : "off"); } catch {}
+    paintSoundToggle();
+  });
+}
+const receiptDrawer = get("receiptDrawer");
+const receiptPaper = get("receiptPaper");
+const receiptSlot = get("receiptSlot");
+const receiptToggle = get("shareOpen");
+let receiptOpen = false;
+
+function receiptItem(plan) {
+  const li = element("li","rp-item");
+  const name = element("span","rp-name",plan.name);
+  const logo = serviceLogo(plan.id);
+  if (logo) {
+    const image = document.createElement("img");
+    image.src = logo; image.alt = ""; image.width = 18; image.height = 18;
+    name.prepend(image);
+  }
+  const label = planLabel(catalog[plan.id]?.[plan.preset]?.[0]);
+  if (label) name.append(element("em","",label));
+  const {currency} = receiptTotals();
+  const converted = plan.currency === currency ? plan.price : convert(plan.price,plan.currency,currency);
+  li.append(name,element("span","rp-price",converted === null ? "—" : format(converted,currency)));
+  return li;
+}
+function renderReceiptPaper() {
+  const {active, value, currency} = receiptTotals();
+  const money = amount => amount === null ? "—" : format(amount, currency);
+  const saving = receiptSaving(active);
+  const nodes = [];
+  const head = element("div","rp-head");
+  const brand = document.createElement("img");
+  brand.src = "brand.svg"; brand.alt = ""; brand.width = 30; brand.height = 30;
+  const kicker = element("div","rp-kicker");
+  kicker.append(element("strong","",L10N.receiptKicker),element("span","",L10N.receiptDate));
+  head.append(brand,kicker,element("p","rp-title",L10N.receiptSub));
+  head.append(element("p","rp-count",fillTemplate(L10N.receiptCount,{n:String(active.length)})));
+  nodes.push(head,element("div","rp-rule"));
+  if (active.length) {
+    const list = element("ul","rp-items");
+    for (const plan of active) list.append(receiptItem(plan));
+    nodes.push(list);
+  } else {
+    nodes.push(element("p","rp-empty",L10N.receiptEmpty));
+  }
+  nodes.push(element("div","rp-rule"));
+  const totals = element("div","rp-totals");
+  const monthRow = element("div","rp-total-row");
+  monthRow.append(element("span","",L10N.receiptMonth),element("strong","rp-grand",money(value)));
+  const yearRow = element("div","rp-total-row is-sub");
+  yearRow.append(element("span","",L10N.receiptYear),element("strong","",value === null ? "—" : money(value * 12)));
+  totals.append(monthRow,yearRow);
+  nodes.push(totals);
+  const badge = element("p","rp-level");
+  badge.append(element("span","",L10N.receiptLevel),element("strong","",L10N.levels[receiptLevel(value || 0)]));
+  nodes.push(badge);
+  if (active.length && value !== null) {
+    const count = Math.max(1,Math.round(value * 12 / L10N.treat));
+    nodes.push(element("p","rp-fun",fillTemplate(L10N.receiptFun,{n:String(count)})));
+  }
+  if (saving) {
+    const saved = saving.currency === currency ? saving.amount : convert(saving.amount,saving.currency,currency);
+    nodes.push(element("p","rp-save",fillTemplate(L10N.receiptSave,{amount:saved === null ? format(saving.amount,saving.currency) : format(saved,currency)})));
+  }
+  nodes.push(element("div","rp-rule"));
+  const foot = element("div","rp-foot");
+  foot.append(element("strong","",new URL(shareData().url).hostname),element("span","",L10N.receiptTag));
+  const barcode = element("div","rp-barcode");
+  barcode.setAttribute("aria-hidden","true");
+  foot.append(barcode);
+  nodes.push(foot);
+  receiptPaper.replaceChildren(...nodes);
+  receiptPaper.setAttribute("aria-label",L10N.receiptSub + " · " + L10N.levels[receiptLevel(value || 0)]);
+}
+function sizeReceipt() {
+  if (!receiptOpen) return;
+  const previous = receiptDrawer.style.maxHeight;
+  receiptDrawer.style.maxHeight = "none";
+  const target = receiptDrawer.scrollHeight;
+  receiptDrawer.style.maxHeight = previous;
+  void receiptDrawer.offsetHeight;
+  receiptDrawer.style.maxHeight = target + "px";
+}
+function openReceipt() {
+  renderReceiptPaper();
+  receiptOpen = true;
+  receiptDrawer.hidden = false;
+  receiptSlot.hidden = false;
+  receiptDrawer.style.maxHeight = "0px";
+  receiptPaper.classList.remove("is-printed");
+  requestAnimationFrame(() => {
+    sizeReceipt();
+    receiptDrawer.classList.add("is-open");
+    receiptPaper.classList.add("is-printed");
+  });
+  printerSound();
+  receiptToggle.setAttribute("aria-expanded","true");
+  receiptToggle.textContent = L10N.receiptHide + " ↑";
+  get("shareStatus").textContent = "";
+  makeShareCard().catch(() => { get("shareStatus").textContent = L10N.receiptFailed; });
+}
+function closeReceipt() {
+  receiptOpen = false;
+  receiptDrawer.style.maxHeight = "0px";
+  receiptDrawer.classList.remove("is-open");
+  receiptPaper.classList.remove("is-printed");
+  receiptToggle.setAttribute("aria-expanded","false");
+  receiptToggle.textContent = S.shareButton;
+  setTimeout(() => { if (!receiptOpen) { receiptDrawer.hidden = true; receiptSlot.hidden = true; } },620);
+}
+receiptToggle.setAttribute("aria-expanded","false");
+receiptToggle.setAttribute("aria-controls","receiptDrawer");
+receiptToggle.addEventListener("click",() => {
+  if (receiptOpen) { closeReceipt(); return; }
+  openReceipt();
+  receiptToggle.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+});
+get("receiptHide").addEventListener("click",() => {
+  closeReceipt();
+  receiptToggle.focus({preventScroll:true});
+});
+get("receiptSave").addEventListener("click",async () => {
+  try { await makeShareCard(); await saveShareCard(); }
+  catch { get("shareStatus").textContent = L10N.receiptFailed; }
+});
+get("receiptCopy").addEventListener("click",async () => {
   try {
     await makeShareCard();
-    get("sharePreview").hidden = false;
-    get("copyShareImage").disabled = false;
-    get("saveShareImage").disabled = false;
-    get("shareStatus").textContent = "";
-  } catch {
-    get("shareStatus").textContent = "공유 이미지를 만들지 못했어요. 다시 시도해 주세요.";
-  }
-});
-get("saveShareImage").addEventListener("click",saveShareCard);
-get("copyShareImage").addEventListener("click",async () => {
-  if (!shareImage) return;
-  try {
     await navigator.clipboard.write([new ClipboardItem({"image/png":shareImage})]);
-    get("shareStatus").textContent = "이미지를 복사했어요. X 작성창에서 Ctrl+V 또는 ⌘V로 붙여넣으세요.";
+    get("shareStatus").textContent = L10N.receiptCopiedImage;
   } catch {
-    get("shareStatus").textContent = "이미지 복사를 지원하지 않는 브라우저예요. 이미지를 저장해 첨부하세요.";
+    get("shareStatus").textContent = L10N.receiptFailed;
   }
 });
 async function shareCopy(message) {
@@ -646,10 +1116,19 @@ async function shareCopy(message) {
     await navigator.clipboard.writeText(content);
     get("shareStatus").textContent = message;
   } catch {
-    window.prompt("공유할 결과를 복사하세요.",content);
+    window.prompt(content,content);
   }
 }
-get("copy").addEventListener("click", () => shareCopy("결과와 링크를 복사했어요."));
+get("receiptCopyText").addEventListener("click",() => {
+  const {title,text,url} = shareData();
+  get("shareX").href = "https://x.com/intent/tweet?" + new URLSearchParams({text:title + "\n" + text,url});
+  shareCopy(L10N.receiptCopiedText);
+});
+get("shareX").addEventListener("click",() => {
+  const {title,text,url} = shareData();
+  get("shareX").href = "https://x.com/intent/tweet?" + new URLSearchParams({text:title + "\n" + text,url});
+});
+
 function selectGroup(group) {
   currentGroup = group;
   if (currentCategory !== "all") rememberedGroups[currentCategory] = group;
