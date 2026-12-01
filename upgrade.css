@@ -378,3 +378,15 @@ button:disabled{opacity:.55;cursor:default}
   .receipt-drawer{transition:none}
   .receipt-paper{transition:none;transform:none;opacity:1}
 }
+
+/* --- AdSense 수동 반응형 광고 슬롯 ---------------------------------------
+   광고가 채워지기 전에는 여백·라벨이 보이지 않게 두고(no gap),
+   ins에 data-ad-status="filled"가 붙으면 라벨과 위아래 여백을 준다. */
+.ad-slot-wrap{text-align:center;margin:0}
+.ad-slot-wrap:has(>.ad-slot[data-ad-status="filled"]){margin:22px 0 18px}
+.ad-slot-label{display:none;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);opacity:.62}
+.ad-slot-wrap:has(>.ad-slot[data-ad-status="filled"]) .ad-slot-label{display:block;margin:0 0 6px}
+.ad-slot{display:block;width:100%;max-width:970px;margin:0 auto;overflow:hidden;border-radius:14px}
+.ad-slot[data-ad-status="unfilled"]{display:none}
+@media (max-width:700px){.ad-slot-wrap:has(>.ad-slot[data-ad-status="filled"]){margin:18px 0 14px}}
