@@ -26,7 +26,8 @@
   --card-inner:#ffffff14;--card-inner-border:#ffffff2b;--card-line:#ffffff45;
   --bundle-wash:#ffffff17;--bundle-edge:#ffffff24;--bundle-chip:#ffffff2b;
   --save-ink:#aef8dc;--save-chip-bg:#aef8dc;--save-chip-ink:#0c3a29;
-  --ring:#38bdf83d;--ring-2:#38bdf818;--ring-3:#ffffff10;--ring-4:#ffffff0a;
+  /* 결과 카드 장식 — 4안 로고의 2×2 라운드 블록을 옅게 깐 워터마크 */
+  --result-deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Crect x='3.2' y='3.2' width='37.6' height='37.6' rx='12' fill='%23ffffff' fill-opacity='.05' stroke='%23ffffff' stroke-opacity='.18' stroke-width='1.6'/%3E%3Crect x='3.2' y='51.2' width='37.6' height='37.6' rx='12' fill='%2360a5fa' fill-opacity='.06' stroke='%2360a5fa' stroke-opacity='.22' stroke-width='1.6'/%3E%3Crect x='51.2' y='51.2' width='37.6' height='37.6' rx='12' fill='%23ffffff' fill-opacity='.03' stroke='%23ffffff' stroke-opacity='.12' stroke-width='1.6'/%3E%3Crect x='53.2' y='5.2' width='37.6' height='37.6' rx='12' transform='rotate(12 53.2 5.2)' fill='%2338bdf8' fill-opacity='.08' stroke='%2338bdf8' stroke-opacity='.28' stroke-width='1.6'/%3E%3C/svg%3E");
   --total-accent:#7dd3fc;--ghost-edge:#ffffff75;--ghost-wash:#ffffff1c;--status-ink:#ffffff;
   /* 모바일 플로팅 요약 바 — 결과 카드(딥 네이비)와 같은 반전 대비 */
   --bar-bg:linear-gradient(135deg,#0f172a 0%,#16295e 58%,#1e3a8a 100%);
@@ -58,7 +59,7 @@
   --card-inner:#0f172a0f;--card-inner-border:#0f172a1f;--card-line:#0f172a2e;
   --bundle-wash:#0f172a0a;--bundle-edge:#0f172a14;--bundle-chip:#0f172a14;
   --save-ink:#0b6b45;--save-chip-bg:#bbf7d0;--save-chip-ink:#0c3a29;
-  --ring:#0284c726;--ring-2:#0284c714;--ring-3:#0284c70d;--ring-4:#0284c708;
+  --result-deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Crect x='3.2' y='3.2' width='37.6' height='37.6' rx='12' fill='%230f172a' fill-opacity='.03' stroke='%230f172a' stroke-opacity='.16' stroke-width='1.6'/%3E%3Crect x='3.2' y='51.2' width='37.6' height='37.6' rx='12' fill='%230369a1' fill-opacity='.04' stroke='%230369a1' stroke-opacity='.20' stroke-width='1.6'/%3E%3Crect x='51.2' y='51.2' width='37.6' height='37.6' rx='12' fill='%230f172a' fill-opacity='.02' stroke='%230f172a' stroke-opacity='.10' stroke-width='1.6'/%3E%3Crect x='53.2' y='5.2' width='37.6' height='37.6' rx='12' transform='rotate(12 53.2 5.2)' fill='%230284c7' fill-opacity='.05' stroke='%230284c7' stroke-opacity='.22' stroke-width='1.6'/%3E%3C/svg%3E");
   --total-accent:#0369a1;--ghost-edge:#0f172a40;--ghost-wash:#0f172a0d;--status-ink:#0f172a;
   --result-grad:linear-gradient(145deg,#eaf3ff 0%,#cfe2fb 100%);
   --result-edge:#7dd3fc;--result-shadow:0 0 0 1px #38bdf866,0 26px 54px #00000073;
@@ -118,7 +119,7 @@ h2{font-size:22px;letter-spacing:-.055em;margin:0}
 .add input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--card);color:var(--navy)}
 .btn{border:0;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:850;color:var(--blue);background:var(--pill)}
 .result{position:relative;overflow:hidden;color:var(--on-result);background:var(--result-grad);border:1px solid var(--result-edge);padding:27px;box-shadow:var(--result-shadow)}
-.result:before{content:'';position:absolute;pointer-events:none;right:-65px;top:-100px;width:300px;height:300px;border:1px solid var(--ring);border-radius:50%;box-shadow:0 0 0 26px var(--ring-2),0 0 0 55px var(--ring-3),0 0 0 85px var(--ring-4)}
+.result:before{content:'';position:absolute;pointer-events:none;right:-42px;top:-46px;width:min(196px,48%);aspect-ratio:1;background:var(--result-deco) center/contain no-repeat;opacity:.9;transform:rotate(-4deg)}
 .result>*{position:relative}
 .result h2{font-size:15px;color:var(--on-result-soft)}
 .total{font-size:clamp(37px,5vw,58px);letter-spacing:-.07em;font-weight:900;line-height:1.16;overflow-wrap:anywhere;margin:9px 0 13px}
