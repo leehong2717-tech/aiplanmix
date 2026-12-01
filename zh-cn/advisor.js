@@ -249,7 +249,7 @@ function renderAdvisor() {
     advisor.append(element("p","quiet","1 / 5"),element("h3","","요금제를 찾기 전에 꼭 포함해야 할 서비스가 있나요?"),
       element("p","quiet","여러 개를 고를 수 있어요. 정해진 서비스가 없다면 바로 다음으로 넘어가세요."));
     const choices = element("div","choices required-choices");
-    for (const plan of plans) {
+    for (const plan of plans.filter(item => item.category !== "ott")) {
       const button = element("button","choice",plan.name);
       button.type = "button";
       button.setAttribute("aria-pressed",String(required.has(plan.id)));
