@@ -340,7 +340,7 @@ button:disabled{opacity:.55;cursor:default}
 .receipt-actions .receipt-hide{background:transparent;color:var(--on-result);border:1px solid var(--ghost-edge)}
 .receipt-hint{color:var(--on-result-soft);font-size:11px;margin:8px 0 0;line-height:1.5}
 .receipt-status{color:var(--on-result-soft);font-size:12px;min-height:15px;margin-top:2px}
-[data-theme="dark"] .receipt-paper{box-shadow:0 22px 40px #0b1120b8,0 0 0 1px #94a3b82e}
+[data-theme="dark"] .receipt-paper{box-shadow:0 22px 40px #0b1120c4,0 0 0 1px #94a3b85c}
 [data-theme="dark"] .receipt-slot{background:linear-gradient(#050a14,#0f1a2e);border-color:#0f172a;box-shadow:inset 0 2px 7px #000000b3,0 1px 0 #ffffff14}
 .receipt-canvas{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;right:0;bottom:0}
 .print-receipt{position:relative}

@@ -328,6 +328,11 @@ function update() {
   }
   calculated = {monthly};
   renderBundles(active);
+  const receiptView = document.getElementById("receiptDrawer");
+  if (receiptView && receiptView.classList.contains("is-open")) {
+    renderReceiptPaper();
+    sizeReceipt();
+  }
   for (const plan of plans) {
     const equivalent = get("eq-" + plan.id);
     if (!equivalent) continue;
