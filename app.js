@@ -549,20 +549,23 @@ async function makeShareCard() {
     image.src = src;
     try { await image.decode(); return image; } catch { return null; }
   }));
+  const brand = new Image();
+  brand.src = new URL("/brand.svg",location.href).href;
+  try { await brand.decode(); } catch {}
   const canvas = get("sharePreview");
   canvas.height = 470 + Math.ceil(visible.length / 2) * 54;
   const ctx = canvas.getContext("2d");
   const gradient = ctx.createLinearGradient(0,0,canvas.width,canvas.height);
-  gradient.addColorStop(0,"#3036df");
-  gradient.addColorStop(1,"#2820ac");
+  gradient.addColorStop(0,"#0f172a");
+  gradient.addColorStop(1,"#1e3a8a");
   ctx.fillStyle = gradient;
   ctx.fillRect(0,0,canvas.width,canvas.height);
-  const glow = ctx.createRadialGradient(970,5,0,970,5,500);
-  glow.addColorStop(0,"#7774ff");
-  glow.addColorStop(1,"#7774ff00");
+  const glow = ctx.createRadialGradient(970,5,0,970,5,520);
+  glow.addColorStop(0,"#38bdf8");
+  glow.addColorStop(1,"#38bdf800");
   ctx.fillStyle = glow;
   ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.strokeStyle = "#ffffff19";
+  ctx.strokeStyle = "#38bdf833";
   ctx.lineWidth = 48;
   for (const radius of [229,277,325]) {
     ctx.beginPath();
@@ -574,23 +577,25 @@ async function makeShareCard() {
     ctx.font = "700 " + size + 'px "Noto Sans KR", sans-serif';
     ctx.fillText(text,x,y,width);
   };
-  line("플랜믹스  /  내 구독료",28,63,52,896,"#cfceff");
-  line("월 " + showAmounts(monthly),57,157,52,896,"#aef8dc");
+  line("플랜믹스  /  내 구독료",26,64,118,806,"#bfdbfe");
+  if (brand.naturalWidth) ctx.drawImage(brand,52,30,52,52);
+  line("월 " + showAmounts(monthly),57,157,52,896,"#7dd3fc");
   line("연 " + showAmounts(monthly,12),35,223);
-  line("계산에 포함된 유료 구독 " + active.length + "개",25,290,52,896,"#e2d8ff");
+  line("계산에 포함된 유료 구독 " + active.length + "개",25,290,52,896,"#c7dbf5");
   visible.forEach((plan,index) => {
     const label = planLabel(catalog[plan.id]?.[plan.preset]?.[0]);
     const x = 52 + index % 2 * 450;
     const y = 365 + Math.floor(index / 2) * 54;
     ctx.fillStyle = "#fff";
-    ctx.fillRect(x,y-28,38,38);
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x,y-28,38,38,9); ctx.fill(); }
+    else ctx.fillRect(x,y-28,38,38);
     const logo = logos[index];
     if (logo) ctx.drawImage(logo,x+6,y-22,26,26);
-    else line(plan.icon,20,y-2,x+8,22,"#3036df");
+    else line(plan.icon,20,y-2,x+8,22,"#1e3a8a");
     line(plan.name,20,y-6,x+49,370);
-    if (label) line(label,15,y+15,x+49,370,"#ddd8ff");
+    if (label) line(label,15,y+15,x+49,370,"#c7dbf5");
   });
-  line(new URL(shareData().url).hostname,21,canvas.height-48,52,896,"#c6c7ff");
+  line(new URL(shareData().url).hostname,21,canvas.height-48,52,896,"#93c5fd");
   const bytes = Uint8Array.from(atob(canvas.toDataURL("image/png").split(",")[1]), char => char.charCodeAt(0));
   shareImage = new File([bytes],"planmix.png",{type:"image/png"});
 }

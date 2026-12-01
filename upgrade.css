@@ -39,19 +39,19 @@
 .advice-summary .quiet{margin:0}
 .apply-combination{flex:none;background:var(--blue);color:#fff}
 .advice-card p{color:var(--muted);font-size:14px;margin:0 0 10px}
-dialog{width:min(480px,calc(100% - 28px));max-height:90vh;border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--navy);background:var(--card);box-shadow:0 24px 80px #10154146}
-dialog::backdrop{background:#10154175}
+dialog{width:min(480px,calc(100% - 28px));max-height:90vh;border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--navy);background:var(--card);box-shadow:0 24px 80px #0f172a40}
+dialog::backdrop{background:#0b1120a8}
 [data-theme="dark"] dialog::backdrop{background:#000000a6}
-.share-preview{display:block;width:100%;max-height:230px;object-fit:contain;margin-bottom:14px;border-radius:12px;background:#3029bd}
+.share-preview{display:block;width:100%;max-height:230px;object-fit:contain;margin-bottom:14px;border-radius:12px;background:#0f172a}
 .share-preview[hidden]{display:none}
 .share-target span{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px}
 .advisor-controls{margin:12px 0 0}
-.advisor-entry{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;margin:0 0 22px;text-align:start;font:inherit;color:#fff;background:linear-gradient(115deg,#332dcc,#4a40db);border:0;border-radius:14px;cursor:pointer}
-.advisor-entry:hover{background:#2923af}
+.advisor-entry{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;margin:0 0 22px;text-align:start;font:inherit;color:#fff;background:linear-gradient(115deg,#0f172a,#1e3a8a);border:1px solid #38bdf83d;border-radius:14px;cursor:pointer;box-shadow:0 14px 30px #0f172a2e}
+.advisor-entry:hover{background:linear-gradient(115deg,#16244d,#2450a8)}
 .advisor-entry-copy{display:grid;gap:3px}
 .advisor-entry-copy strong{font-size:clamp(17px,3vw,21px)}
-.advisor-entry-copy span{color:#eeeefe;font-size:14px}
-.advisor-entry-arrow{flex:none;font-size:23px}
+.advisor-entry-copy span{color:#c7dbf5;font-size:14px}
+.advisor-entry-arrow{flex:none;font-size:23px;color:#7dd3fc}
 .recommendation-reason{background:var(--pill-2);border-inline-start:3px solid var(--blue);border-radius:8px;padding:10px 12px;margin:0 0 12px}
 .recommendation-reason .advice-reason,.recommendation-reason .reason-key{color:var(--blue)}
 .recommendation-reason .reason-key{font-weight:800}
@@ -173,7 +173,7 @@ button:disabled{opacity:.55;cursor:default}
 .sources{margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
 .sources a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--pill-border)}
 .sources a:hover{text-decoration-color:var(--blue)}
-.cta{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:13px 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:850;font-size:14.5px;box-shadow:0 10px 22px #3036e52e}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:13px 20px;border-radius:12px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;font-weight:850;font-size:14.5px;box-shadow:0 12px 26px #0f172a2b}
 .cta:hover{filter:brightness(1.07)}
 .guide-aside{position:sticky;top:20px;display:grid;gap:14px}
 .toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
@@ -249,8 +249,8 @@ button:disabled{opacity:.55;cursor:default}
 /* ---- 요금제 추천: 분기(AI / OTT / 둘 다) + 진행 바 ------------------------------ */
 .advisor-progress{display:flex;align-items:center;gap:10px;margin:0 0 12px}
 .advisor-progress-track{flex:1;height:6px;border-radius:99px;background:var(--card-3);border:1px solid var(--line);overflow:hidden}
-.advisor-progress-bar{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#332dcc,#4a40db);transition:width .25s ease}
-[data-theme="dark"] .advisor-progress-bar{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.advisor-progress-bar{display:block;height:100%;border-radius:99px;background:var(--accent-grad);transition:width .25s ease}
+[data-theme="dark"] .advisor-progress-bar{background:var(--accent-grad)}
 .advisor-step-label{flex:none;font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
 .choices-stack{grid-template-columns:1fr}
 .choice{display:flex;flex-direction:column;align-items:flex-start;gap:2px;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease}
