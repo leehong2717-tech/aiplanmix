@@ -253,11 +253,13 @@ button:disabled{opacity:.55;cursor:default}
 [data-theme="dark"] .advisor-progress-bar{background:linear-gradient(90deg,#2563eb,#60a5fa)}
 .advisor-step-label{flex:none;font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
 .choices-stack{grid-template-columns:1fr}
-.choice{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.choice{display:flex;flex-direction:column;align-items:flex-start;gap:2px;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease}
 .choice-label{font-weight:800}
 .choice-desc{color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.45}
 .choice[aria-pressed="true"] .choice-desc{color:var(--blue)}
-.branch-choices .choice{padding:13px 15px}
+.branch-choices .choice{padding:15px 16px;border-radius:12px}
+.branch-choices .choice-label{font-size:15px}
+.branch-choices .choice:hover{transform:translateY(-1px)}
 .budget-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
 .advice-kind{display:inline-block;margin-left:6px;font-size:13px;vertical-align:middle}
 .advice-lines{min-width:0}
