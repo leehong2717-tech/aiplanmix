@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script>(function(){var r=document.documentElement;try{if(localStorage.getItem('theme')==='dark'){r.setAttribute('data-theme','dark')}}catch(e){}function paint(b){var dark=r.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',dark?'true':'false');var label=b.getAttribute(dark?'data-label-light':'data-label-dark');b.setAttribute('aria-label',label);b.setAttribute('title',label);var s=b.querySelector('span');if(s){s.textContent=dark?'☀️':'🌙'}}function init(){var b=document.getElementById('themeToggle');if(!b){return}paint(b);b.addEventListener('click',function(){var dark=r.getAttribute('data-theme')!=='dark';if(dark){r.setAttribute('data-theme','dark')}else{r.removeAttribute('data-theme')}try{localStorage.setItem('theme',dark?'dark':'light')}catch(e){}paint(b)})}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}})();</script>
+<meta charset="utf-8">
+<meta name="naver-site-verification" content="440bfce134b2f667c915bdf444a6f1730839707a">
+<meta name="google-adsense-account" content="ca-pub-9694886659280151">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9694886659280151" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="集中计算 ChatGPT、Gemini、Claude 等 AI 订阅费用，查看可节省的金额。">
+<title>PlanMix | AI 订阅费用计算器</title>
+<link rel="icon" href="../brand.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+
+<script defer src="./prices.js"></script>
+<link rel="stylesheet" href="../upgrade.css">
+<script defer src="./app.js"></script>
+<script defer src="./advisor.js"></script>
+<script defer src="./savings.js"></script>
+<link rel="canonical" href="https://aiplanmix.app/zh-cn/">
+<link rel="alternate" hreflang="ko" href="https://aiplanmix.app/">
+<link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/">
+<link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/">
+<link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PlanMix | AI 订阅费用计算器">
+<meta property="og:description" content="集中计算 ChatGPT、Gemini、Claude 等 AI 订阅费用，查看可节省的金额。">
+<meta property="og:url" content="https://aiplanmix.app/zh-cn/">
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#calculator"><span class="logo" aria-hidden="true">◒</span>PlanMix</a><div class="nav-tabs"><a id="calculatorTab" class="page-tab" href="#calculator" aria-current="page">订阅费用计算器</a><a id="advisorTab" class="page-tab" href="#advisor">方案推荐</a><a id="guideTab" class="page-tab" href="#guides">对比指南</a></div><div class="header-tools"><div class="language-switch"><a href="/" lang="ko" hreflang="ko" aria-label="한국어"><img class="lang-flag" src="/flags/kr.svg" alt="">KO</a><a href="/en/" lang="en" hreflang="en" aria-label="English"><img class="lang-flag" src="/flags/us.svg" alt="">EN</a><a href="/ja/" lang="ja" hreflang="ja" aria-label="日本語"><img class="lang-flag" src="/flags/jp.svg" alt="">JP</a><a href="/zh-cn/" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" aria-current="true"><img class="lang-flag" src="/flags/cn.svg" alt="">CN</a></div><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="切换到深色模式" data-label-dark="切换到深色模式" data-label-light="切换到浅色模式"><span aria-hidden="true">🌙</span></button></div></nav></header>
+<main class="wrap" id="top">
+<div id="calculatorView"><section class="hero"><div class="eyebrow">AI 订阅费用计算器</div><h1>我的 AI 订阅<br><span>一年要花多少钱？</span></h1><p>输入实际付款金额，看看取消一项订阅可以省多少钱。</p></section>
+<div class="grid" id="calculator">
+<section class="panel" aria-labelledby="subscriptions"><div class="head"><h2 id="subscriptions">我的订阅</h2></div><div class="head quiet"><span>选择方案或输入实际月费</span><span>计入总额</span></div><div id="popularPresets" class="popular-presets" role="group" aria-labelledby="popularPresetTitle" aria-describedby="popularPresetHelp"><div class="preset-heading"><strong id="popularPresetTitle">热门组合</strong><button class="preset-reset" id="presetReset" type="button" disabled>重置</button></div><div class="preset-chips"><button type="button" class="preset-chip" data-preset="work" aria-pressed="false"><strong>办公必备</strong><small>ChatGPT + Perplexity</small></button><button type="button" class="preset-chip" data-preset="developer" aria-pressed="false"><strong>开发者组合</strong><small>Claude + Cursor</small></button><button type="button" class="preset-chip" data-preset="creator" aria-pressed="false"><strong>创作者组合</strong><small>ChatGPT + ElevenLabs + Canva</small></button></div><p id="popularPresetHelp" class="quiet">选择组合将替换当前输入。</p></div><div id="groupTabs" class="group-tabs" aria-label="服务分类"></div><div id="rows" tabindex="0" role="region" aria-label="订阅服务列表"></div><p class="rate"><span id="rate" role="status">正在查询基准汇率…</span> · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p><p class="rate">方案名称会标注计费地区或购买渠道。税费、折扣和汇率可能影响实际账单。<br>如果 Gemini 和 NotebookLM 共用同一份 Google AI 订阅，只需计入其中一项。</p></section>
+<section class="panel result" aria-labelledby="result"><h2 id="result" tabindex="-1">每月订阅费用</h2><div class="total" id="monthly">0<small> 韩元</small></div><div class="equiv" id="monthlyUSD"></div><div class="pair"><div><span>预计年费</span><strong id="annual">0 韩元</strong></div><div><span>已计入的订阅</span><strong id="count">0 项</strong></div></div><div class="sim"><div class="share"><button type="button" class="btn" id="shareOpen">分享 ↗</button><button id="saveOpen" class="btn save-open" type="button" aria-haspopup="dialog">节省订阅费用</button><button type="button" class="btn reset-calculator" id="resetCalculator" aria-haspopup="dialog" hidden>重置计算</button></div><div class="save-status" id="saveStatus" role="status"></div><div class="status" id="status" role="status"></div></div></section>
+</div>
+
+<div class="mobile-summary"><div class="mobile-summary-values" aria-live="polite" aria-atomic="true"><span>每月 <strong id="mobileMonthly"></strong></span><span>每年 <strong id="mobileAnnual"></strong></span><span id="mobileCount"></span></div><a class="btn" id="mobileDetails" href="#result">详情</a></div>
+</div>
+<section id="advisorView" hidden><div class="hero"><div class="eyebrow">AI 方案推荐</div><h1>寻找适合自己的<br><span>AI 订阅方案</span></h1><p>根据用途、使用频率和预算推荐组合。</p></div><div class="panel advisor"><div id="advisorBody" aria-live="polite"></div></div></section>
+<dialog id="shareDialog" aria-labelledby="shareTitle"><div class="head"><h2 id="shareTitle">分享计算结果</h2><form method="dialog"><button class="btn" aria-label="关闭分享窗口">关闭</button></form></div><canvas id="sharePreview" class="share-preview" width="1000" height="470" role="img" aria-label="AI 订阅分享卡片预览"></canvas><div class="advisor-controls"><button class="btn" type="button" id="copyShareImage">复制图片</button><a class="btn" id="shareX" target="_blank" rel="noopener">打开 X 发帖窗口 ↗</a><button class="btn" type="button" id="saveShareImage">保存图片</button><button class="btn" type="button" id="copy">复制结果和链接</button></div><p class="quiet">复制图片，然后在 X 发帖窗口中按 Ctrl+V 或 ⌘V 粘贴。</p><div class="quiet" id="shareStatus" role="status"></div></dialog>
+<dialog id="saveDialog" class="save-dialog" aria-labelledby="saveTitle"><div class="head"><h2 id="saveTitle">节省订阅费用</h2><form method="dialog"><button class="btn" autofocus>关闭</button></form></div><div id="saveBody"></div></dialog>
+<dialog id="resetCalculatorDialog" class="exclude-dialog" aria-labelledby="resetCalculatorTitle" aria-describedby="resetCalculatorMessage"><h2 id="resetCalculatorTitle">要重置计算吗？</h2><p id="resetCalculatorMessage">清除所有已选方案和手动输入的金额吗？</p><form method="dialog" class="advisor-controls"><button class="btn" value="cancel" autofocus>取消</button><button class="btn exclude-confirm" value="reset">重置</button></form></dialog>
+<dialog id="excludeDialog" class="exclude-dialog" aria-labelledby="excludeName" aria-describedby="excludeReason excludeSavings"><h2 id="excludeName"></h2><p id="excludeReason"></p><p id="excludeSavings" class="exclude-savings"></p><form method="dialog" class="advisor-controls"><button class="btn" value="keep" autofocus>保留</button><button class="btn exclude-confirm" value="exclude">移除</button></form></dialog>
+<section class="section guide-list" id="guides" aria-labelledby="guideHeading">
+<div class="guide-list-head"><p class="eyebrow">对比指南</p><h2 id="guideHeading">AI 套餐对比指南</h2><p>账单金额不确定时，把两个套餐放在一起对比看看。</p></div>
+<div class="guides"><a class="panel guide-card" href="/zh-cn/guides/chatgpt-claude/"><span class="guide-card-kicker">ChatGPT · Claude</span><h3>ChatGPT Plus 和 Claude Pro 一起订阅每月多少钱？</h3><p>比较月费、年费以及年付可节省的金额。</p><span class="guide-card-arrow" aria-hidden="true">查看详情 →</span></a><a class="panel guide-card" href="/zh-cn/guides/chatgpt-vs-gemini/"><span class="guide-card-kicker">ChatGPT · Gemini</span><h3>ChatGPT Plus 与 Gemini 每月要花多少钱？</h3><p>比较美元与韩元结算费用及两个套餐的主要权益。</p><span class="guide-card-arrow" aria-hidden="true">查看详情 →</span></a></div>
+</section>
+</main>
+<footer class="wrap"><strong>PlanMix</strong><span>输入的金额仅用于当前页面的计算。</span></footer>
+</body></html>
