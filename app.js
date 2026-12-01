@@ -118,7 +118,6 @@ const STRINGS = {
   }
 };
 const S = STRINGS[locale] || STRINGS.ko;
-S.shareButton = document.getElementById("shareOpen")?.textContent.trim() || "공유하기";
 
 // 영수증·해지 링크 문구. app.js 는 네 언어가 같은 코드를 쓰고 <html lang> 으로만 갈립니다.
 const L10N = {
@@ -133,7 +132,7 @@ const L10N = {
     receiptFun:"1년이면 치킨 약 {n}마리 값!", receiptSave:"정리하면 월 {amount} 아낄 수 있어요",
     receiptEmpty:"아직 고른 구독이 없어요. 계산기에 구독을 추가해 보세요.",
     receiptTag:"AI · OTT 구독료 계산기", receiptFilename:"planmix-receipt.png",
-    receiptPrint:"🧾 영수증 출력", receiptHide:"영수증 접기", receiptReprint:"다시 출력",
+    receiptPrint:"🧾 영수증 출력", receiptReprint:"다시 출력",
     receiptConfirmTitle:"놓친 구독은 없나요?",
     receiptConfirmBody:"현재 선택한 {n}개 구독(월 {amount})으로 영수증을 출력할까요? AI 서비스와 OTT·멤버십을 모두 확인해 보세요.",
     receiptConfirmCancel:"더 확인하기", receiptConfirmPrint:"영수증 출력하기",
@@ -156,7 +155,7 @@ const L10N = {
     receiptFun:"That is about {n} lattes a year!", receiptSave:"Trimming overlaps saves {amount} a month",
     receiptEmpty:"No paid subscriptions picked yet. Add a few in the calculator.",
     receiptTag:"AI · streaming subscription calculator", receiptFilename:"planmix-receipt.png",
-    receiptPrint:"🧾 Print Receipt", receiptHide:"Hide receipt", receiptReprint:"Print again",
+    receiptPrint:"🧾 Print Receipt", receiptReprint:"Print again",
     receiptConfirmTitle:"Any subscriptions missing?",
     receiptConfirmBody:"Print a receipt for your selection — {n} subscription(s), {amount}/month? Check your AI services and OTT/membership plans too.",
     receiptConfirmCancel:"Keep checking", receiptConfirmPrint:"Print receipt",
@@ -178,7 +177,7 @@ const L10N = {
     receiptFun:"1年でラーメン約{n}杯分！", receiptSave:"見直すと月{amount}節約できます",
     receiptEmpty:"まだ契約を選んでいません。計算機で追加してください。",
     receiptTag:"AI・動画サブスク料金計算ツール", receiptFilename:"planmix-receipt.png",
-    receiptPrint:"🧾 レシート出力", receiptHide:"レシートを閉じる", receiptReprint:"再出力",
+    receiptPrint:"🧾 レシート出力", receiptReprint:"再出力",
     receiptConfirmTitle:"選び忘れたサブスクはありませんか？",
     receiptConfirmBody:"選択中の{n}件のサブスク（月{amount}）でレシートを出力しますか？AIサービスとOTT・メンバーシップをすべて確認してみてください。",
     receiptConfirmCancel:"まだ確認する", receiptConfirmPrint:"レシートを出力",
@@ -200,7 +199,7 @@ const L10N = {
     receiptFun:"一年约 {n} 杯奶茶的钱！", receiptSave:"整理后每月可省 {amount}",
     receiptEmpty:"还没有选择订阅。先去计算器添加吧。",
     receiptTag:"AI · 流媒体订阅费用计算器", receiptFilename:"planmix-receipt.png",
-    receiptPrint:"🧾 打印账单", receiptHide:"收起账单", receiptReprint:"重新打印",
+    receiptPrint:"🧾 打印账单", receiptReprint:"重新打印",
     receiptConfirmTitle:"有没有漏掉的订阅？",
     receiptConfirmBody:"要用当前选择的 {n} 项订阅（每月 {amount}）打印账单吗？请确认 AI 服务和 OTT/会员订阅是否都已选好。",
     receiptConfirmCancel:"再检查一下", receiptConfirmPrint:"打印账单",
@@ -676,20 +675,104 @@ function receiptSaving(active) {
   }
   return currency && !mixed && total > 0 ? {amount:total, currency} : null;
 }
-function tornPath(ctx,x,y,w,h,notch) {
+// 영수증 종이를 손으로 찢은 듯한 엣지. 출력할 때마다 새 시드로 모양을 다시 뽑는다.
+const SVG_NS = "http://www.w3.org/2000/svg";
+const TEAR_DEPTH = 14;
+let receiptTear = null;
+
+function tornSeed() {
+  const seed = (Date.now() ^ (Math.random() * 0x100000000)) >>> 0;
+  return seed || 1;
+}
+
+// 0~1 정규화 좌표의 찢김 라인. x=0 왼쪽, y=0 종이 안쪽, y=1 가장 깊게 뜯긴 곳.
+function makeTornEdge(seed) {
+  let state = seed >>> 0 || 1;
+  const rnd = () => {
+    state ^= state << 13; state >>>= 0;
+    state ^= state >>> 17;
+    state ^= state << 5; state >>>= 0;
+    return state / 4294967296;
+  };
+  const a = rnd() * Math.PI * 2, b = rnd() * Math.PI * 2, c = rnd() * Math.PI * 2, d = rnd() * Math.PI * 2;
+  // 낮은 주기부터 잔결까지 겹친 물결 — 손으로 뜯은 종이의 완만한 높낮이.
+  const wave = t => 0.44
+    + Math.sin(a + t * Math.PI * 1.7) * 0.12
+    + Math.sin(b + t * Math.PI * 4.9) * 0.07
+    + Math.sin(c + t * Math.PI * 9.7) * 0.045
+    + Math.sin(d + t * Math.PI * 21.3) * 0.025;
+  const clamp = y => Math.min(0.99, Math.max(0.01, y));
+  const points = [{x:0, y:clamp(wave(0))}];
+  let x = 0, fiber = 0, notch = null;
+  while (x < 1) {
+    x = Math.min(1, x + 0.0016 + rnd() * 0.0048 + (rnd() < 0.06 ? rnd() * 0.012 : 0));
+    fiber = fiber * 0.7 + (rnd() - 0.5) * 0.3;      // 이어진 미세 요철
+    const base = wave(x) + fiber * 0.6;
+    let y = base;
+    if (!notch && rnd() < 0.01) {                    // 가끔 손으로 깊게 뜯긴 홈
+      notch = {start:x, end:Math.min(1, x + 0.02 + rnd() * 0.03), depth:0.62 + rnd() * 0.18};
+    }
+    if (notch && x <= notch.end) {
+      const t = Math.min(1, Math.max(0, (x - notch.start) / (notch.end - notch.start)));
+      y = base + (notch.depth - base) * Math.sin(Math.PI * t);
+    } else notch = null;
+    if (rnd() < 0.018) y = Math.min(y, 0.015 + rnd() * 0.05);  // 얇게 붙어 남은 섬유
+    points.push({x, y:clamp(y)});
+  }
+  return points;
+}
+
+function tornEdgeNode(points) {
+  const width = 1000, depth = TEAR_DEPTH;
+  const wrap = element("div","receipt-tear");
+  wrap.setAttribute("aria-hidden","true");
+  const svg = document.createElementNS(SVG_NS,"svg");
+  svg.setAttribute("viewBox","0 0 " + width + " " + depth);
+  svg.setAttribute("preserveAspectRatio","none");
+  svg.setAttribute("focusable","false");
+  const defs = document.createElementNS(SVG_NS,"defs");
+  const grad = document.createElementNS(SVG_NS,"linearGradient");
+  grad.setAttribute("id","rpTearInk");
+  grad.setAttribute("x1","0"); grad.setAttribute("y1","0");
+  grad.setAttribute("x2","0"); grad.setAttribute("y2",String(depth));
+  grad.setAttribute("gradientUnits","userSpaceOnUse");
+  for (const [offset,color] of [["0","#FFFDF8"],["0.58","#FFFDF8"],["1","#EDE3D0"]]) {
+    const stop = document.createElementNS(SVG_NS,"stop");
+    stop.setAttribute("offset",offset);
+    stop.setAttribute("stop-color",color);
+    grad.appendChild(stop);
+  }
+  defs.appendChild(grad);
+  svg.appendChild(defs);
+  const px = points.map(p => (p.x * width).toFixed(1) + " " + (p.y * depth).toFixed(2));
+  const fill = document.createElementNS(SVG_NS,"path");
+  fill.setAttribute("d","M0 0 L" + width + " 0 L" + px[px.length - 1] + " L" + px.slice().reverse().join(" L") + " Z");
+  fill.setAttribute("fill","url(#rpTearInk)");
+  const edge = document.createElementNS(SVG_NS,"path");
+  edge.setAttribute("d","M" + px.slice().reverse().join(" L"));
+  edge.setAttribute("fill","none");
+  edge.setAttribute("stroke","#0F172A");
+  edge.setAttribute("stroke-opacity","0.16");
+  edge.setAttribute("stroke-width","1");
+  edge.setAttribute("stroke-linejoin","round");
+  edge.setAttribute("vector-effect","non-scaling-stroke");
+  svg.append(fill,edge);
+  wrap.appendChild(svg);
+  return wrap;
+}
+
+// 캔버스 공유 카드용 종이 실루엣: 위·아래 모두 같은 찢김 생성기로 그린다.
+function tornPaperPath(ctx,x,y,w,h,edge,topDepth,bottomDepth) {
+  const top = edge.top, bottom = edge.bottom;
+  const base = y + h - bottomDepth;
   ctx.beginPath();
-  ctx.moveTo(x,y);
-  for (let px = x; px < x + w; px += notch * 2) {
-    ctx.lineTo(Math.min(px + notch, x + w), y + notch * 0.62);
-    ctx.lineTo(Math.min(px + notch * 2, x + w), y);
+  ctx.moveTo(x, y + topDepth);
+  for (const p of top) ctx.lineTo(x + p.x * w, y + p.y * topDepth);
+  ctx.lineTo(x + w, base + bottom[bottom.length - 1].y * bottomDepth);
+  for (let i = bottom.length - 2; i >= 0; i--) {
+    ctx.lineTo(x + bottom[i].x * w, base + bottom[i].y * bottomDepth);
   }
-  ctx.lineTo(x + w, y);
-  ctx.lineTo(x + w, y + h);
-  for (let px = x + w; px > x; px -= notch * 2) {
-    ctx.lineTo(Math.max(px - notch, x), y + h - notch * 0.62);
-    ctx.lineTo(Math.max(px - notch * 2, x), y + h);
-  }
-  ctx.lineTo(x, y + h);
+  ctx.lineTo(x, y + topDepth);
   ctx.closePath();
 }
 async function makeShareCard() {
@@ -742,15 +825,24 @@ async function makeShareCard() {
   }
 
   const paperY = 48;
+  if (!receiptTear) receiptTear = {bottom:makeTornEdge(tornSeed()), top:makeTornEdge(tornSeed())};
+  const paperEdge = receiptTear;
+  const drawPaper = () => tornPaperPath(ctx,paperX,paperY,paperW,paperH,paperEdge,12,22);
   ctx.save();
   ctx.shadowColor = "#02061780";
   ctx.shadowBlur = 34;
   ctx.shadowOffsetY = 14;
-  tornPath(ctx,paperX,paperY,paperW,paperH,14);
+  drawPaper();
   ctx.fillStyle = "#FCFCFA";
   ctx.fill();
   ctx.restore();
-  tornPath(ctx,paperX,paperY,paperW,paperH,14);
+  drawPaper();
+  ctx.save();
+  ctx.strokeStyle = "#0F172A2E";
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.restore();
+  drawPaper();
   ctx.clip();
 
   const ink = "#1e293b", soft = "#5a6b84", accent = "#0284c7";
@@ -1139,6 +1231,8 @@ function renderReceiptPaper() {
   codes.append(barcode,qrImage);
   foot.append(codes);
   nodes.push(foot);
+  if (!receiptTear) receiptTear = {bottom:makeTornEdge(tornSeed()), top:makeTornEdge(tornSeed())};
+  nodes.push(tornEdgeNode(receiptTear.bottom));
   receiptPaper.replaceChildren(...nodes);
   receiptPaper.setAttribute("aria-label",L10N.receiptSub + " · " + L10N.levels[receiptLevel(value || 0)]);
 }
@@ -1191,38 +1285,16 @@ function printReceipt() {
 }
 function openReceipt() {
   receiptSnapshot = plans.map(plan => ({...plan}));
+  receiptTear = {bottom:makeTornEdge(tornSeed()), top:makeTornEdge(tornSeed())};
   renderReceiptPaper();
   receiptOpen = true;
   receiptDrawer.hidden = false;
   receiptSlot.hidden = false;
   receiptToggle.setAttribute("aria-expanded","true");
-  receiptToggle.textContent = L10N.receiptHide + " ↑";
   get("shareStatus").textContent = "";
   printReceipt();
   printerSound();
   makeShareCard().catch(() => { get("shareStatus").textContent = L10N.receiptFailed; });
-}
-function closeReceipt() {
-  receiptOpen = false;
-  receiptSnapshot = null;
-  if (receiptReprint) receiptReprint.hidden = true;
-  printing = false;
-  cancelAnimationFrame(printFrame);
-  clearTimeout(printTimer);
-  receiptDrawer.classList.remove("is-printing");
-  const paperHeight = receiptPaper.offsetHeight;
-  receiptPaper.style.transition = "transform .42s cubic-bezier(.4,0,.7,.2)";
-  receiptPaper.style.transform = "translateY(-" + paperHeight + "px)";
-  receiptDrawer.style.maxHeight = "0px";
-  receiptDrawer.classList.remove("is-open");
-  receiptToggle.setAttribute("aria-expanded","false");
-  receiptToggle.textContent = S.shareButton;
-  setTimeout(() => {
-    receiptPaper.style.transition = "";
-    receiptPaper.style.transform = "";
-    receiptPaper.classList.remove("is-printed");
-  },460);
-  setTimeout(() => { if (!receiptOpen) { receiptDrawer.hidden = true; receiptSlot.hidden = true; } },620);
 }
 receiptToggle.setAttribute("aria-expanded","false");
 receiptToggle.setAttribute("aria-controls","receiptDrawer");
@@ -1245,10 +1317,8 @@ receiptConfirm.addEventListener("close",() => {
   if (receiptReprint) receiptReprint.hidden = false;
   receiptToggle.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
 });
-receiptToggle.addEventListener("click",() => {
-  if (receiptOpen) { closeReceipt(); return; }
-  askPrintReceipt();
-});
+// 접기 없이 항상 영수증 출력 — 열려 있으면 재확인 모달을 거쳐 새로 출력한다.
+receiptToggle.addEventListener("click",() => { askPrintReceipt(); });
 if (receiptReprint) {
   receiptReprint.addEventListener("click",() => { askPrintReceipt(); });
 }

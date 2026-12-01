@@ -305,7 +305,7 @@ button:disabled{opacity:.55;cursor:default}
 .receipt-drawer[hidden]{display:none}
 .receipt-paper{position:relative;margin:0 0 16px;padding:17px 17px 30px;border-radius:3px 3px 0 0;background:#FFFDF8;color:#1E293B;font-family:"Noto Sans KR","Manrope",sans-serif;box-shadow:0 20px 38px #02061799,0 0 0 1px #00000014;transform:none;opacity:1;will-change:transform;backface-visibility:hidden}
 .receipt-paper.is-printed{transform:none;opacity:1}
-.receipt-paper::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:11px;background:repeating-conic-gradient(from -45deg at 50% 0,#FFFDF8 0 90deg,transparent 90deg 180deg);background-size:12px 10px}
+.receipt-tear{position:absolute;left:0;right:0;bottom:-13px;height:14px;pointer-events:none;filter:drop-shadow(0 1.5px 1.4px #02061759)}.receipt-tear svg{display:block;width:100%;height:100%;overflow:visible}
 .receipt-paper::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(#00000010,transparent)}
 .rp-head{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"logo kicker kicker" "title title count";gap:4px 9px;align-items:center}
 .rp-head img{grid-area:logo;width:30px;height:30px;border-radius:8px}
