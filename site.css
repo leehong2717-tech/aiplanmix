@@ -21,7 +21,8 @@
   --toggle-off:#cbd5e1;--toggle-knob:#ffffff;--switch-on:#0284c7;
   --hero-grad:linear-gradient(96deg,#0f172a 0%,#0369a1 55%,#0284c7 100%);
   --accent-grad:linear-gradient(90deg,#0284c7,#38bdf8);
-  --hero-glow:radial-gradient(ellipse at 15% -20%,#0284c71f 0,transparent 62%);
+  /* 상단 글로우 — 화면 전폭 레이어에 깔아 상자 가장자리가 보이지 않게 한다 */
+  --hero-glow:radial-gradient(ellipse 760px 330px at 12% -12%,#0284c71f 0,#0284c700 100%);
   --lang-ring:#0f172a1f;
   --card-inner:#ffffff14;--card-inner-border:#ffffff2b;--card-line:#ffffff45;
   --bundle-wash:#ffffff17;--bundle-edge:#ffffff24;--bundle-chip:#ffffff2b;
@@ -54,7 +55,7 @@
   --toggle-off:#334155;--toggle-knob:#f1f5f9;--switch-on:#38bdf8;
   --hero-grad:linear-gradient(96deg,#dbeafe 0%,#60a5fa 52%,#38bdf8 100%);
   --accent-grad:linear-gradient(90deg,#2563eb,#38bdf8);
-  --hero-glow:radial-gradient(ellipse at 15% -20%,#38bdf81f 0,transparent 62%);
+  --hero-glow:radial-gradient(ellipse 760px 330px at 12% -12%,#38bdf81f 0,#38bdf800 100%);
   --lang-ring:#ffffff1f;
   --card-inner:#0f172a0f;--card-inner-border:#0f172a1f;--card-line:#0f172a2e;
   --bundle-wash:#0f172a0a;--bundle-edge:#0f172a14;--bundle-chip:#0f172a14;
@@ -95,7 +96,9 @@ nav{height:72px;display:flex;align-items:center;gap:22px}
 .theme-toggle:hover{border-color:var(--pill-border);background:var(--pill)}
 .theme-toggle span{font-size:15px;line-height:1}
 .hero{position:relative;isolation:isolate;padding:66px 0 38px}
-.hero:before{content:'';position:absolute;z-index:-1;inset:-72px 0 auto;height:330px;background:var(--hero-glow);pointer-events:none}
+/* 히어로 배경 글로우 — 히어로 상자(.wrap 폭)가 아니라 화면 전폭 레이어에 깔아
+   좌우로 잘린 사각형 경계선이 생기지 않게 하고, 헤더 뒤에서 시작한다. */
+body:has(.hero)::before{content:'';position:absolute;z-index:-1;top:0;left:0;right:0;height:360px;background:var(--hero-glow);pointer-events:none}
 .eyebrow{color:var(--blue);font-size:13px;font-weight:900}
 .hero h1{font-size:clamp(34px,6.1vw,68px);line-height:1.13;letter-spacing:-.075em;margin:13px 0 16px;font-weight:900}
 .hero h1 span{display:inline-block;background:var(--hero-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
