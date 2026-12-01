@@ -196,6 +196,7 @@ const L10N = {
     receiptCopiedImage:"图片已复制，在 X 发布窗口按 Ctrl+V 或 ⌘V 粘贴。",
     receiptCopiedText:"结果和链接已复制。",
     receiptFailed:"无法生成账单图片，请重试。",
+    receiptCopyBlocked:"此浏览器不支持复制图片，请先保存 PNG 再上传。",
     thresholds:[50,150,400], treat:20
   }
 }[locale] || STRINGS.ko;
@@ -1106,12 +1107,13 @@ get("receiptSave").addEventListener("click",async () => {
   catch { get("shareStatus").textContent = L10N.receiptFailed; }
 });
 get("receiptCopy").addEventListener("click",async () => {
+  try { await makeShareCard(); }
+  catch { get("shareStatus").textContent = L10N.receiptFailed; return; }
   try {
-    await makeShareCard();
     await navigator.clipboard.write([new ClipboardItem({"image/png":shareImage})]);
     get("shareStatus").textContent = L10N.receiptCopiedImage;
   } catch {
-    get("shareStatus").textContent = L10N.receiptFailed;
+    get("shareStatus").textContent = L10N.receiptCopyBlocked;
   }
 });
 async function shareCopy(message) {

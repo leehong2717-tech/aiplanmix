@@ -158,6 +158,7 @@ const L10N = {
     receiptCopiedImage:"Image copied. Paste it in X with Ctrl+V or ⌘V.",
     receiptCopiedText:"Results and link copied.",
     receiptFailed:"Could not build the receipt image. Please try again.",
+    receiptCopyBlocked:"This browser cannot copy images. Save the PNG instead and attach it.",
     thresholds:[8,25,55], treat:5
   },
   ja: {
@@ -1106,12 +1107,13 @@ get("receiptSave").addEventListener("click",async () => {
   catch { get("shareStatus").textContent = L10N.receiptFailed; }
 });
 get("receiptCopy").addEventListener("click",async () => {
+  try { await makeShareCard(); }
+  catch { get("shareStatus").textContent = L10N.receiptFailed; return; }
   try {
-    await makeShareCard();
     await navigator.clipboard.write([new ClipboardItem({"image/png":shareImage})]);
     get("shareStatus").textContent = L10N.receiptCopiedImage;
   } catch {
-    get("shareStatus").textContent = L10N.receiptFailed;
+    get("shareStatus").textContent = L10N.receiptCopyBlocked;
   }
 });
 async function shareCopy(message) {

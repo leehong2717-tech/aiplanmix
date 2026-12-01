@@ -177,6 +177,7 @@ const L10N = {
     receiptCopiedImage:"画像をコピーしました。Xの投稿画面で Ctrl+V または ⌘V で貼り付けてください。",
     receiptCopiedText:"結果とリンクをコピーしました。",
     receiptFailed:"レシート画像を作成できませんでした。もう一度お試しください。",
+    receiptCopyBlocked:"このブラウザでは画像をコピーできません。「レシート画像を保存（PNG）」で保存して添付してください。",
     thresholds:[1000,3000,8000], treat:1000
   },
   "zh-CN": {
@@ -1106,12 +1107,13 @@ get("receiptSave").addEventListener("click",async () => {
   catch { get("shareStatus").textContent = L10N.receiptFailed; }
 });
 get("receiptCopy").addEventListener("click",async () => {
+  try { await makeShareCard(); }
+  catch { get("shareStatus").textContent = L10N.receiptFailed; return; }
   try {
-    await makeShareCard();
     await navigator.clipboard.write([new ClipboardItem({"image/png":shareImage})]);
     get("shareStatus").textContent = L10N.receiptCopiedImage;
   } catch {
-    get("shareStatus").textContent = L10N.receiptFailed;
+    get("shareStatus").textContent = L10N.receiptCopyBlocked;
   }
 });
 async function shareCopy(message) {

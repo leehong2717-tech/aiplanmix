@@ -139,6 +139,7 @@ const L10N = {
     receiptCopiedImage:"이미지를 복사했어요. X 작성창에서 Ctrl+V 또는 ⌘V로 붙여넣으세요.",
     receiptCopiedText:"결과와 링크를 복사했어요.",
     receiptFailed:"영수증 이미지를 만들지 못했어요. 다시 시도해 주세요.",
+    receiptCopyBlocked:"이 브라우저에서는 이미지 복사를 지원하지 않아요. ‘영수증 이미지 저장 (PNG)’으로 저장해 첨부하세요.",
     thresholds:[10000,30000,70000], treat:20000
   },
   en: {
@@ -1106,12 +1107,13 @@ get("receiptSave").addEventListener("click",async () => {
   catch { get("shareStatus").textContent = L10N.receiptFailed; }
 });
 get("receiptCopy").addEventListener("click",async () => {
+  try { await makeShareCard(); }
+  catch { get("shareStatus").textContent = L10N.receiptFailed; return; }
   try {
-    await makeShareCard();
     await navigator.clipboard.write([new ClipboardItem({"image/png":shareImage})]);
     get("shareStatus").textContent = L10N.receiptCopiedImage;
   } catch {
-    get("shareStatus").textContent = L10N.receiptFailed;
+    get("shareStatus").textContent = L10N.receiptCopyBlocked;
   }
 });
 async function shareCopy(message) {
