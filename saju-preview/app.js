@@ -1,12 +1,12 @@
 (function () {
   const ELEM_BG = {
-    wood: '#166534',
-    fire: '#b91c1c',
-    earth: '#b45309',
-    metal: '#475569',
-    water: '#1e3a8a'
+    '목': '#166534',
+    '화': '#b91c1c',
+    '토': '#b45309',
+    '금': '#475569',
+    '수': '#1e3a8a'
   };
-  const ELEM_KO = { wood: '목(木)', fire: '화(火)', earth: '토(土)', metal: '금(金)', water: '수(水)' };
+  const ELEM_KO = { '목': '목(木)', '화': '화(火)', '토': '토(土)', '금': '금(金)', '수': '수(水)' };
 
   const state = {
     gender: 'M',
@@ -15,7 +15,6 @@
     lastModel: null
   };
 
-  // Segmented controls
   document.querySelectorAll('[data-gender]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.gender = btn.dataset.gender;
@@ -37,21 +36,17 @@
     timeInput.disabled = state.unknownTime;
   });
 
-  // Grade calculation based on strength balance, yongshin presence, gyeok, sinsal/guiren
   function computeGrade(m) {
     let score = 55;
     const pcts = Object.values(m.elements.pct);
     const activeCount = pcts.filter(p => p >= 10).length;
-    score += activeCount * 4; // 오행 고름
-    if (m.strength && m.strength.label && m.strength.label.includes('중화')) score += 12;
-    else if (m.strength && m.strength.score >= 38 && m.strength.score <= 62) score += 8;
-    if (m.sinsal && m.sinsal.guiren && m.sinsal.guiren.length) {
-      score += Math.min(14, m.sinsal.guiren.length * 5);
-    }
-    if (m.gyeok && m.gyeok.name) score += 6;
-    // Clamp into 1~7 grade
-    let grade = 4;
-    let topPct = '28.4%';
+    score += activeCount * 4;
+    if (m.strength && m.strength.label && m.strength.label.includes('중화')) score += 14;
+    else if (m.strength && Math.abs(m.strength.score || 0) <= 3) score += 8;
+    const guiren = (m.sinsal || []).filter(s => (s.name || '').includes('귀인'));
+    score += Math.min(14, guiren.length * 6);
+    if (m.gyeok && m.gyeok.exposed) score += 6;
+    let grade = 4, topPct = '36.5%';
     if (score >= 88) { grade = 1; topPct = '3.9%'; }
     else if (score >= 81) { grade = 2; topPct = '11.2%'; }
     else if (score >= 74) { grade = 3; topPct = '21.8%'; }
@@ -70,16 +65,16 @@
       if (!p) {
         return `<div class="pillar"><div class="p-head">${labels[idx]}</div><div class="p-ten">-</div><div class="p-char" style="background:#cbd5e1;color:#475569">?<small>미상</small></div><div class="p-char" style="background:#cbd5e1;color:#475569">?<small>미상</small></div><div class="p-un">시간모름</div></div>`;
       }
-      const sElem = window.Saju.elemOfStem(p.stem);
-      const bElem = window.Saju.elemOfBranch(p.zhi);
-      const tenStem = k === 'day' ? '본원(나)' : (p.tenGodStem || '');
+      const sBg = ELEM_BG[p.ganElem] || '#475569';
+      const bBg = ELEM_BG[p.zhiElem] || '#475569';
+      const tenStem = k === 'day' ? '본원(나)' : (p.ganSipsin || '');
       return `
         <div class="pillar ${k === 'day' ? 'day' : ''}">
           <div class="p-head">${labels[idx]}</div>
           <div class="p-ten">${tenStem}</div>
-          <div class="p-char" style="background:${ELEM_BG[sElem]}">${p.stem}<small>${p.stemKo}</small></div>
-          <div class="p-char" style="background:${ELEM_BG[bElem]}">${p.zhi}<small>${p.zhiKo}</small></div>
-          <div class="p-un">${p.unsung || ''}</div>
+          <div class="p-char" style="background:${sBg}">${p.gan}<small>${p.ganKo}</small></div>
+          <div class="p-char" style="background:${bBg}">${p.zhi}<small>${p.zhiKo}</small></div>
+          <div class="p-un">${p.zhiSipsin || ''} · ${p.unsung || ''}</div>
         </div>
       `;
     }).join('');
@@ -87,11 +82,12 @@
 
   function renderResult(m, targetContainer) {
     const g = computeGrade(m);
-    const dayKey = m.pillars.day.stem + m.pillars.day.zhi;
+    const dayKey = m.pillars.day.gan + m.pillars.day.zhi;
+    const dayKo = m.pillars.day.ganKo + m.pillars.day.zhiKo;
     const dayInfo = (window.DAY_CONTENT && window.DAY_CONTENT[dayKey]) || {};
     const distHeights = [16, 26, 42, 64, 52, 30, 18];
 
-    const elemsHTML = ['wood', 'fire', 'earth', 'metal', 'water'].map(e => {
+    const elemsHTML = ['목', '화', '토', '금', '수'].map(e => {
       const pct = Math.round(m.elements.pct[e] || 0);
       return `
         <div class="elem-row">
@@ -102,18 +98,19 @@
       `;
     }).join('');
 
-    const guirenText = (m.sinsal && m.sinsal.guiren && m.sinsal.guiren.length)
-      ? m.sinsal.guiren.map(x => x.name).join(', ')
+    const sinsalText = (m.sinsal && m.sinsal.length)
+      ? m.sinsal.map(x => x.name).filter((v, i, a) => a.indexOf(v) === i).join(', ')
       : '자력성가형 구조';
+    const yongKo = m.yongshin ? (ELEM_KO[m.yongshin.yong] || m.yongshin.yong) : '목·화';
 
     targetContainer.innerHTML = `
       <div class="grade-box">
         <div class="grade-tag">格局 · 명식 구조 분석 · 상위 ${g.topPct}</div>
         <div class="grade-num">${g.grade}등급</div>
         <div class="grade-desc">
-          <strong>${m.name}</strong>님은 <strong>${m.pillars.day.stemKo}${m.pillars.day.zhiKo}(${dayKey}) 일주</strong> ·
+          <strong>${m.name}</strong>님은 <strong>${dayKo}(${dayKey}) 일주</strong> ·
           <strong>${m.gyeok ? m.gyeok.name : '정통 격국'}</strong>입니다.<br>
-          ${m.strength ? m.strength.label : ''} · 나를 살리는 핵심 기운(용신)은 <strong>${m.yongshin ? m.yongshin.mainKo : '목·화'}</strong>입니다.
+          ${m.strength ? m.strength.label : ''} · 나를 살리는 핵심 기운(용신)은 <strong>${yongKo}</strong>입니다.
         </div>
         <div class="dist-bars">
           ${distHeights.map((h, i) => `
@@ -131,13 +128,13 @@
       <h3 class="serif" style="margin:0 0 10px;font-size:16.5px;">⚖️ 오행 균형 & 핵심 기운</h3>
       <div class="elem-list">${elemsHTML}</div>
       <p style="font-size:13.5px;color:var(--ink-sub);margin:0 0 16px;">
-        <strong>귀인·신살:</strong> ${guirenText}
+        <strong>주요 신살·귀인:</strong> ${sinsalText}
       </p>
 
       <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;">
-        <div style="font-weight:800;font-size:15px;margin-bottom:6px;">✨ ${m.pillars.day.stemKo}${m.pillars.day.zhiKo} 일주 타고난 성향 (무료 요약)</div>
+        <div style="font-weight:800;font-size:15px;margin-bottom:6px;">✨ ${dayKo} 일주 타고난 성향 (무료 요약)</div>
         <p style="margin:0;font-size:14px;color:var(--ink-sub);">
-          ${dayInfo.summary || dayInfo.personality || '기본에 충실하면서도 자기만의 뚜렷한 기준과 돌파력을 지닌 명식이에요. 특히 환경의 변화 속에서 기회를 포착하는 감각이 뛰어납니다.'}
+          ${dayInfo.core || dayInfo.summary || '기본에 충실하면서도 자기만의 뚜렷한 기준과 돌파력을 지닌 명식이에요. 특히 환경의 변화 속에서 기회를 포착하는 감각이 뛰어납니다.'}
         </p>
       </div>
 
@@ -148,7 +145,7 @@
         </div>
         <div class="lock-item">
           <div class="lock-head"><span>🔒 2. 재물 새는 구멍 & 돈 들어오는 달</span><span style="color:var(--accent)">심층 리포트</span></div>
-          <div class="blur-txt">용신인 ${m.yongshin ? m.yongshin.mainKo : '목'} 기운이 강해지는 4월·9월에 큰 현금 흐름이 열리지만, 7월에는 충동 지출과 계약 문서를 반드시 조심하셔야 합니다.</div>
+          <div class="blur-txt">용신인 ${yongKo} 기운이 강해지는 4월·9월에 큰 현금 흐름이 열리지만, 7월에는 충동 지출과 계약 문서를 반드시 조심하셔야 합니다.</div>
         </div>
         <div class="lock-item">
           <div class="lock-head"><span>🔒 3. 2027년 월별 운세 · 연애 · 귀인 띠</span><span style="color:var(--accent)">심층 리포트</span></div>
@@ -162,7 +159,6 @@
     `;
   }
 
-  // Analyze submit
   document.getElementById('sajuForm').addEventListener('submit', function (e) {
     e.preventDefault();
     const name = (document.getElementById('userName').value || '').trim() || '홍길동';
@@ -191,7 +187,6 @@
     resSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // 12 Zodiac Today's Fortune
   const ZODIACS = [
     { ico: '🐭', name: '쥐띠', msg: '작은 문서나 연락에서 의외의 좋은 소식이 들어와요. 오전보다 오후 결정이 유리합니다.' },
     { ico: '🐮', name: '소띠', msg: '묵묵히 해오던 일에서 인정을 받는 날이에요. 지출은 한 번 더 확인하고 움직이세요.' },
@@ -228,14 +223,13 @@
     showZodiac(Number(btn.dataset.zidx));
   });
 
-  // Celebs Grid
   const celebGrid = document.getElementById('celebGrid');
   celebGrid.innerHTML = (window.CELEBS || []).map((c, idx) => {
     const m = window.Saju.analyze({
       name: c.name, gender: c.gender, calendar: 'solar', leap: false,
       y: c.y, m: c.m, d: c.d, hour: 12, minute: 0, unknownTime: true, sect: 1
     });
-    const ilju = m.pillars.day.stemKo + m.pillars.day.zhiKo + '일주';
+    const ilju = m.pillars.day.ganKo + m.pillars.day.zhiKo + '일주';
     return `
       <button type="button" class="celeb-card" data-cidx="${idx}">
         <div>
@@ -260,11 +254,10 @@
     modal.classList.add('open');
   });
 
-  // Modal helpers
   window.openConsultModal = function () {
     const m = state.lastModel;
     const summary = m
-      ? `[심층 사주 PDF 신청]\n이름: ${m.name} (${m.gender === 'M' ? '남' : '여'})\n생년월일: ${m.solar.y}-${m.solar.m}-${m.solar.d} (${m.unknownTime ? '시간모름' : '시주포함'})\n일주: ${m.pillars.day.stemKo}${m.pillars.day.zhiKo}일주`
+      ? `[심층 사주 PDF 신청]\n이름: ${m.name} (${m.gender === 'M' ? '남' : '여'})\n생년월일: ${m.solar.y}-${m.solar.m}-${m.solar.d} (${m.unknownTime ? '시간모름' : '시주포함'})\n일주: ${m.pillars.day.ganKo}${m.pillars.day.zhiKo}일주`
       : '[심층 사주 PDF 신청]\n이름 / 성별 / 생년월일(양·음력) / 태어난 시각';
     document.getElementById('modalBody').innerHTML = `
       <h2 class="serif" style="margin:0 0 8px;">📖 20페이지 정통 심층 사주 PDF 신청</h2>
