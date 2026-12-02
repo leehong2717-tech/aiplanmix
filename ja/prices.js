@@ -21,12 +21,12 @@ const catalog = {
 const aiTiles = {
   chatgpt:["#e9f7f3","#12755e"], gemini:["#eef0ff","#3a46ce"], claude:["#f9eee5","#a34b23"], perplexity:["#e4f6f8","#0f6b76"], copilot:["#e8f2ff","#2b5fc7"], grok:["#f1f2f4","#242424"], notebook:["#eef1f6","#333a45"], deepseek:["#e9eeff","#3a52c9"],
   cursor:["#f0f1f3","#242424"], github:["#eef1f5","#2b3440"], lovable:["#fdeef2","#d6277f"], replit:["#fdeee6","#c14d05"], windsurf:["#e8f6f6","#0b3b39"], bolt:["#eef0f2","#242424"],
-  midjourney:["#eeeef7","#333a45"], firefly:["#fdeaea","#b30c00"], runway:["#f0f0ee","#242424"], elevenlabs:["#eef0f4","#242424"], canva:["#e5f7fb","#0b7b85"], capcut:["#edeef3","#242424"], kling:["#edeff6","#333a45"], suno:["#f3eefb","#5b3fa8"],
+  midjourney:["#eeeef7","#333a45"], firefly:["#fdeaea","#b30c00"], runway:["#f0f0ee","#242424"], elevenlabs:["#eef0f4","#242424"], canva:["#e5f7fb","#0b7b85"], capcut:["#edeef3","#242424"], kling:["#edeff6","#333a45"], flick:["#fdeee9","#b8432c"], suno:["#f3eefb","#5b3fa8"],
 };
 const serviceGroups = {
   "대화·검색": ["chatgpt","gemini","claude","perplexity","copilot","grok","notebook","deepseek"],
   "코딩·앱 제작": ["cursor","github","lovable","replit","windsurf","bolt"],
-  "이미지·영상·음성": ["midjourney","firefly","runway","elevenlabs","canva","capcut","kling","suno"]
+  "이미지·영상·음성": ["midjourney","firefly","runway","elevenlabs","canva","capcut","kling","flick","suno"]
 };
 
 // Account-specific prices are entered manually when a stable regional list price is unavailable.
@@ -49,6 +49,7 @@ const extraServices = {
   canva:["Canva","https://www.canva.com/pricing/?locale=en-US",[["Canva Free",0],["Canva Pro · 미국",18],["Canva Business · 미국 1인",25]]],
   capcut:["CapCut","https://www.capcut.com/pricing/",[["무료",0,"KRW"],["Standard · 한국 App Store",9900,"KRW"],["Pro · 한국 App Store",19800,"KRW"],["Pro · 달러 안내가",19.99],["Pro · 달러 연 결제 월 환산",179.99/12]]],
   kling:["Kling AI","https://apps.apple.com/kr/app/kling-ai-ai-image-video-maker/id6738049229",[["무료",0,"KRW"],["Standard · 한국 App Store",14000,"KRW"],["Pro · 한국 App Store",55000,"KRW"],["Premier · 한국 App Store",129000,"KRW"],["Standard · 미국 App Store",10],["Pro · 미국 App Store",37],["Premier · 미국 App Store",92]]],
+  flick:["Flick (플릭아트)","https://flick.art/pricing",[["무료",0],["Casual · 월 결제",5],["Standard · 월 결제",20],["Pro · 월 결제",60],["Studio · 월 결제",120],["Casual · 연 결제 월 환산",4],["Standard · 연 결제 월 환산",16],["Pro · 연 결제 월 환산",45],["Studio · 연 결제 월 환산",100]]],
   suno:["Suno","https://suno.com/pricing",[["Basic",0],["Pro · 월 결제",10],["Premier · 월 결제",30],["Platinum · 월 결제",120],["Pro · 연 결제 월 환산",8],["Premier · 연 결제 월 환산",24],["Platinum · 연 결제 월 환산",100]]]
 };
 for (const [id,[,,options]] of Object.entries(extraServices)) {
@@ -153,6 +154,11 @@ const official = {
   ...Object.fromEntries(Object.entries(ottServices).map(([id,meta]) => [id,meta.official]))
 };
 
+// 초대·제휴 링크. 누르면 해당 서비스 가입(초대) 페이지로 이동합니다. 문구는 app.js의 referralCopy에 있습니다.
+const referralLinks = {
+  flick:"https://flick.art/invite/N0O98AXW?utm_source=copy_link&utm_medium=referral"
+};
+
 // 각 서비스의 공식 해지·구독 관리 페이지. 2026년 12월 1일 하나씩 열어 확인한 주소만 넣었습니다.
 // 로그인이 필요한 페이지가 많고, 앱스토어·통신사 결제분은 해당 결제처에서 해지해야 합니다.
 const cancelPages = {
@@ -177,6 +183,7 @@ const cancelPages = {
   canva:"https://www.canva.com/help/cancel-canva-plan/",
   capcut:"https://www.capcut.com/help/cancel-subscription",
   kling:"https://kling.ai/app/membership",
+  flick:"https://flick.art/docs/cancellation",
   suno:"https://help.suno.com/en/articles/4797249",
   netflix:"https://www.netflix.com/cancelplan",
   disney:"https://help.disneyplus.com/article/disneyplus-cancel",

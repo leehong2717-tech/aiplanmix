@@ -14,6 +14,7 @@ if (excludeDialog) excludeDialog.addEventListener("close", () => {
 // ---------------------------------------------------------------- state
 const answers = {};
 const required = new Set();
+const userRequired = new Set();   // 사용자가 필수 설문에서 직접 고른 서비스
 const excluded = new Set();
 let branch = null;           // "ai" | "ott" | "both"
 let beginner = false;
@@ -62,6 +63,7 @@ function finished() {
 function resetAll() {
   for (const key of Object.keys(answers)) delete answers[key];
   required.clear();
+  userRequired.clear();
   excluded.clear();
   beginner = false;
   branch = null;
@@ -237,11 +239,11 @@ function renderRequiredStep() {
   for (const plan of plans.filter(item => item.category !== "ott")) {
     const button = element("button", "choice", plan.name);
     button.type = "button";
-    button.setAttribute("aria-pressed", String(required.has(plan.id)));
+    button.setAttribute("aria-pressed", String(userRequired.has(plan.id)));
     button.addEventListener("click", () => {
-      if (required.has(plan.id)) required.delete(plan.id);
-      else required.add(plan.id);
-      button.setAttribute("aria-pressed", String(required.has(plan.id)));
+      if (required.has(plan.id)) { required.delete(plan.id); userRequired.delete(plan.id); }
+      else { required.add(plan.id); userRequired.add(plan.id); }
+      button.setAttribute("aria-pressed", String(userRequired.has(plan.id)));
     });
     choices.append(button);
   }
@@ -254,6 +256,7 @@ function renderRequiredStep() {
   starter.append(intro, arrow);
   starter.addEventListener("click", () => {
     required.clear();
+    userRequired.clear();
     for (const key of Object.keys(answers)) if (key !== "branch") delete answers[key];
     beginner = true;
     branch = "ai";
@@ -328,8 +331,18 @@ function reasonFor(use) {
   return AL.ai.reasons[use] || AL.ai.reasons[USE_SERVICE[use]] || "";
 }
 
+// 영상·숏폼 제작을 고르면 Flick을 1순위(필수) 후보로 넣습니다.
+function wantsVideo() {
+  if (beginner) return (answers["ai-beginner"] || []).includes("video");
+  const tasks = answers["ai-hobby"] || [];
+  return answers["ai-main"] === "creative" || tasks.includes("video");
+}
+
 function aiRecommendation() {
   const main = answers["ai-main"];
+  const videoPick = wantsVideo();
+  if (videoPick) required.add("flick");
+  else if (!userRequired.has("flick")) required.delete("flick");
   if (beginner) {
     const uses = answers["ai-beginner"] || [];
     const services = new Map();
@@ -339,6 +352,9 @@ function aiRecommendation() {
       if (!services.has(id)) services.set(id, {id, index: catalog[id].findIndex(([, price]) => price === 0), reasons: [], uses: []});
       services.get(id).reasons.push(reasonFor(use));
       services.get(id).uses.push(use);
+    }
+    if (videoPick && catalog.flick) {
+      services.set("flick", {id: "flick", index: catalog.flick.findIndex(([, price]) => price === 0), reasons: [AL.ai.reasons.videoStudio], uses: ["video"]});
     }
     return [...services.values()].filter(item => item.index >= 0).map(item => ({...item, kind: "ai"}));
   }
@@ -355,6 +371,9 @@ function aiRecommendation() {
     return [value];
   })])].filter(use => USE_SERVICE[use]);
   const services = new Map();
+  if (videoPick && catalog.flick) {
+    services.set("flick", {id: "flick", reasons: [AL.ai.reasons.videoStudio], uses: ["video"]});
+  }
   for (const use of selections) {
     const id = USE_SERVICE[use];
     if (!catalog[id]) continue;
@@ -635,7 +654,7 @@ function renderResult() {
     advisor.append(tipsBox);
   }
 
-  const cardOrder = ({id}) => id === "elevenlabs" ? 2 : required.has(id) ? 0 : 1;
+  const cardOrder = ({id}) => id === "flick" ? -1 : id === "elevenlabs" ? 2 : required.has(id) ? 0 : 1;
   for (const item of items.slice().sort((left, right) => cardOrder(left) - cardOrder(right))) {
     advisor.append(renderCard(item));
   }
@@ -684,7 +703,7 @@ function renderCard(item) {
     else {
       get("excludeName").textContent = AL.ui.excludeName(plan ? plan.name : item.id);
       const useText = (item.uses || []).map(use => AL.ai.uses[use] || use).join(", ");
-      get("excludeReason").textContent = required.has(item.id) ? AL.ui.excludeRequired : AL.ui.excludeReason(useText);
+      get("excludeReason").textContent = userRequired.has(item.id) ? AL.ui.excludeRequired : AL.ui.excludeReason(useText);
       get("excludeSavings").textContent = AL.ui.excludeSaving(showAmounts(amounts([{price, currency}])));
       confirmExclusion = () => {
         excluded.add(item.id);
@@ -704,12 +723,12 @@ function renderCard(item) {
   const rationale = element("div", "recommendation-reason");
   rationale.append(element("h5", "advice-reason", AL.ui.reason));
   if (item.uses && item.uses.length) rationale.append(element("p", "reason-key", item.uses.map(use => AL.ai.uses[use] || use).join(" · ")));
-  else if (required.has(item.id)) rationale.append(element("p", "reason-key", AL.ui.requiredPick));
+  else if (userRequired.has(item.id)) rationale.append(element("p", "reason-key", AL.ui.requiredPick));
   for (const text of item.reasons || []) if (text) rationale.append(element("p", "", text));
   card.append(rationale);
 
   const cost = convert(price, currency, localCurrency);
-  if (price && required.has(item.id) && item.uses && item.uses.length) {
+  if (price && userRequired.has(item.id) && item.uses && item.uses.length) {
     rationale.append(element("p", "", AL.ui.requiredPick));
   }
   if (price) {
@@ -730,6 +749,9 @@ function renderCard(item) {
   if (item.id === "elevenlabs") {
     card.append(element("p", "quiet", AL.ui.elevenNote));
     if (!isExcluded) appendElevenLabsLink(card);
+  } else if (referralCopy && typeof referralLinks !== "undefined" && referralLinks[item.id]) {
+    card.append(element("p", "quiet", referralCopy.note));
+    if (!isExcluded) appendReferralLink(card, item.id);
   } else {
     const link = element("a", "btn affiliate-link", beginner ? AL.ui.officialStart : AL.ui.official);
     link.href = official[item.id];
@@ -812,6 +834,15 @@ function applyToCalculator(items) {
     result.scrollIntoView({block: "nearest"});
     get("status").textContent = AL.ui.applied;
   });
+}
+
+function appendReferralLink(card, id) {
+  const affiliate = element("a", "btn affiliate-link", referralCopy.ctaLong || referralCopy.cta);
+  affiliate.href = referralLinks[id];
+  affiliate.target = "_blank";
+  affiliate.rel = "sponsored noopener noreferrer";
+  affiliate.setAttribute("aria-label", referralCopy.aria);
+  card.append(affiliate);
 }
 
 function appendElevenLabsLink(card) {

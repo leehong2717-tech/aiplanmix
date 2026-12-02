@@ -235,6 +235,18 @@ const L10N = {
     levelBands:{low:50, ai:[150,400], ott:[100,250], mix:[175,400], high:750}, treat:20
   }
 }[locale] || STRINGS.ko;
+// 제휴·초대 링크 문구. referralLinks(prices.js)에 등록된 서비스에만 붙습니다.
+const referralCopy = {
+  ko:{cta:"Flick 시작하기 ↗", ctaLong:"Flick 시작하기 · 2,000 크레딧 ↗", aria:"Flick 초대 링크 열기 (제휴)",
+      note:"제휴 링크 · 이 초대 링크로 가입하고 Standard 이상을 구독하면 2,000 크레딧을 받아요. 가입만 해도 매달 100 크레딧으로 시작할 수 있어요."},
+  en:{cta:"Start with Flick ↗", ctaLong:"Start with Flick · 2,000 credits ↗", aria:"Open the Flick invite link (affiliate)",
+      note:"Affiliate link · Sign up through this invite and subscribe to Standard or higher to get 2,000 credits. Signing up alone starts you with 100 credits a month."},
+  ja:{cta:"Flickを始める ↗", ctaLong:"Flickを始める · 2,000クレジット ↗", aria:"Flickの招待リンクを開く（アフィリエイト）",
+      note:"アフィリエイトリンク · この招待リンクから登録してStandard以上を契約すると2,000クレジットがもらえます。登録だけでも毎月100クレジットから始められます。"},
+  "zh-CN":{cta:"开始使用 Flick ↗", ctaLong:"开始使用 Flick · 2,000 积分 ↗", aria:"打开 Flick 邀请链接（推广）",
+      note:"推广链接 · 通过此邀请链接注册并订阅 Standard 及以上套餐，可获得 2,000 积分。仅注册也能从每月 100 积分开始。"}
+}[locale] || null;
+
 const LABEL_TOKENS = {
   en:[["광고형 스탠다드","Standard with ads"],["Premium 베이직","Premium Basic"],["Premium 개인","Premium Individual"],["Premium 학생","Premium Student"],["Premium 듀오 (2인)","Premium Duo (2 people)"],["와우 멤버십","WOW membership"],["멤버십 연간 월 환산","Annual ÷ 12"],["멤버십 월간","Monthly"],["Apple TV (단일 요금)","Apple TV (single plan)"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","annual ÷ 12"],["12개월 월 환산","12 months ÷ 12"],["스탠다드","Standard"],["프리미엄","Premium"],["베이직","Basic"],["월 결제","monthly"]],
   ja:[["광고형 스탠다드","広告付きスタンダード"],["Premium 베이직","Premiumベーシック"],["Premium 개인","Premium個人"],["Premium 학생","Premium学生"],["Premium 듀오 (2인)","Premiumデュオ（2人）"],["와우 멤버십","WOWメンバーシップ"],["멤버십 연간 월 환산","年会費の月換算"],["멤버십 월간","月額"],["Apple TV (단일 요금)","Apple TV（単一料金）"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","年払いの月換算"],["12개월 월 환산","12か月の月換算"],["스탠다드","スタンダード"],["프리미엄","プレミアム"],["베이직","ベーシック"],["월 결제","月払い"]],
@@ -552,9 +564,17 @@ function planRow(plan) {
     name.append(picker);
   }
   const links = element("div", "service-links");
-  const source = element("a", "service-source", S.official);
-  source.href = official[plan.id]; source.target = "_blank"; source.rel = "noopener";
-  links.append(source);
+  const inviteUrl = referralCopy && typeof referralLinks !== "undefined" ? referralLinks[plan.id] : "";
+  if (inviteUrl) {
+    const invite = element("a", "service-source service-referral", referralCopy.cta);
+    invite.href = inviteUrl; invite.target = "_blank"; invite.rel = "sponsored noopener noreferrer";
+    invite.title = plan.name + " — " + referralCopy.aria;
+    links.append(invite);
+  } else {
+    const source = element("a", "service-source", S.official);
+    source.href = official[plan.id]; source.target = "_blank"; source.rel = "noopener";
+    links.append(source);
+  }
   const cancelUrl = typeof cancelPages !== "undefined" ? cancelPages[plan.id] : "";
   if (cancelUrl) {
     const cancel = element("a", "service-cancel", L10N.cancelLink + " ↗");
