@@ -44,6 +44,7 @@ const STRINGS = {
       tvingWavve:"티빙과 웨이브를 함께 본다면 더블 이용권(광고형 스탠다드 {ad}, 스탠다드 {standard})이 개별 결제보다 저렴해요.",
       tvingWavveSave:"티빙·웨이브 더블 이용권을 쓰면 지금 조합보다 월 {saving} 저렴해요.",
       coupang:"쿠팡 와우에는 쿠팡플레이(HBO·최신 영화)와 쿠팡이츠 무료배달이 포함돼 있어요. OTT를 따로 결제하기 전에 겹치는 콘텐츠를 확인하세요.",
+      coupangBaemin:"쿠팡 와우(쿠팡이츠 무료배달)와 배민클럽(알뜰배달 무료)을 함께 구독 중이에요. 주로 쓰는 배달 플랫폼 하나로 몰아주면 월 {price} 아낄 수 있어요.",
       youtubeSpotify:"유튜브 프리미엄에 유튜브 뮤직 프리미엄이 포함돼 있어요. 스포티파이와 음악 구독이 겹치니 하나만 남기는 걸 검토하세요."
     }
   },
@@ -67,6 +68,7 @@ const STRINGS = {
       tvingWavve:"Watching both TVING and Wavve? The double pass (ads {ad}, Standard {standard}) costs less than paying for each.",
       tvingWavveSave:"The TVING·Wavve double pass costs {saving} less a month than your current picks.",
       coupang:"Coupang WOW includes Coupang Play (HBO and new releases) and free Coupang Eats delivery. Check for overlapping titles before paying for another OTT.",
+      coupangBaemin:"You are subscribed to both Coupang WOW and Baemin Club for free delivery. Keeping just your primary delivery app could save {price} a month.",
       youtubeSpotify:"YouTube Premium already includes YouTube Music Premium, so Spotify overlaps on music. Consider keeping just one."
     }
   },
@@ -90,6 +92,7 @@ const STRINGS = {
       tvingWavve:"TVINGとWavveを一緒に見るなら、ダブル利用券（広告付き{ad}、スタンダード{standard}）が個別契約より安いです。",
       tvingWavveSave:"TVING・Wavveダブル利用券なら、今の組み合わせより月{saving}安くなります。",
       coupang:"Coupang WOWにはCoupang Play（HBO・最新映画）とCoupang Eatsの無料配送が含まれます。他のOTTを契約する前に重なる作品を確認してください。",
+      coupangBaemin:"Coupang WOWとBaemin Clubの両方で無料配達を契約中です。メインの出前アプリに絞ると月{price}節約できます。",
       youtubeSpotify:"YouTube PremiumにはYouTube Music Premiumが含まれています。Spotifyと音楽が重なるので、どちらか一つに絞ることを検討してください。"
     }
   },
@@ -113,6 +116,7 @@ const STRINGS = {
       tvingWavve:"同时看 TVING 和 Wavve 时，双套餐（含广告 {ad}、标准 {standard}）比分别付费便宜。",
       tvingWavveSave:"使用 TVING·Wavve 双套餐比现在的组合每月便宜 {saving}。",
       coupang:"Coupang WOW 包含 Coupang Play（HBO、最新电影）和 Coupang Eats 免配送费。另订 OTT 前请先确认内容是否重叠。",
+      coupangBaemin:"同时订阅了 Coupang WOW 和 Baemin Club 的免配送费会员。若固定使用主要的一家，每月可省 {price}。",
       youtubeSpotify:"YouTube Premium 已包含 YouTube Music Premium，与 Spotify 的音乐订阅重叠，建议只保留一个。"
     }
   }
@@ -244,9 +248,9 @@ const referralCopy = {
 }[locale] || null;
 
 const LABEL_TOKENS = {
-  en:[["광고형 스탠다드","Standard with ads"],["Premium 베이직","Premium Basic"],["Premium 개인","Premium Individual"],["Premium 학생","Premium Student"],["Premium 듀오 (2인)","Premium Duo (2 people)"],["와우 멤버십","WOW membership"],["멤버십 연간 월 환산","Annual ÷ 12"],["멤버십 월간","Monthly"],["Apple TV (단일 요금)","Apple TV (single plan)"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","annual ÷ 12"],["12개월 월 환산","12 months ÷ 12"],["스탠다드","Standard"],["프리미엄","Premium"],["베이직","Basic"],["월 결제","monthly"]],
-  ja:[["광고형 스탠다드","広告付きスタンダード"],["Premium 베이직","Premiumベーシック"],["Premium 개인","Premium個人"],["Premium 학생","Premium学生"],["Premium 듀오 (2인)","Premiumデュオ（2人）"],["와우 멤버십","WOWメンバーシップ"],["멤버십 연간 월 환산","年会費の月換算"],["멤버십 월간","月額"],["Apple TV (단일 요금)","Apple TV（単一料金）"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","年払いの月換算"],["12개월 월 환산","12か月の月換算"],["스탠다드","スタンダード"],["프리미엄","プレミアム"],["베이직","ベーシック"],["월 결제","月払い"]],
-  "zh-CN":[["광고형 스탠다드","含广告标准"],["Premium 베이직","Premium 基础"],["Premium 개인","Premium 个人"],["Premium 학생","Premium 学生"],["Premium 듀오 (2인)","Premium 双人（2人）"],["와우 멤버십","WOW 会员"],["멤버십 연간 월 환산","年费月均"],["멤버십 월간","月付"],["Apple TV (단일 요금)","Apple TV（单一价格）"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","年付月均"],["12개월 월 환산","12个月月均"],["스탠다드","标准"],["프리미엄","高级"],["베이직","基础"],["월 결제","月付"]]
+  en:[["광고형 스탠다드","Standard with ads"],["Premium 베이직","Premium Basic"],["Premium 개인","Premium Individual"],["Premium 학생","Premium Student"],["Premium 듀오 (2인)","Premium Duo (2 people)"],["와우 멤버십","WOW membership"],["배민클럽 · 월간","Baemin Club Monthly"],["배민클럽 · 기존 프로모션","Promo rate"],["멤버십 연간 월 환산","Annual ÷ 12"],["멤버십 월간","Monthly"],["Apple TV (단일 요금)","Apple TV (single plan)"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","annual ÷ 12"],["12개월 월 환산","12 months ÷ 12"],["스탠다드","Standard"],["프리미엄","Premium"],["베이직","Basic"],["월 결제","monthly"]],
+  ja:[["광고형 스탠다드","広告付きスタンダード"],["Premium 베이직","Premiumベーシック"],["Premium 개인","Premium個人"],["Premium 학생","Premium学生"],["Premium 듀오 (2인)","Premiumデュオ（2人）"],["와우 멤버십","WOWメンバーシップ"],["배민클럽 · 월간","Baemin Club 月額"],["배민클럽 · 기존 프로모션","プロモ価格"],["멤버십 연간 월 환산","年会費の月換算"],["멤버십 월간","月額"],["Apple TV (단일 요금)","Apple TV（単一料金）"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","年払いの月換算"],["12개월 월 환산","12か月の月換算"],["스탠다드","スタンダード"],["프리미엄","プレミアム"],["베이직","ベーシック"],["월 결제","月払い"]],
+  "zh-CN":[["광고형 스탠다드","含广告标准"],["Premium 베이직","Premium 基础"],["Premium 개인","Premium 个人"],["Premium 학생","Premium 学生"],["Premium 듀오 (2인)","Premium 双人（2人）"],["와우 멤버십","WOW 会员"],["배민클럽 · 월간","Baemin Club 月付"],["배민클럽 · 기존 프로모션","优惠价"],["멤버십 연간 월 환산","年费月均"],["멤버십 월간","月付"],["Apple TV (단일 요금)","Apple TV（单一价格）"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","年付月均"],["12개월 월 환산","12个月月均"],["스탠다드","标准"],["프리미엄","高级"],["베이직","基础"],["월 결제","月付"]]
 };
 function planLabel(label) {
   const tokens = LABEL_TOKENS[locale];
@@ -396,7 +400,7 @@ function bundleItems(active) {
   const presetOf = plan => plan && plan.preset != null ? Number(plan.preset) : null;
   const naver = byId.get("naverplus"), netflix = byId.get("netflix"), spotify = byId.get("spotify");
   const tving = byId.get("tving"), wavve = byId.get("wavve"), appletv = byId.get("appletv");
-  const coupang = byId.get("coupang"), youtube = byId.get("youtube");
+  const coupang = byId.get("coupang"), youtube = byId.get("youtube"), baemin = byId.get("baemin");
 
   if (naver && netflix) {
     const index = presetOf(netflix);
@@ -443,7 +447,12 @@ function bundleItems(active) {
         detail:fillTemplate(S.msg.tvingWavve, {ad:format(double.ad,"KRW"), standard:format(double.standard,"KRW")})});
     }
   }
-  if (coupang) items.push({title:coupang.name, tag:"check", saving:null, detail:S.msg.coupang});
+  if (coupang && baemin) {
+    items.push({title:coupang.name + " + " + baemin.name, tag:"dup", saving:baemin.price > 0 ? {amount:baemin.price, currency:baemin.currency} : null,
+      detail:fillTemplate(S.msg.coupangBaemin, {price:priceText(baemin)})});
+  } else if (coupang) {
+    items.push({title:coupang.name, tag:"check", saving:null, detail:S.msg.coupang});
+  }
   if (youtube && spotify) items.push({title:youtube.name + " + " + spotify.name, tag:"dup", saving:null, detail:S.msg.youtubeSpotify});
   return items;
 }

@@ -69,12 +69,13 @@ const ottServices = {
   coupang: {name:{ko:"쿠팡 와우",en:"Coupang WOW",ja:"Coupang WOW","zh-CN":"Coupang WOW"},icon:"C",bg:"#fdeceb",fg:"#c91f28",official:"https://news.coupang.com/archives/64216/"},
   naverplus: {name:{ko:"네이버 멤버십",en:"NAVER Membership",ja:"NAVERメンバーシップ","zh-CN":"NAVER会员"},icon:"N",bg:"#e5f8ed",fg:"#01993f",official:"https://nid.naver.com/membership/join"},
   youtube: {name:{ko:"유튜브 프리미엄",en:"YouTube Premium",ja:"YouTube Premium","zh-CN":"YouTube Premium"},icon:"Y",bg:"#ffeaea",fg:"#c00",official:"https://www.youtube.com/premium"},
+  baemin: {name:{ko:"배민클럽",en:"Baemin Club",ja:"Baemin Club","zh-CN":"外卖的民族 Club"},icon:"B",bg:"#e4f8f7",fg:"#189a95",official:"https://baemin.com"},
   spotify: {name:{ko:"스포티파이",en:"Spotify",ja:"Spotify","zh-CN":"Spotify"},icon:"S",bg:"#e6f8ee",fg:"#128a3f",official:"https://www.spotify.com/kr-ko/premium/"}
 };
 
 const ottGroups = {
   "동영상 스트리밍": ["netflix","disney","tving","wavve","watcha","appletv"],
-  "멤버십·배송": ["coupang","naverplus"],
+  "멤버십·배송": ["coupang","naverplus","baemin"],
   "음악·프리미엄": ["youtube","spotify"]
 };
 
@@ -120,6 +121,10 @@ const ottCatalog = {
   ],
   coupang: [
     ["와우 멤버십", 7890, "KRW"]
+  ],
+  baemin: [
+    ["배민클럽 · 월간", 3990, "KRW"],
+    ["배민클럽 · 기존 프로모션", 1990, "KRW"]
   ],
   naverplus: [
     ["멤버십 월간", 4900, "KRW"],
@@ -192,6 +197,7 @@ const cancelPages = {
   watcha:"https://watcha.com/ko/settings",
   appletv:"https://support.apple.com/118428",
   coupang:"https://news.coupang.com/archives/64216/",
+  baemin:"https://help.baemin.com",
   naverplus:"https://nid.naver.com/membership/subscribe",
   youtube:"https://support.google.com/youtube/answer/6308278",
   spotify:"https://www.spotify.com/account/subscription/"
