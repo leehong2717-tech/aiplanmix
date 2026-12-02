@@ -297,7 +297,10 @@ const plans = [
   {id:"chatgpt",name:"ChatGPT",icon:"◉"},
   {id:"gemini",name:"Gemini",icon:"✦"},
   {id:"claude",name:"Claude",icon:"✳"},
-  ...Object.entries(extraServices).map(([id,[name]]) => ({id,name,icon:name[0]})),
+  ...Object.entries(extraServices).map(([id,[name]]) => {
+    const label = typeof name === "string" ? name : (name[locale] || name.ko);
+    return {id, name:label, icon:label[0]};
+  }),
   ...Object.entries(ottServices).map(([id,meta]) => ({
     id,
     name:typeof meta.name === "string" ? meta.name : (meta.name[locale] || meta.name.ko),

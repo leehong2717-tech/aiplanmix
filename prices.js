@@ -49,7 +49,7 @@ const extraServices = {
   canva:["Canva","https://www.canva.com/pricing/?locale=en-US",[["Canva Free",0],["Canva Pro · 미국",18],["Canva Business · 미국 1인",25]]],
   capcut:["CapCut","https://www.capcut.com/pricing/",[["무료",0,"KRW"],["Standard · 한국 App Store",9900,"KRW"],["Pro · 한국 App Store",19800,"KRW"],["Pro · 달러 안내가",19.99],["Pro · 달러 연 결제 월 환산",179.99/12]]],
   kling:["Kling AI","https://apps.apple.com/kr/app/kling-ai-ai-image-video-maker/id6738049229",[["무료",0,"KRW"],["Standard · 한국 App Store",14000,"KRW"],["Pro · 한국 App Store",55000,"KRW"],["Premier · 한국 App Store",129000,"KRW"],["Standard · 미국 App Store",10],["Pro · 미국 App Store",37],["Premier · 미국 App Store",92]]],
-  flick:["Flick (플릭아트)","https://flick.art/pricing",[["무료",0],["Casual · 월 결제",5],["Standard · 월 결제",20],["Pro · 월 결제",60],["Studio · 월 결제",120],["Casual · 연 결제 월 환산",4],["Standard · 연 결제 월 환산",16],["Pro · 연 결제 월 환산",45],["Studio · 연 결제 월 환산",100]]],
+  flick:[{ko:"Flick (플릭아트)",en:"Flick",ja:"Flick","zh-CN":"Flick"},"https://flick.art/pricing",[["무료",0],["Casual · 월 결제",5],["Standard · 월 결제",20],["Pro · 월 결제",60],["Studio · 월 결제",120],["Casual · 연 결제 월 환산",4],["Standard · 연 결제 월 환산",16],["Pro · 연 결제 월 환산",45],["Studio · 연 결제 월 환산",100]]],
   suno:["Suno","https://suno.com/pricing",[["Basic",0],["Pro · 월 결제",10],["Premier · 월 결제",30],["Platinum · 월 결제",120],["Pro · 연 결제 월 환산",8],["Premier · 연 결제 월 환산",24],["Platinum · 연 결제 월 환산",100]]]
 };
 for (const [id,[,,options]] of Object.entries(extraServices)) {
