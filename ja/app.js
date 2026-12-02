@@ -235,16 +235,17 @@ const L10N = {
     levelBands:{low:50, ai:[150,400], ott:[100,250], mix:[175,400], high:750}, treat:20
   }
 }[locale] || STRINGS.ko;
-// 제휴·초대 링크 문구. referralLinks(prices.js)에 등록된 서비스에만 붙습니다.
+// 제휴 링크 문구. referralLinks(prices.js)에 등록된 서비스에만 붙습니다.
+// 문구는 추천 카드의 ElevenLabs 제휴 안내(affiliateNote)와 같은 톤으로 맞춥니다.
 const referralCopy = {
-  ko:{cta:"Flick 시작하기 ↗", ctaLong:"Flick 시작하기 · 2,000 크레딧 ↗", aria:"Flick 초대 링크 열기 (제휴)",
-      note:"제휴 링크 · 이 초대 링크로 가입하고 Standard 이상을 구독하면 2,000 크레딧을 받아요. 가입만 해도 매달 100 크레딧으로 시작할 수 있어요."},
-  en:{cta:"Start with Flick ↗", ctaLong:"Start with Flick · 2,000 credits ↗", aria:"Open the Flick invite link (affiliate)",
-      note:"Affiliate link · Sign up through this invite and subscribe to Standard or higher to get 2,000 credits. Signing up alone starts you with 100 credits a month."},
-  ja:{cta:"Flickを始める ↗", ctaLong:"Flickを始める · 2,000クレジット ↗", aria:"Flickの招待リンクを開く（アフィリエイト）",
-      note:"アフィリエイトリンク · この招待リンクから登録してStandard以上を契約すると2,000クレジットがもらえます。登録だけでも毎月100クレジットから始められます。"},
-  "zh-CN":{cta:"开始使用 Flick ↗", ctaLong:"开始使用 Flick · 2,000 积分 ↗", aria:"打开 Flick 邀请链接（推广）",
-      note:"推广链接 · 通过此邀请链接注册并订阅 Standard 及以上套餐，可获得 2,000 积分。仅注册也能从每月 100 积分开始。"}
+  ko:{cta:"Flick 시작하기 ↗", aria:"Flick 시작하기 (제휴 링크)",
+      note:"제휴 링크 · 이 링크로 결제하면 운영자가 수수료를 받을 수 있어요."},
+  en:{cta:"Start with Flick ↗", aria:"Start with Flick (affiliate link)",
+      note:"Affiliate link · we may earn a commission if you subscribe through this link."},
+  ja:{cta:"Flickを始める ↗", aria:"Flickを始める（アフィリエイトリンク）",
+      note:"アフィリエイトリンク · このリンクから契約すると運営者が手数料を受け取ることがあります。"},
+  "zh-CN":{cta:"开始使用 Flick ↗", aria:"开始使用 Flick（推广链接）",
+      note:"推广链接 · 通过此链接订阅，运营者可能获得佣金。"}
 }[locale] || null;
 
 const LABEL_TOKENS = {

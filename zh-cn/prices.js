@@ -154,9 +154,9 @@ const official = {
   ...Object.fromEntries(Object.entries(ottServices).map(([id,meta]) => [id,meta.official]))
 };
 
-// 초대·제휴 링크. 누르면 해당 서비스 가입(초대) 페이지로 이동합니다. 문구는 app.js의 referralCopy에 있습니다.
+// 제휴 링크. 누르면 해당 서비스의 제휴 페이지로 이동합니다. 문구는 app.js의 referralCopy에 있습니다.
 const referralLinks = {
-  flick:"https://flick.art/invite/N0O98AXW?utm_source=copy_link&utm_medium=referral"
+  flick:"https://flick.art/?via=shortdrama"
 };
 
 // 각 서비스의 공식 해지·구독 관리 페이지. 2026년 12월 1일 하나씩 열어 확인한 주소만 넣었습니다.
