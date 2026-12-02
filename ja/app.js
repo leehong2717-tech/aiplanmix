@@ -235,17 +235,12 @@ const L10N = {
     levelBands:{low:50, ai:[150,400], ott:[100,250], mix:[175,400], high:750}, treat:20
   }
 }[locale] || STRINGS.ko;
-// 제휴 링크 문구. referralLinks(prices.js)에 등록된 서비스에만 붙습니다.
-// 문구는 추천 카드의 ElevenLabs 제휴 안내(affiliateNote)와 같은 톤으로 맞춥니다.
+// 추천 링크 문구. referralLinks(prices.js)에 등록된 서비스에 붙습니다.
 const referralCopy = {
-  ko:{cta:"Flick 시작하기 ↗", aria:"Flick 시작하기 (제휴 링크)",
-      note:"제휴 링크 · 이 링크로 결제하면 운영자가 수수료를 받을 수 있어요."},
-  en:{cta:"Start with Flick ↗", aria:"Start with Flick (affiliate link)",
-      note:"Affiliate link · we may earn a commission if you subscribe through this link."},
-  ja:{cta:"Flickを始める ↗", aria:"Flickを始める（アフィリエイトリンク）",
-      note:"アフィリエイトリンク · このリンクから契約すると運営者が手数料を受け取ることがあります。"},
-  "zh-CN":{cta:"开始使用 Flick ↗", aria:"开始使用 Flick（推广链接）",
-      note:"推广链接 · 通过此链接订阅，运营者可能获得佣金。"}
+  ko:{cta:"Flick 시작하기 ↗", aria:"Flick 시작하기", note:""},
+  en:{cta:"Start with Flick ↗", aria:"Start with Flick", note:""},
+  ja:{cta:"Flickを始める ↗", aria:"Flickを始める", note:""},
+  "zh-CN":{cta:"开始使用 Flick ↗", aria:"开始使用 Flick", note:""}
 }[locale] || null;
 
 const LABEL_TOKENS = {

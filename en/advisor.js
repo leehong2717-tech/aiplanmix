@@ -750,7 +750,7 @@ function renderCard(item) {
     card.append(element("p", "quiet", AL.ui.elevenNote));
     if (!isExcluded) appendElevenLabsLink(card);
   } else if (referralCopy && typeof referralLinks !== "undefined" && referralLinks[item.id]) {
-    card.append(element("p", "quiet", referralCopy.note));
+    if (referralCopy.note) card.append(element("p", "quiet", referralCopy.note));
     if (!isExcluded) appendReferralLink(card, item.id);
   } else {
     const link = element("a", "btn affiliate-link", beginner ? AL.ui.officialStart : AL.ui.official);
