@@ -178,10 +178,11 @@
       name,
       gender: state.gender,
       calendar: state.calendar,
-      year: y, month: m, day: d,
+      leap: false,
+      y: y, m: m, d: d,
       hour: hh, minute: mm,
       unknownTime: state.unknownTime,
-      isLeap: false
+      sect: 1
     });
     state.lastModel = model;
     const resSec = document.getElementById('resultSection');
@@ -231,8 +232,8 @@
   const celebGrid = document.getElementById('celebGrid');
   celebGrid.innerHTML = (window.CELEBS || []).map((c, idx) => {
     const m = window.Saju.analyze({
-      name: c.name, gender: c.gender, calendar: 'solar',
-      year: c.y, month: c.m, day: c.d, hour: 12, minute: 0, unknownTime: true
+      name: c.name, gender: c.gender, calendar: 'solar', leap: false,
+      y: c.y, m: c.m, d: c.d, hour: 12, minute: 0, unknownTime: true, sect: 1
     });
     const ilju = m.pillars.day.stemKo + m.pillars.day.zhiKo + '일주';
     return `
@@ -251,8 +252,8 @@
     if (!card) return;
     const c = window.CELEBS[Number(card.dataset.cidx)];
     const m = window.Saju.analyze({
-      name: c.name, gender: c.gender, calendar: 'solar',
-      year: c.y, month: c.m, day: c.d, hour: 12, minute: 0, unknownTime: true
+      name: c.name, gender: c.gender, calendar: 'solar', leap: false,
+      y: c.y, m: c.m, d: c.d, hour: 12, minute: 0, unknownTime: true, sect: 1
     });
     const modal = document.getElementById('infoModal');
     renderResult(m, document.getElementById('modalBody'));
