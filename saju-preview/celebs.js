@@ -1,0 +1,22 @@
+window.CELEBS = [
+  { name: "유재석", job: "방송인", gender: "M", y: 1972, m: 8, d: 14 },
+  { name: "아이유", job: "가수·배우", gender: "F", y: 1993, m: 5, d: 16 },
+  { name: "차은우", job: "배우·가수", gender: "M", y: 1997, m: 3, d: 30 },
+  { name: "카리나", job: "가수", gender: "F", y: 2000, m: 4, d: 11 },
+  { name: "윈터", job: "가수", gender: "F", y: 2001, m: 1, d: 1 },
+  { name: "장원영", job: "가수", gender: "F", y: 2004, m: 8, d: 31 },
+  { name: "제니", job: "가수", gender: "F", y: 1996, m: 1, d: 16 },
+  { name: "손흥민", job: "축구선수", gender: "M", y: 1992, m: 7, d: 8 },
+  { name: "김연아", job: "전 피겨선수", gender: "F", y: 1990, m: 9, d: 5 },
+  { name: "페이커", job: "프로게이머", gender: "M", y: 1996, m: 5, d: 7 },
+  { name: "임영웅", job: "가수", gender: "M", y: 1991, m: 6, d: 16 },
+  { name: "지드래곤", job: "가수·프로듀서", gender: "M", y: 1988, m: 8, d: 18 },
+  { name: "정국", job: "가수", gender: "M", y: 1997, m: 9, d: 1 },
+  { name: "뷔", job: "가수", gender: "M", y: 1995, m: 12, d: 30 },
+  { name: "박보검", job: "배우", gender: "M", y: 1993, m: 6, d: 16 },
+  { name: "수지", job: "가수·배우", gender: "F", y: 1994, m: 10, d: 10 },
+  { name: "현빈", job: "배우", gender: "M", y: 1982, m: 9, d: 25 },
+  { name: "손예진", job: "배우", gender: "F", y: 1982, m: 1, d: 11 },
+  { name: "고윤정", job: "배우", gender: "F", y: 1996, m: 4, d: 22 },
+  { name: "김혜윤", job: "배우", gender: "F", y: 1996, m: 11, d: 10 }
+];

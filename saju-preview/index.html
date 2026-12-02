@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-9694886659280151">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9694886659280151" crossorigin="anonymous"></script>
+<title>운명관 | 무료 만세력 · 사주 등급 테스트 · 오늘의 운세 · 유명인 사주</title>
+<meta name="description" content="한국천문연구원 절기 기준 정밀 무료 만세력, 내 사주는 상위 몇 % 1~7등급 테스트, 12띠 오늘의 운세, 유명인 사주팔자까지 30초 만에 무료로 확인하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-inner">
+      <a href="./" class="brand serif">
+        <span class="brand-seal">命</span>
+        <span>운명관</span>
+      </a>
+      <span style="font-size:12px;color:var(--ink-mute);font-weight:700;">정통 만세력 · 사주 등급</span>
+    </div>
+    <nav class="nav-tabs" aria-label="주요 메뉴">
+      <a href="#calc" class="active">무료 만세력·등급</a>
+      <a href="#zodiac">오늘의 운세</a>
+      <a href="#celebs">유명인 사주</a>
+      <a href="#guide">사주 용어 사전</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="calc">
+    <span class="hero-badge">格局 · 한국천문연구원 24절기 정밀 만세력</span>
+    <h1 class="serif">내 사주는 상위 몇 % 몇 등급일까?</h1>
+    <p>생년월일만 넣으면 사주팔자 원국표, 오행 균형, 타고난 격국(1~7등급)을 30초 만에 무료로 풀어드려요.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title serif">🔮 무료 사주 등급 · 만세력 입력</h2>
+    <p class="card-sub">입력하신 생년월일 정보는 서버에 저장되지 않으며 브라우저 안에서만 계산됩니다.</p>
+    <form id="sajuForm">
+      <div class="form-grid">
+        <div>
+          <label class="lbl" for="userName">이름 (또는 별명)</label>
+          <input type="text" id="userName" placeholder="예: 홍길동">
+        </div>
+        <div>
+          <label class="lbl">성별</label>
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" data-gender="M">남성</button>
+            <button type="button" class="seg-btn" data-gender="F">여성</button>
+          </div>
+        </div>
+        <div>
+          <label class="lbl">양력 / 음력</label>
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" data-cal="solar">양력</button>
+            <button type="button" class="seg-btn" data-cal="lunar">음력</button>
+          </div>
+        </div>
+        <div>
+          <label class="lbl" for="birthDate">생년월일</label>
+          <input type="date" id="birthDate" value="1991-03-02" required>
+        </div>
+        <div class="form-full">
+          <label class="lbl" for="birthTime">태어난 시각</label>
+          <div class="time-row">
+            <input type="time" id="birthTime" value="12:00">
+            <button type="button" id="unknownTimeBtn" class="unknown-btn">시간모름</button>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary">내 사주 등급 & 만세력 확인하기 →</button>
+    </form>
+  </section>
+
+  <section class="card" id="resultSection">
+    <div id="resultContainer"></div>
+  </section>
+
+  <section class="card" id="zodiac">
+    <h2 class="card-title serif">✨ 오늘의 띠별 운세</h2>
+    <p class="card-sub">내 띠를 눌러 오늘의 흐름과 조언을 바로 확인하세요.</p>
+    <div class="zodiac-grid" id="zodiacGrid"></div>
+    <div class="zodiac-result" id="zodiacResult"></div>
+  </section>
+
+  <section class="card" id="celebs">
+    <h2 class="card-title serif">🌟 유명인 사주 도감 (20인)</h2>
+    <p class="card-sub">카드를 누르면 공개 생년월일 기준 실제 정밀 만세력과 사주 등급이 열립니다.</p>
+    <div class="celeb-grid" id="celebGrid"></div>
+  </section>
+
+  <section class="card" id="guide">
+    <h2 class="card-title serif">📚 사주 기초 용어 한눈에 보기</h2>
+    <p class="card-sub">처음 보는 사주 용어도 쉽게 이해할 수 있어요.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--ink-sub);">
+      <div><strong>• 일주(日柱)</strong>: 태어난 날의 천간과 지지로, 사주에서 '나 자신'과 본성·배우자 운을 뜻합니다.</div>
+      <div><strong>• 오행(五行)</strong>: 목(나무)·화(불)·토(흙)·금(쇠)·수(물) 다섯 가지 기운의 균형을 말합니다.</div>
+      <div><strong>• 용신(用神)</strong>: 내 사주에서 부족한 기운을 채워주거나 과한 기운을 조절해 주는 가장 고마운 기운입니다.</div>
+      <div><strong>• 대운(大運)</strong>: 10년마다 바뀌는 인생의 큰 계절 변화로, 성별과 년주에 따라 순행·역행이 결정됩니다.</div>
+      <div><strong>• 천을귀인(天乙貴人)</strong>: 살면서 위기가 왔을 때 결정적인 도움을 주는 가장 강력한 길신(吉神)입니다.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="./about.html">소개</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+    </div>
+    <p>© 2026 운명관 · 본 서비스의 사주 풀이는 전통 명리학 기반 참고용 콘텐츠입니다.</p>
+  </div>
+</footer>
+
+<div class="modal-bg" id="infoModal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="closeModalBtn" aria-label="닫기">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="./korean-lunar.js"></script>
+<script src="./engine.js"></script>
+<script src="./content-day.js"></script>
+<script src="./celebs.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
