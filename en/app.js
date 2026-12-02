@@ -871,8 +871,9 @@ async function makeShareCard() {
   const summaryHeight = 178;
   const funHeight = active.length ? 92 : 0;
   const saveHeight = saving ? 62 : 0;
-  const footerHeight = 212;
-  const paperH = headerHeight + listHeight + summaryHeight + funHeight + saveHeight + footerHeight;
+  const footerHeight = 150;
+  const qrBand = 160;
+  const paperH = headerHeight + listHeight + summaryHeight + funHeight + saveHeight + qrBand + footerHeight;
   const canvas = get("sharePreview");
   canvas.width = 1000;
   canvas.height = paperH + 96;
@@ -952,12 +953,14 @@ async function makeShareCard() {
   };
   rule(y,true);
   y += 26;
+  let contentBottom = 0;
 
   if (!active.length) {
     ctx.textAlign = "left";
     ctx.fillStyle = soft;
     ctx.font = '700 22px "Noto Sans KR",sans-serif';
     ctx.fillText(L10N.receiptEmpty,left,y + 30,paperW - 108);
+    contentBottom = y + 34;
   }
   for (const plan of active) {
     const index = active.indexOf(plan);
@@ -1035,6 +1038,7 @@ async function makeShareCard() {
   ctx.font = `800 ${levelFont}px "Noto Sans KR",sans-serif`;
   ctx.fillText(level,left + 20 + labelW + 22,y + 29,pillW - labelW - 42);
   y += 66;
+  contentBottom = y - 20;
 
   if (active.length && monthValue !== null) {
     const count = Math.max(1,Math.round(monthValue * 12 / L10N.treat));
@@ -1048,6 +1052,7 @@ async function makeShareCard() {
     ctx.textAlign = "left";
     ctx.fillText(fillTemplate(L10N.receiptFun,{n:String(count)}),left + 24,y + 29,paperW - 160);
     y += funHeight;
+    contentBottom = y - funHeight + 54;
   }
 
   if (saving) {
@@ -1062,31 +1067,36 @@ async function makeShareCard() {
     const savedValue = saving.currency === currency ? saving.amount : convert(saving.amount,saving.currency,currency);
     ctx.fillText(fillTemplate(L10N.receiptSave,{amount:savedValue === null ? format(saving.amount,saving.currency) : format(savedValue,currency)}),left + 24,y + 24,paperW - 160);
     y += saveHeight;
+    contentBottom = y - saveHeight + 44;
   }
 
-  const footY = paperY + paperH - footerHeight + 34;
+  const footY = paperY + paperH - footerHeight;
+  // QR은 아래 모서리에 붙이지 않고, 마지막 요약과 하단 안내 사이의 한가운데에 둔다.
+  const qrSide = 132;
+  const bandTop = contentBottom + 14;
+  const bandBottom = footY - 14;
+  const qrTop = Math.round(Math.max(bandTop,Math.min(bandBottom - qrSide,
+    (contentBottom + footY) / 2 - qrSide / 2)));
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(receiptQrCanvas(4),Math.round(canvas.width / 2 - qrSide / 2),qrTop,qrSide,qrSide);
+  ctx.restore();
   rule(footY,true);
   ctx.textAlign = "center";
   ctx.fillStyle = ink;
   ctx.font = '900 26px "Manrope","Noto Sans KR",sans-serif';
-  ctx.fillText(new URL(shareData().url).hostname,canvas.width / 2,footY + 48);
+  ctx.fillText(new URL(shareData().url).hostname,canvas.width / 2,footY + 44);
   ctx.fillStyle = soft;
   ctx.font = '600 16px "Noto Sans KR",sans-serif';
-  ctx.fillText(L10N.receiptTag,canvas.width / 2,footY + 76);
-  const barSpan = 348, qrSide = 99, qrGap = 26;
-  const groupW = barSpan + qrGap + qrSide;
-  const groupX = canvas.width / 2 - groupW / 2;
-  let barX = groupX;
+  ctx.fillText(L10N.receiptTag,canvas.width / 2,footY + 72);
+  const barSpan = 348;
+  let barX = canvas.width / 2 - barSpan / 2;
   for (let i = 0; i < 58; i++) {
     const width = i % 4 === 0 ? 4 : i % 3 === 0 ? 2 : 3;
     ctx.fillStyle = i % 5 === 0 ? "#0f172a" : "#334155";
-    ctx.fillRect(barX,footY + 88,width,24);
+    ctx.fillRect(barX,footY + 96,width,24);
     barX += width + 3;
   }
-  ctx.save();
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(receiptQrCanvas(3),groupX + barSpan + qrGap,footY + 50,qrSide,qrSide);
-  ctx.restore();
   ctx.restore();
 
   const bytes = Uint8Array.from(atob(canvas.toDataURL("image/png").split(",")[1]), char => char.charCodeAt(0));
@@ -1133,11 +1143,11 @@ const RECEIPT_QR = [
   "1000001000100010000110111",
   "1111111010100110111001001"
 ];
-let receiptQrCache = null;
+const receiptQrCache = {};
 // 조용한 여백(quiet zone) 4모듈을 포함해 정수 배율로 그린 캔버스를 돌려준다.
 function receiptQrCanvas(scale) {
   const px = scale || 12;
-  if (receiptQrCache && receiptQrCache.dataset.scale === String(px)) return receiptQrCache;
+  if (receiptQrCache[px]) return receiptQrCache[px];
   const quiet = 4;
   const side = (RECEIPT_QR.length + quiet * 2) * px;
   const canvas = document.createElement("canvas");
@@ -1153,7 +1163,7 @@ function receiptQrCanvas(scale) {
       if (row[x] === "1") ctx.fillRect((x + quiet) * px,(y + quiet) * px,px,px);
     }
   }
-  receiptQrCache = canvas;
+  receiptQrCache[px] = canvas;
   return canvas;
 }
 function receiptQrDataUrl() { return receiptQrCanvas().toDataURL("image/png"); }
@@ -1299,17 +1309,20 @@ function renderReceiptPaper() {
     const saved = saving.currency === currency ? saving.amount : convert(saving.amount,saving.currency,currency);
     nodes.push(element("p","rp-save",fillTemplate(L10N.receiptSave,{amount:saved === null ? format(saving.amount,saving.currency) : format(saved,currency)})));
   }
+  const scan = element("div","rp-scan");
+  const qrImage = document.createElement("img");
+  qrImage.className = "rp-qr";
+  qrImage.src = receiptQrDataUrl();
+  qrImage.alt = RECEIPT_QR_URL;
+  scan.append(qrImage);
+  nodes.push(scan);
   nodes.push(element("div","rp-rule"));
   const foot = element("div","rp-foot");
   foot.append(element("strong","",new URL(shareData().url).hostname),element("span","",L10N.receiptTag));
   const codes = element("div","rp-codes");
   const barcode = element("div","rp-barcode");
   barcode.setAttribute("aria-hidden","true");
-  const qrImage = document.createElement("img");
-  qrImage.className = "rp-qr";
-  qrImage.src = receiptQrDataUrl();
-  qrImage.alt = RECEIPT_QR_URL;
-  codes.append(barcode,qrImage);
+  codes.append(barcode);
   foot.append(codes);
   nodes.push(foot);
   if (!receiptTear) receiptTear = {bottom:makeTornEdge(tornSeed()), top:makeTornEdge(tornSeed())};
