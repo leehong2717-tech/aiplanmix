@@ -164,7 +164,7 @@ const referralLinks = {
   flick:"https://flick.art/?via=shortdrama"
 };
 
-// 각 서비스의 공식 해지·구독 관리 페이지. 2026년 12월 1일 하나씩 열어 확인한 주소만 넣었습니다.
+// 각 서비스의 공식 해지·구독 관리 페이지. 2026년 12월 3일 전수 재검수(HTTP 상태·최종 이동지·페이지 내용)를 마친 주소만 넣었습니다.
 // 로그인이 필요한 페이지가 많고, 앱스토어·통신사 결제분은 해당 결제처에서 해지해야 합니다.
 const cancelPages = {
   chatgpt:"https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription",
@@ -196,8 +196,8 @@ const cancelPages = {
   wavve:"https://www.wavve.com/my",
   watcha:"https://watcha.com/ko/settings",
   appletv:"https://support.apple.com/118428",
-  coupang:"https://news.coupang.com/archives/64216/",
-  baemin:"https://help.baemin.com",
+  coupang:"https://loyalty.coupang.com/loyalty/management/home",
+  baemin:"https://www.baemin.com/",
   naverplus:"https://nid.naver.com/membership/subscribe",
   youtube:"https://support.google.com/youtube/answer/6308278",
   spotify:"https://www.spotify.com/account/subscription/"
