@@ -566,8 +566,13 @@ function planRow(plan) {
       }
       const [, amount, code] = catalog[plan.id][Number(picker.value)];
       Object.assign(plan, {preset:picker.value, price:amount, currency:code, enabled:true});
-      render();
-      Array.from(get("rows").querySelectorAll(".plan-pick")).find(item => item.getAttribute("aria-label") === plan.name + " " + S.planAria)?.focus();
+      // 행을 다시 그리지 않고 같은 행의 입력만 갱신한다(모바일에서 네이티브 피커가 다시 열리지 않도록).
+      input.inputMode = fractionDigits(plan.currency) ? "decimal" : "numeric";
+      input.step = String(10 ** -fractionDigits(plan.currency));
+      input.value = normalize(plan.price, plan.currency);
+      currency.value = plan.currency;
+      toggle.checked = plan.enabled;
+      update();
     });
     name.append(picker);
   }
