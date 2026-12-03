@@ -8,8 +8,9 @@ const savingsTasks = [
   ["영상 제작·편집",["gemini","grok","runway","kling","flick","firefly","capcut","canva"]],
   ["음성·내레이션",["elevenlabs","capcut","canva"]],
   ["작곡·배경음악",["suno"]],
-  ["영화·드라마 시청",["netflix","disney","tving","wavve","watcha","appletv","coupang"]],
+  ["영화·드라마 시청",["netflix","disney","tving","wavve","watcha","appletv","coupang","naverplus"]],
   ["음악 감상",["spotify","youtube"]],
+  ["쇼핑·배달 혜택",["coupang","naverplus","baemin"]],
   ["기타 작업·번들 혜택",[]]
 ];
 

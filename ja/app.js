@@ -28,6 +28,9 @@ const STRINGS = {
     categoryAria:"서비스 범주",
     categories:{ai:"🤖 AI 서비스",ott:"🎬 OTT · 멤버십",all:"🔥 전체"},
     groups:{"대화·검색":"대화·검색","코딩·앱 제작":"코딩·앱 제작","이미지·영상·음성":"이미지·영상·음성","동영상 스트리밍":"동영상 스트리밍","멤버십·배송":"멤버십·배송","음악·프리미엄":"음악·프리미엄"},
+    groupAll:"전체 보기", categoryPlain:{ai:"AI 서비스",ott:"OTT·멤버십"},
+    rowsNote:"{group} {n}개 서비스 · {category} 전체 {total}개",
+    rowsNoteAll:"AI 서비스 {ai}개 · OTT·멤버십 {ott}개 · 모두 {total}개",
     bundleTitle:"번들·중복 절약",
     bundleTotal:"번들·중복을 정리하면 월 {amount} 아낄 수 있어요",
     tagSave:"절약", tagCheck:"확인", tagDup:"중복",
@@ -52,6 +55,9 @@ const STRINGS = {
     categoryAria:"Service category",
     categories:{ai:"🤖 AI services",ott:"🎬 OTT · memberships",all:"🔥 All"},
     groups:{"대화·검색":"Chat & search","코딩·앱 제작":"Coding & apps","이미지·영상·음성":"Image · video · voice","동영상 스트리밍":"Video streaming","멤버십·배송":"Memberships","음악·프리미엄":"Music & premium"},
+    groupAll:"Show all", categoryPlain:{ai:"AI services",ott:"OTT & membership"},
+    rowsNote:"{group}: {n} services · {category} total {total}",
+    rowsNoteAll:"{ai} AI services · {ott} OTT & membership · {total} in total",
     bundleTitle:"Bundles & overlaps",
     bundleTotal:"Bundles and overlaps could save {amount} a month",
     tagSave:"Save", tagCheck:"Check", tagDup:"Overlap",
@@ -76,6 +82,9 @@ const STRINGS = {
     categoryAria:"サービスのカテゴリ",
     categories:{ai:"🤖 AIサービス",ott:"🎬 OTT・メンバーシップ",all:"🔥 すべて"},
     groups:{"대화·검색":"対話・検索","코딩·앱 제작":"コーディング・アプリ制作","이미지·영상·음성":"画像・動画・音声","동영상 스트리밍":"動画ストリーミング","멤버십·배송":"メンバーシップ","음악·프리미엄":"音楽・プレミアム"},
+    groupAll:"すべて表示", categoryPlain:{ai:"AIサービス",ott:"OTT・メンバーシップ"},
+    rowsNote:"{group} {n}件 · {category}全体 {total}件",
+    rowsNoteAll:"AI {ai}件 · OTT・メンバーシップ {ott}件 · 合計 {total}件",
     bundleTitle:"まとめ・重複の見直し",
     bundleTotal:"まとめ・重複の見直しで月{amount}節約できます",
     tagSave:"節約", tagCheck:"確認", tagDup:"重複",
@@ -100,6 +109,9 @@ const STRINGS = {
     categoryAria:"服务类别",
     categories:{ai:"🤖 AI 服务",ott:"🎬 OTT · 会员",all:"🔥 全部"},
     groups:{"대화·검색":"对话·搜索","코딩·앱 제작":"编程·应用制作","이미지·영상·음성":"图片·视频·语音","동영상 스트리밍":"视频流媒体","멤버십·배송":"会员·配送","음악·프리미엄":"音乐·高级"},
+    groupAll:"显示全部", categoryPlain:{ai:"AI 服务",ott:"OTT·会员"},
+    rowsNote:"{group} {n} 项 · {category}共 {total} 项",
+    rowsNoteAll:"AI {ai} 项 · OTT·会员 {ott} 项 · 共 {total} 项",
     bundleTitle:"合并订阅与去重",
     bundleTotal:"合并订阅并去重后每月可省 {amount}",
     tagSave:"可省", tagCheck:"确认", tagDup:"重复",
@@ -505,9 +517,18 @@ function serviceLogo(id) {
 let currentCategory = "ai";
 const rememberedGroups = {ai:Object.keys(serviceGroups)[0], ott:Object.keys(ottGroups)[0]};
 let currentGroup = rememberedGroups.ai;
+// 분류 탭 마지막에 붙는 "전체 보기". 설문에서 고른 서비스가 여러 분류에 걸쳐 있을 때
+// 계산기에서 한 번에 볼 수 있도록 씁니다. 기존 분류 순서 뒤에 두어 기본 분류·프리셋 이동은 그대로입니다.
+const GROUP_ALL = "all";
 
 function groupDefinitions(category) {
-  return category === "ott" ? ottGroups : serviceGroups;
+  const base = category === "ott" ? ottGroups : serviceGroups;
+  const ids = [];
+  for (const list of Object.values(base)) for (const id of list) if (!ids.includes(id)) ids.push(id);
+  return {...base, [GROUP_ALL]: ids};
+}
+function groupLabel(group) {
+  return group === GROUP_ALL ? S.groupAll : (S.groups[group] || group);
 }
 
 function headingNode(label, isCategory) {
@@ -632,22 +653,32 @@ function planRow(plan) {
 
 function render() {
   const nodes = [];
+  let note;
+  const countOf = category => plans.filter(plan => plan.category === category).length;
   if (currentCategory === "all") {
     for (const category of ["ai","ott"]) {
       nodes.push(headingNode(S.categories[category], true));
       for (const [group, ids] of Object.entries(groupDefinitions(category))) {
+        if (group === GROUP_ALL) continue;
         nodes.push(headingNode(S.groups[group] || group, false));
         for (const plan of plans) {
           if (plan.category === category && ids.includes(plan.id)) nodes.push(planRow(plan));
         }
       }
     }
+    note = fillTemplate(S.rowsNoteAll, {ai:String(countOf("ai")), ott:String(countOf("ott")), total:String(plans.length)});
   } else {
-    const ids = groupDefinitions(currentCategory)[currentGroup] || [];
+    const definitions = groupDefinitions(currentCategory);
+    const ids = definitions[currentGroup] || [];
     for (const plan of plans) {
       if (plan.category === currentCategory && ids.includes(plan.id)) nodes.push(planRow(plan));
     }
+    note = fillTemplate(S.rowsNote, {
+      group: groupLabel(currentGroup), n: String(ids.length),
+      category: S.categoryPlain[currentCategory], total: String(countOf(currentCategory))
+    });
   }
+  nodes.push(element("p", "rows-note", note));
   get("rows").replaceChildren(...nodes);
   update();
 }
@@ -1477,7 +1508,7 @@ function renderGroupTabs() {
     return;
   }
   wrap.replaceChildren(...Object.keys(definitions).map(group => {
-    const button = element("button","group-button",S.groups[group] || group);
+    const button = element("button","group-button",groupLabel(group));
     button.type = "button";
     button.dataset.group = group;
     button.setAttribute("aria-pressed",String(group === currentGroup));

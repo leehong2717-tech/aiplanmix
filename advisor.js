@@ -813,8 +813,13 @@ function applyToCalculator(items) {
   let group = null;
   if (category !== "all") {
     const definitions = groupDefinitions(category);
-    const first = items.find(item => plans.find(plan => plan.id === item.id)?.category === category);
-    if (first) group = Object.keys(definitions).find(name => definitions[name].includes(first.id));
+    const applied = items
+      .filter(item => plans.find(plan => plan.id === item.id)?.category === category)
+      .map(item => item.id);
+    const groups = Object.keys(definitions)
+      .filter(name => name !== GROUP_ALL && definitions[name].some(id => applied.includes(id)));
+    // 추천 서비스가 여러 분류에 걸쳐 있으면 "전체 보기"로 보여 줘야 빠진 행이 없다.
+    group = groups.length > 1 ? GROUP_ALL : (groups[0] || null);
   }
   currentCategory = category;
   if (category === "all") currentGroup = rememberedGroups.ai;
