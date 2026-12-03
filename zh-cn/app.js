@@ -38,6 +38,7 @@ const STRINGS = {
     count:"{n}개", mobileCount:"{n}개 구독",
     planPlaceholder:"플랜 선택 / 직접 입력", official:"공식 요금", approx:"약 ",
     currencyAria:"결제 통화", monthlyAria:"월 구독료", planAria:"플랜", includeAria:"합계에 포함",
+    rateDaily:"일 1회 갱신", rateCached:"저장된 환율",
     msg:{
       naverNetflixAd:"네이버 멤버십의 디지털 콘텐츠 혜택으로 넷플릭스 광고형 스탠다드를 추가 요금 없이 볼 수 있어요. 넷플릭스에 따로 내는 {price}을 아끼는 셈이에요.",
       naverNetflixUpgrade:"네이버 멤버십에서 넷플릭스 {plan}(으)로 올리면 월 {fee}만 더 내면 돼요. 넷플릭스 정가 {price}보다 {saving} 저렴해요.",
@@ -66,6 +67,7 @@ const STRINGS = {
     count:"{n}", mobileCount:"{n} subs",
     planPlaceholder:"Choose a plan / enter amount", official:"Official price", approx:"≈ ",
     currencyAria:"billing currency", monthlyAria:"monthly cost", planAria:"plan", includeAria:"include in total",
+    rateDaily:"updated daily", rateCached:"cached rate",
     msg:{
       naverNetflixAd:"Your NAVER Membership digital content benefit includes Netflix Standard with ads at no extra cost — {price} you no longer pay separately.",
       naverNetflixUpgrade:"Upgrading to Netflix {plan} through NAVER Membership costs just {fee} more a month, {saving} less than the {price} list price.",
@@ -94,6 +96,7 @@ const STRINGS = {
     count:"{n}件", mobileCount:"{n}件",
     planPlaceholder:"プランを選択 / 直接入力", official:"公式料金", approx:"約",
     currencyAria:"決済通貨", monthlyAria:"月額", planAria:"プラン", includeAria:"合計に含む",
+    rateDaily:"1日1回更新", rateCached:"保存されたレート",
     msg:{
       naverNetflixAd:"NAVERメンバーシップのデジタルコンテンツ特典でNetflix広告付きスタンダードが追加料金なしで見られます。別に払う{price}が浮きます。",
       naverNetflixUpgrade:"NAVERメンバーシップ経由でNetflix {plan}に上げると月{fee}の追加で済みます。通常価格{price}より{saving}安くなります。",
@@ -122,6 +125,7 @@ const STRINGS = {
     count:"{n} 项", mobileCount:"{n} 项",
     planPlaceholder:"选择套餐 / 直接输入", official:"官方价格", approx:"约 ",
     currencyAria:"计费货币", monthlyAria:"月费", planAria:"套餐", includeAria:"计入合计",
+    rateDaily:"每日更新一次", rateCached:"已保存的汇率",
     msg:{
       naverNetflixAd:"NAVER 会员的数字内容权益可免费观看 Netflix 含广告标准套餐，相当于省下 {price}。",
       naverNetflixUpgrade:"通过 NAVER 会员升级到 Netflix {plan}，每月只需再加 {fee}，比原价 {price} 便宜 {saving}。",
@@ -264,9 +268,9 @@ const referralCopy = {
 }[locale] || null;
 
 const LABEL_TOKENS = {
-  en:[["광고형 스탠다드","Standard with ads"],["Premium 베이직","Premium Basic"],["Premium 개인","Premium Individual"],["Premium 학생","Premium Student"],["Premium 듀오 (2인)","Premium Duo (2 people)"],["와우 멤버십","WOW membership"],["배민클럽 · 월간","Baemin Club Monthly"],["배민클럽 · 기존 프로모션","Promo rate"],["멤버십 연간 월 환산","Annual ÷ 12"],["멤버십 월간","Monthly"],["Apple TV (단일 요금)","Apple TV (single plan)"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","annual ÷ 12"],["12개월 월 환산","12 months ÷ 12"],["스탠다드","Standard"],["프리미엄","Premium"],["베이직","Basic"],["월 결제","monthly"]],
-  ja:[["광고형 스탠다드","広告付きスタンダード"],["Premium 베이직","Premiumベーシック"],["Premium 개인","Premium個人"],["Premium 학생","Premium学生"],["Premium 듀오 (2인)","Premiumデュオ（2人）"],["와우 멤버십","WOWメンバーシップ"],["배민클럽 · 월간","Baemin Club 月額"],["배민클럽 · 기존 프로모션","プロモ価格"],["멤버십 연간 월 환산","年会費の月換算"],["멤버십 월간","月額"],["Apple TV (단일 요금)","Apple TV（単一料金）"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","年払いの月換算"],["12개월 월 환산","12か月の月換算"],["스탠다드","スタンダード"],["프리미엄","プレミアム"],["베이직","ベーシック"],["월 결제","月払い"]],
-  "zh-CN":[["광고형 스탠다드","含广告标准"],["Premium 베이직","Premium 基础"],["Premium 개인","Premium 个人"],["Premium 학생","Premium 学生"],["Premium 듀오 (2인)","Premium 双人（2人）"],["와우 멤버십","WOW 会员"],["배민클럽 · 월간","Baemin Club 月付"],["배민클럽 · 기존 프로모션","优惠价"],["멤버십 연간 월 환산","年费月均"],["멤버십 월간","月付"],["Apple TV (단일 요금)","Apple TV（单一价格）"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","年付月均"],["12개월 월 환산","12个月月均"],["스탠다드","标准"],["프리미엄","高级"],["베이직","基础"],["월 결제","月付"]]
+  en:[["웹/Android","web/Android"],["1인","1 seat"],["기본","base"],["무료 웹 채팅 · API는 종량제","Free web chat · API billed per use"],["달러 연 결제 월 환산","USD annual ÷ 12"],["달러 안내가","USD list price"],["Ultra (구 Max 20×)","Ultra (formerly Max 20×)"],["미국 App Store","US App Store"],["미국 웹","US web"],["한국 App Store","Korea App Store"],["번들 · 한국","Korea bundle"],["무료","Free"],["미국","US"],["광고형 스탠다드","Standard with ads"],["Premium 베이직","Premium Basic"],["Premium 개인","Premium Individual"],["Premium 학생","Premium Student"],["Premium 듀오 (2인)","Premium Duo (2 people)"],["와우 멤버십","WOW membership"],["배민클럽 · 월간","Baemin Club Monthly"],["배민클럽 · 기존 프로모션","Promo rate"],["멤버십 연간 월 환산","Annual ÷ 12"],["멤버십 월간","Monthly"],["Apple TV (단일 요금)","Apple TV (single plan)"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","annual ÷ 12"],["12개월 월 환산","12 months ÷ 12"],["스탠다드","Standard"],["프리미엄","Premium"],["베이직","Basic"],["월 결제","monthly"]],
+  ja:[["웹/Android","ウェブ/Android"],["1인","1人"],["기본","基本"],["무료 웹 채팅 · API는 종량제","無料ウェブチャット・APIは従量制"],["달러 연 결제 월 환산","ドル年払いの月換算"],["달러 안내가","ドル表示価格"],["Ultra (구 Max 20×)","Ultra（旧Max 20×）"],["미국 App Store","米国App Store"],["미국 웹","米国ウェブ"],["한국 App Store","韓国App Store"],["번들 · 한국","韓国バンドル"],["무료","無料"],["미국","米国"],["광고형 스탠다드","広告付きスタンダード"],["Premium 베이직","Premiumベーシック"],["Premium 개인","Premium個人"],["Premium 학생","Premium学生"],["Premium 듀오 (2인)","Premiumデュオ（2人）"],["와우 멤버십","WOWメンバーシップ"],["배민클럽 · 월간","Baemin Club 月額"],["배민클럽 · 기존 프로모션","プロモ価格"],["멤버십 연간 월 환산","年会費の月換算"],["멤버십 월간","月額"],["Apple TV (단일 요금)","Apple TV（単一料金）"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","年払いの月換算"],["12개월 월 환산","12か月の月換算"],["스탠다드","スタンダード"],["프리미엄","プレミアム"],["베이직","ベーシック"],["월 결제","月払い"]],
+  "zh-CN":[["웹/Android","网页/Android"],["1인","1人"],["기본","基础"],["무료 웹 채팅 · API는 종량제","免费网页版 · API 按量计费"],["달러 연 결제 월 환산","美元年付月均"],["달러 안내가","美元标价"],["Ultra (구 Max 20×)","Ultra（原 Max 20×）"],["미국 App Store","美国 App Store"],["미국 웹","美国网页"],["한국 App Store","韩国 App Store"],["번들 · 한국","韩国套餐"],["무료","免费"],["미국","美国"],["광고형 스탠다드","含广告标准"],["Premium 베이직","Premium 基础"],["Premium 개인","Premium 个人"],["Premium 학생","Premium 学生"],["Premium 듀오 (2인)","Premium 双人（2人）"],["와우 멤버십","WOW 会员"],["배민클럽 · 월간","Baemin Club 月付"],["배민클럽 · 기존 프로모션","优惠价"],["멤버십 연간 월 환산","年费月均"],["멤버십 월간","月付"],["Apple TV (단일 요금)","Apple TV（单一价格）"],["YouTube Music Premium","YouTube Music"],["연 결제 월 환산","年付月均"],["12개월 월 환산","12个月月均"],["스탠다드","标准"],["프리미엄","高级"],["베이직","基础"],["월 결제","月付"]]
 };
 function planLabel(label) {
   const tokens = LABEL_TOKENS[locale];
@@ -1586,7 +1590,7 @@ function showRate(cached = false) {
   const referenceCurrencies = localCurrency === "USD" ? ["JPY","CNY","KRW"] : [localCurrency];
   const formatter = new Intl.NumberFormat(locale,{maximumFractionDigits:4});
   const rate = referenceCurrencies.map(code => formatter.format(exchange.rates[code]) + " " + code).join(" / ");
-  get("rate").textContent = "1 USD ≈ " + rate + " · " + time + " · " + (cached ? "저장된 환율" : "일 1회 갱신");
+  get("rate").textContent = "1 USD ≈ " + rate + " · " + time + " · " + (cached ? S.rateCached : S.rateDaily);
   for (const plan of plans) {
     const picker = get("preset-" + plan.id);
     if (!picker) continue;
