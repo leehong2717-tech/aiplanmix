@@ -30,6 +30,7 @@ const STRINGS = {
     groups:{"대화·검색":"대화·검색","코딩·앱 제작":"코딩·앱 제작","이미지·영상·음성":"이미지·영상·음성","동영상 스트리밍":"동영상 스트리밍","멤버십·배송":"멤버십·배송","음악·프리미엄":"음악·프리미엄"},
     groupAll:"전체 보기", categoryPlain:{ai:"AI 서비스",ott:"OTT·멤버십"},
     rowsNote:"{group} {n}개 서비스 · {category} 전체 {total}개",
+    rowsNoteCategory:"{category} {total}개 서비스를 모두 표시하고 있어요",
     rowsNoteAll:"AI 서비스 {ai}개 · OTT·멤버십 {ott}개 · 모두 {total}개",
     bundleTitle:"번들·중복 절약",
     bundleTotal:"번들·중복을 정리하면 월 {amount} 아낄 수 있어요",
@@ -57,6 +58,7 @@ const STRINGS = {
     groups:{"대화·검색":"Chat & search","코딩·앱 제작":"Coding & apps","이미지·영상·음성":"Image · video · voice","동영상 스트리밍":"Video streaming","멤버십·배송":"Memberships","음악·프리미엄":"Music & premium"},
     groupAll:"Show all", categoryPlain:{ai:"AI services",ott:"OTT & membership"},
     rowsNote:"{group}: {n} services · {category} total {total}",
+    rowsNoteCategory:"Showing all {total} {category}",
     rowsNoteAll:"{ai} AI services · {ott} OTT & membership · {total} in total",
     bundleTitle:"Bundles & overlaps",
     bundleTotal:"Bundles and overlaps could save {amount} a month",
@@ -84,6 +86,7 @@ const STRINGS = {
     groups:{"대화·검색":"対話・検索","코딩·앱 제작":"コーディング・アプリ制作","이미지·영상·음성":"画像・動画・音声","동영상 스트리밍":"動画ストリーミング","멤버십·배송":"メンバーシップ","음악·프리미엄":"音楽・プレミアム"},
     groupAll:"すべて表示", categoryPlain:{ai:"AIサービス",ott:"OTT・メンバーシップ"},
     rowsNote:"{group} {n}件 · {category}全体 {total}件",
+    rowsNoteCategory:"{category} {total}件をすべて表示しています",
     rowsNoteAll:"AI {ai}件 · OTT・メンバーシップ {ott}件 · 合計 {total}件",
     bundleTitle:"まとめ・重複の見直し",
     bundleTotal:"まとめ・重複の見直しで月{amount}節約できます",
@@ -111,6 +114,7 @@ const STRINGS = {
     groups:{"대화·검색":"对话·搜索","코딩·앱 제작":"编程·应用制作","이미지·영상·음성":"图片·视频·语音","동영상 스트리밍":"视频流媒体","멤버십·배송":"会员·配送","음악·프리미엄":"音乐·高级"},
     groupAll:"显示全部", categoryPlain:{ai:"AI 服务",ott:"OTT·会员"},
     rowsNote:"{group} {n} 项 · {category}共 {total} 项",
+    rowsNoteCategory:"正在显示全部 {total} 项{category}",
     rowsNoteAll:"AI {ai} 项 · OTT·会员 {ott} 项 · 共 {total} 项",
     bundleTitle:"合并订阅与去重",
     bundleTotal:"合并订阅并去重后每月可省 {amount}",
@@ -673,10 +677,12 @@ function render() {
     for (const plan of plans) {
       if (plan.category === currentCategory && ids.includes(plan.id)) nodes.push(planRow(plan));
     }
-    note = fillTemplate(S.rowsNote, {
-      group: groupLabel(currentGroup), n: String(ids.length),
-      category: S.categoryPlain[currentCategory], total: String(countOf(currentCategory))
-    });
+    note = currentGroup === GROUP_ALL
+      ? fillTemplate(S.rowsNoteCategory, {category: S.categoryPlain[currentCategory], total: String(countOf(currentCategory))})
+      : fillTemplate(S.rowsNote, {
+          group: groupLabel(currentGroup), n: String(ids.length),
+          category: S.categoryPlain[currentCategory], total: String(countOf(currentCategory))
+        });
   }
   nodes.push(element("p", "rows-note", note));
   get("rows").replaceChildren(...nodes);
