@@ -1583,7 +1583,12 @@ function applyPresetPlans(picks) {
   }
 }
 const comparison = comparisonPresets.get(new URLSearchParams(location.search).get("compare"));
-if (comparison) applyPresetPlans(comparison);
+if (comparison) {
+  applyPresetPlans(comparison);
+  /* 선택한 서비스가 다른 탭에 있으면 그 탭으로 이동해 결과가 바로 보이게 한다 */
+  const firstPlan = plans.find(item => item.id === comparison[0][0]);
+  if (firstPlan && firstPlan.category && firstPlan.category !== currentCategory) selectCategory(firstPlan.category);
+}
 render();
 
 function showRate(cached = false) {
