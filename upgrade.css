@@ -392,3 +392,16 @@ button:disabled{opacity:.55;cursor:default}
 .ad-slot{display:block;width:100%;max-width:970px;margin:0 auto;overflow:hidden;border-radius:14px}
 .ad-slot[data-ad-status="unfilled"]{display:none!important}  /* 미게재 슬롯은 공간도 남기지 않는다(인라인 height 무시) */
 @media (max-width:700px){.ad-slot-wrap:has(>.ad-slot[data-ad-status="filled"]){margin:18px 0 14px}}
+/* 가이드 본문 목록·FAQ (2026-12-04 추가) */
+.guide-block ul,.guide-block ol{margin:0 0 16px;padding-inline-start:22px;color:var(--muted);font-size:15.5px;line-height:1.8}
+.guide-block li{margin:0 0 6px}
+.guide-block li:last-child{margin-bottom:0}
+.guide-block h3{font-size:16px;letter-spacing:-.02em;font-weight:850;color:var(--text);margin:18px 0 8px}
+.faq-block details{border:1px solid var(--line);border-radius:14px;background:var(--card-2);padding:0 16px;margin-bottom:10px}
+.faq-block details[open]{border-color:var(--pill-border)}
+.faq-block summary{cursor:pointer;font-weight:800;font-size:15px;color:var(--text);padding:14px 0;list-style:none;display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.faq-block summary::-webkit-details-marker{display:none}
+.faq-block summary:after{content:"+";margin-left:auto;color:var(--muted);font-weight:900}
+.faq-block details[open] summary:after{content:"−"}
+.faq-block .faq-a{padding:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.8}
+.faq-block .faq-a p{margin:0;font-size:14.5px}

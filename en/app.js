@@ -1570,7 +1570,10 @@ renderGroupTabs();
 renderPresets();
 const comparisonPresets = new Map([
   ["chatgpt-claude",[["chatgpt",2],["claude",1]]],
-  ["chatgpt-vs-gemini",[["chatgpt",2],["gemini",2]]]
+  ["chatgpt-vs-gemini",[["chatgpt",2],["gemini",2]]],
+  ["chatgpt-claude-gemini",[["chatgpt",2],["claude",1],["gemini",2]]],
+  ["netflix-tving-disney-coupangplay",[["netflix",1],["tving",2],["disney",1],["coupang",0]]],
+  ["baemin-club-vs-coupang-wow",[["baemin",0],["coupang",0]]]
 ]);
 function applyPresetPlans(picks) {
   for (const [id,preset] of picks) {
