@@ -1586,8 +1586,8 @@ const comparison = comparisonPresets.get(new URLSearchParams(location.search).ge
 if (comparison) {
   applyPresetPlans(comparison);
   /* 선택한 서비스가 다른 탭에 있으면 그 탭으로 이동해 결과가 바로 보이게 한다 */
-  const firstPlan = plans.find(item => item.id === comparison[0][0]);
-  if (firstPlan && firstPlan.category && firstPlan.category !== currentCategory) selectCategory(firstPlan.category);
+  /* 비교에 담긴 서비스가 여러 탭·그룹에 흩어져 있어도 한 화면에서 보이도록 전체 탭으로 이동한다 */
+  if (currentCategory !== "all") selectCategory("all");
 }
 render();
 
