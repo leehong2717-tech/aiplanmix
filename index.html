@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/site.css?v=20261203c">
 
 <script defer src="./prices.js?v=20261203f"></script>
-<link rel="stylesheet" href="./upgrade.css?v=20261203c">
+<link rel="stylesheet" href="./upgrade.css?v=20261206a">
 <script defer src="./logos.js?v=20261203c"></script>
 <script defer src="./app.js?v=20261203c"></script>
 <script defer src="./advisor-i18n.js?v=20261203c"></script>
@@ -47,6 +47,14 @@
 <meta name="twitter:image" content="https://aiplanmix.app/og-ko.png">
 <meta name="twitter:image:alt" content="플랜믹스 | AI·OTT 구독료 계산기">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "플랜믹스 AI·OTT 구독료 계산기", "url": "https://aiplanmix.app/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "isAccessibleForFree": true, "description": "ChatGPT, Gemini, Claude 등 AI 서비스와 넷플릭스·티빙·유튜브 프리미엄까지 매달 내는 구독료를 한곳에서 계산하고, 번들·중복 결제를 줄인 절약액을 확인하세요.", "publisher": {"@type": "Organization", "name": "PlanMix", "url": "https://aiplanmix.app/"}}, {"@type": "WebSite", "name": "PlanMix", "url": "https://aiplanmix.app/", "inLanguage": ["ko", "en", "ja", "zh-CN"]}, {"@type": "Organization", "name": "PlanMix", "url": "https://aiplanmix.app/", "logo": "https://aiplanmix.app/icon-512.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"계산 결과가 실제 카드 청구액과 똑같나요?","acceptedAnswer":{"@type":"Answer","text":"같지 않을 수 있습니다. 각 서비스의 공식 요금과 조회 시점 환율로 계산하며, 부가세·앱스토어 수수료·해외 결제 수수료·프로모션에 따라 실제 청구액이 달라집니다. 최종 금액은 각 서비스 결제 화면에서 확인해 주세요."}},
+{"@type":"Question","name":"입력한 금액이 서버에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 계산기에 넣은 금액은 브라우저 안에서만 계산에 쓰이고 서버로 전송되지 않습니다. 화면 테마 설정만 브라우저에 남습니다."}},
+{"@type":"Question","name":"무료인가요? 어떻게 운영하나요?","acceptedAnswer":{"@type":"Answer","text":"무료이며 회원가입이 없습니다. 운영비는 구글 애드센스 광고와 일부 제휴 링크 수수료로 충당하며, 제휴 링크로 가입해도 이용자가 내는 금액은 달라지지 않습니다."}},
+{"@type":"Question","name":"어떤 서비스를 다루나요?","acceptedAnswer":{"@type":"Answer","text":"AI 서비스 23종과 OTT·멤버십 11종을 2026년 12월 기준으로 담았습니다."}},
+{"@type":"Question","name":"중복 구독은 어떻게 알 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"같은 구독에 포함된 서비스를 함께 고르면 합계에서 빼도록 안내하고, 배달 혜택이 겹치는 조합은 절약액을 계산해 보여 줍니다."}},
+{"@type":"Question","name":"요금이 바뀌면 언제 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"각 서비스의 공식 요금 페이지를 확인해 반영하며, 비교 가이드에 요금 확인일을 표시합니다. 바뀐 요금은 이메일로 알려 주시면 확인 후 바로 고칩니다."}}
+]}</script>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#calculator"><span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" focusable="false"><defs><linearGradient id="pmBrand" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0F172A"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#pmBrand)"/><rect x="14" y="14" width="16" height="16" rx="5" fill="#FFFFFF"/><rect x="14" y="34" width="16" height="16" rx="5" fill="#60A5FA"/><rect x="34" y="34" width="16" height="16" rx="5" fill="#FFFFFF"/><rect x="37" y="11" width="16" height="16" rx="5" transform="rotate(12 37 11)" fill="#38BDF8"/></svg></span>플랜믹스</a><div class="nav-tabs"><a id="calculatorTab" class="page-tab" href="#calculator" aria-current="page">구독료 계산기</a><a id="advisorTab" class="page-tab" href="#advisor">요금제 추천</a><a id="guideTab" class="page-tab" href="#guides">비교 가이드</a></div><div class="header-tools"><div class="language-switch lang-menu" id="langMenu"><button class="lang-toggle" id="langToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" aria-label="언어 선택"><img class="lang-flag" src="/flags/kr.svg" alt=""><span class="lang-code">KO</span><span class="lang-caret" aria-hidden="true">▾</span></button><ul class="lang-list" id="langList" role="menu" aria-label="언어 선택" hidden><li role="none"><a role="menuitem" href="/" lang="ko" hreflang="ko" aria-label="한국어" aria-current="true"><img class="lang-flag" src="/flags/kr.svg" alt=""><span class="lang-name">한국어</span><em aria-hidden="true">KO</em></a></li><li role="none"><a role="menuitem" href="/en/" lang="en" hreflang="en" aria-label="English"><img class="lang-flag" src="/flags/us.svg" alt=""><span class="lang-name">English</span><em aria-hidden="true">EN</em></a></li><li role="none"><a role="menuitem" href="/ja/" lang="ja" hreflang="ja" aria-label="日本語"><img class="lang-flag" src="/flags/jp.svg" alt=""><span class="lang-name">日本語</span><em aria-hidden="true">JP</em></a></li><li role="none"><a role="menuitem" href="/zh-cn/" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文"><img class="lang-flag" src="/flags/cn.svg" alt=""><span class="lang-name">简体中文</span><em aria-hidden="true">CN</em></a></li></ul></div><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="다크 모드로 전환" data-label-dark="다크 모드로 전환" data-label-light="라이트 모드로 전환"><span aria-hidden="true">🌙</span></button></div></nav></header>
@@ -77,7 +85,31 @@
 <div class="guide-list-head"><p class="eyebrow">비교 가이드</p><h2 id="guideHeading">AI 요금제 비교 가이드</h2><p>실제 청구액이 헷갈릴 때, 두 요금제를 나란히 놓고 확인해 보세요.</p></div>
 <div class="guides"><a class="panel guide-card" href="/guides/chatgpt-claude/"><span class="guide-card-kicker">ChatGPT · Claude</span><h3>ChatGPT Plus와 Claude Pro를 같이 쓰면 월 얼마?</h3><p>두 플랜의 월간·연간 비용과 연 결제 절약액을 확인해요.</p><span class="guide-card-arrow" aria-hidden="true">자세히 보기 →</span></a><a class="panel guide-card" href="/guides/chatgpt-vs-gemini/"><span class="guide-card-kicker">ChatGPT · Gemini</span><h3>ChatGPT Plus vs Gemini, 한 달에 얼마일까?</h3><p>달러·원화 결제 비용과 각 플랜의 주요 혜택을 비교해요.</p><span class="guide-card-arrow" aria-hidden="true">자세히 보기 →</span></a><a class="panel guide-card" href="/guides/chatgpt-claude-gemini/"><span class="guide-card-kicker">AI 요금제 · 3사</span><h3>챗GPT 클로드 제미나이 유료 요금제 비교 2026, 월 구독료 한눈에</h3><p>ChatGPT, Claude, Gemini의 2026년 개인용 유료 요금제를 단계별로 나누고 월 구독료와 12개월 총비용을 원화로 비교해 드려요.</p><span class="guide-card-arrow" aria-hidden="true">자세히 보기 →</span></a><a class="panel guide-card" href="/guides/netflix-tving-disney-coupangplay/"><span class="guide-card-kicker">OTT · 4사</span><h3>넷플릭스 티빙 쿠팡플레이 디즈니+ 요금 비교 2026 총정리</h3><p>넷플릭스·티빙·쿠팡플레이·디즈니+ 네 곳을 모두 볼 때와 두 곳만 고를 때의 월 비용을 실제 요금으로 비교해 드려요.</p><span class="guide-card-arrow" aria-hidden="true">자세히 보기 →</span></a><a class="panel guide-card" href="/guides/baemin-club-vs-coupang-wow/"><span class="guide-card-kicker">배달 멤버십</span><h3>배민클럽 vs 쿠팡 와우 중복 혜택·배달비 절약 총정리 2026</h3><p>배민클럽 월 3,990원과 쿠팡 와우 월 7,890원을 함께 쓸 때 겹치는 배달 무료 혜택을 짚고, 한쪽으로 몰았을 때 아끼는 금액을 계산해 드려요.</p><span class="guide-card-arrow" aria-hidden="true">자세히 보기 →</span></a></div>
 </section>
+
+<section class="section" id="about-planmix" aria-labelledby="aboutHeading">
+<div class="guide-list-head"><p class="eyebrow">플랜믹스 안내</p><h2 id="aboutHeading">구독료, 한 번에 정리해 보세요</h2><p>AI 서비스와 OTT·멤버십을 몇 개씩 구독하다 보면 매달 나가는 돈이 한눈에 안 들어옵니다. 플랜믹스는 지금 쓰는 조합의 실제 결제액을 모아 보여 주고, 겹치는 구독과 바꿀 만한 조합을 짚어 줍니다.</p></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+<div class="panel"><h3 style="margin:0 0 8px;font-size:16px">1. 쓰는 서비스만 고르기</h3><p class="quiet" style="margin:0;line-height:1.75">AI 서비스인지 OTT·멤버십인지 탭을 고르고, 실제 쓰는 요금제를 선택합니다. 카드 명세서에 찍힌 금액을 직접 넣어도 됩니다.</p></div>
+<div class="panel"><h3 style="margin:0 0 8px;font-size:16px">2. 월·연간 합계 확인</h3><p class="quiet" style="margin:0;line-height:1.75">원화와 달러를 함께 보여 주고, 1년치 금액과 포함된 구독 개수를 계산합니다. 겹치는 혜택이 있으면 경고가 뜹니다.</p></div>
+<div class="panel"><h3 style="margin:0 0 8px;font-size:16px">3. 줄일 조합 찾기</h3><p class="quiet" style="margin:0;line-height:1.75">요금제 추천에서 용도·예산을 답하면 대안 조합을 제안합니다. 결과는 영수증 카드로 저장해 둘 수 있습니다.</p></div>
+</div>
+<div class="panel article" style="margin-top:12px">
+<h3 style="margin:0 0 4px;font-size:17px">자주 묻는 질문</h3>
+<details><summary>계산 결과가 실제 카드 청구액과 똑같나요?</summary><p>같지 않을 수 있습니다. 사이트는 각 서비스의 공식 요금을 기준으로 계산하고, 환율은 조회 시점 값을 씁니다. 부가세, 앱스토어 수수료, 해외 결제 수수료, 프로모션 할인에 따라 실제 청구액이 달라지므로 최종 금액은 각 서비스 결제 화면에서 확인해 주세요.</p></details>
+<details><summary>입력한 금액이 서버에 저장되나요?</summary><p>아니요. 계산기에 넣은 금액은 브라우저 안에서만 계산에 쓰이고 서버로 전송되지 않습니다. 페이지를 닫으면 사라집니다. 화면 테마 설정만 브라우저에 남습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+<details><summary>무료인가요? 어떻게 운영하나요?</summary><p>무료이고 회원가입도 없습니다. 운영비는 구글 애드센스 광고와 일부 제휴 링크 수수료로 충당합니다. 제휴 링크를 통해 가입해도 이용자가 내는 금액은 달라지지 않습니다. 자세한 내용은 <a href="/about/">사이트 소개</a>에 있습니다.</p></details>
+<details><summary>어떤 서비스를 다루나요?</summary><p>AI 서비스 23종(ChatGPT, Gemini, Claude, Perplexity, Cursor, Midjourney, ElevenLabs, Flick 등)과 OTT·멤버십 11종(넷플릭스, 디즈니+, 티빙, 웨이브, 왓챠, 애플 TV+, 쿠팡 와우, 배민클럽, 네이버플러스, 유튜브 프리미엄, 스포티파이)을 2026년 12월 기준으로 담았습니다.</p></details>
+<details><summary>중복 구독은 어떻게 알 수 있나요?</summary><p>Gemini와 NotebookLM처럼 같은 구독에 포함된 서비스를 함께 고르면 합계에서 빼도록 안내하고, 쿠팡 와우와 배민클럽처럼 배달 혜택이 겹치는 조합은 절약액을 계산해 보여 줍니다.</p></details>
+<details><summary>요금이 바뀌면 언제 반영되나요?</summary><p>각 서비스의 공식 요금 페이지를 확인해 반영하며, 비교 가이드에는 요금 확인일을 표시합니다. 바뀐 요금을 발견하시면 <a href="mailto:help@aiplanmix.app">help@aiplanmix.app</a>으로 알려 주세요. 확인 후 바로 고칩니다.</p></details>
+</div>
+</section>
 </main>
-<footer class="wrap"><strong>플랜믹스</strong><span>입력한 구독료는 현재 페이지에서만 계산에 사용됩니다.</span></footer>
+<footer class="wrap site-footer">
+<div class="foot-top">
+<div class="foot-brand"><strong>플랜믹스 · PlanMix</strong><p>AI 서비스와 OTT·멤버십 구독료를 한곳에서 계산하는 무료 도구입니다. 입력한 금액은 서버로 전송되지 않고 브라우저에서만 계산에 쓰입니다.</p></div>
+<nav class="foot-links" aria-label="사이트 정보"><a href="/about/">사이트 소개</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><a href="/#guides">비교 가이드</a><a href="mailto:help@aiplanmix.app">문의</a></nav>
+</div>
+<p class="foot-meta">© 2026 플랜믹스(PlanMix) · 요금은 각 서비스의 공식 안내를 기준으로 하며 실제 청구액과 다를 수 있습니다. 본 사이트는 금융·법률 자문을 제공하지 않습니다. · 문의 <a href="mailto:help@aiplanmix.app">help@aiplanmix.app</a></p>
+</footer>
 <dialog id="receiptConfirm" class="exclude-dialog receipt-confirm" aria-labelledby="receiptConfirmTitle" aria-describedby="receiptConfirmBody"><h2 id="receiptConfirmTitle">놓친 구독은 없나요?</h2><p id="receiptConfirmBody"></p><form method="dialog" class="advisor-controls"><button class="btn" value="cancel" autofocus>더 확인하기</button><button class="btn exclude-confirm" value="print">영수증 출력하기</button></form></dialog>
 </body></html>
