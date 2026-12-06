@@ -1,27 +1,267 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aiplanmix.app/</loc></url>
-  <url><loc>https://aiplanmix.app/en/</loc></url>
-  <url><loc>https://aiplanmix.app/ja/</loc></url>
-  <url><loc>https://aiplanmix.app/zh-cn/</loc></url>
-  <url><loc>https://aiplanmix.app/guides/chatgpt-claude/</loc></url>
-  <url><loc>https://aiplanmix.app/en/guides/chatgpt-claude/</loc></url>
-  <url><loc>https://aiplanmix.app/ja/guides/chatgpt-claude/</loc></url>
-  <url><loc>https://aiplanmix.app/zh-cn/guides/chatgpt-claude/</loc></url>
-  <url><loc>https://aiplanmix.app/guides/chatgpt-vs-gemini/</loc></url>
-  <url><loc>https://aiplanmix.app/en/guides/chatgpt-vs-gemini/</loc></url>
-  <url><loc>https://aiplanmix.app/ja/guides/chatgpt-vs-gemini/</loc></url>
-  <url><loc>https://aiplanmix.app/zh-cn/guides/chatgpt-vs-gemini/</loc></url>
-  <url><loc>https://aiplanmix.app/guides/chatgpt-claude-gemini/</loc></url>
-  <url><loc>https://aiplanmix.app/en/guides/chatgpt-claude-gemini/</loc></url>
-  <url><loc>https://aiplanmix.app/ja/guides/chatgpt-claude-gemini/</loc></url>
-  <url><loc>https://aiplanmix.app/zh-cn/guides/chatgpt-claude-gemini/</loc></url>
-  <url><loc>https://aiplanmix.app/guides/netflix-tving-disney-coupangplay/</loc></url>
-  <url><loc>https://aiplanmix.app/en/guides/netflix-tving-disney-coupangplay/</loc></url>
-  <url><loc>https://aiplanmix.app/ja/guides/netflix-tving-disney-coupangplay/</loc></url>
-  <url><loc>https://aiplanmix.app/zh-cn/guides/netflix-tving-disney-coupangplay/</loc></url>
-  <url><loc>https://aiplanmix.app/guides/baemin-club-vs-coupang-wow/</loc></url>
-  <url><loc>https://aiplanmix.app/en/guides/baemin-club-vs-coupang-wow/</loc></url>
-  <url><loc>https://aiplanmix.app/ja/guides/baemin-club-vs-coupang-wow/</loc></url>
-  <url><loc>https://aiplanmix.app/zh-cn/guides/baemin-club-vs-coupang-wow/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://aiplanmix.app/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/zh-cn/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/baemin-club-vs-coupang-wow/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/baemin-club-vs-coupang-wow/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/en/guides/baemin-club-vs-coupang-wow/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/baemin-club-vs-coupang-wow/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/ja/guides/baemin-club-vs-coupang-wow/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/baemin-club-vs-coupang-wow/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/zh-cn/guides/baemin-club-vs-coupang-wow/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/baemin-club-vs-coupang-wow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/baemin-club-vs-coupang-wow/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/chatgpt-claude/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-claude/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/en/guides/chatgpt-claude/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-claude/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/ja/guides/chatgpt-claude/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-claude/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/zh-cn/guides/chatgpt-claude/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-claude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-claude/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/chatgpt-claude-gemini/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-claude-gemini/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/en/guides/chatgpt-claude-gemini/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-claude-gemini/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/ja/guides/chatgpt-claude-gemini/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-claude-gemini/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/zh-cn/guides/chatgpt-claude-gemini/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-claude-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-claude-gemini/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/chatgpt-vs-gemini/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-vs-gemini/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/en/guides/chatgpt-vs-gemini/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-vs-gemini/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/ja/guides/chatgpt-vs-gemini/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-vs-gemini/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/zh-cn/guides/chatgpt-vs-gemini/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-vs-gemini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-vs-gemini/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/netflix-tving-disney-coupangplay/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/netflix-tving-disney-coupangplay/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/en/guides/netflix-tving-disney-coupangplay/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/netflix-tving-disney-coupangplay/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/ja/guides/netflix-tving-disney-coupangplay/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/netflix-tving-disney-coupangplay/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/zh-cn/guides/netflix-tving-disney-coupangplay/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiplanmix.app/en/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/netflix-tving-disney-coupangplay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/netflix-tving-disney-coupangplay/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
