@@ -7,7 +7,7 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -95,7 +95,7 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-claude/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-claude/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-claude/"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -183,7 +183,7 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://aiplanmix.app/ja/guides/chatgpt-vs-gemini/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aiplanmix.app/zh-cn/guides/chatgpt-vs-gemini/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-vs-gemini/"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -281,5 +281,93 @@
     <lastmod>2026-12-06</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/chatgpt-go-vs-plus/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/chatgpt-go-vs-plus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/chatgpt-go-vs-plus/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/cursor-vs-github-copilot/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/cursor-vs-github-copilot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/cursor-vs-github-copilot/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/google-ai-korea-vs-us-price/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/google-ai-korea-vs-us-price/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/google-ai-korea-vs-us-price/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/midjourney-vs-adobe-firefly/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/midjourney-vs-adobe-firefly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/midjourney-vs-adobe-firefly/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/ai-video-generator-pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/ai-video-generator-pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/ai-video-generator-pricing/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/creator-ai-subscription-stack/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/creator-ai-subscription-stack/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/creator-ai-subscription-stack/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/youtube-premium-ios-vs-android/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/youtube-premium-ios-vs-android/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/youtube-premium-ios-vs-android/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/spotify-vs-youtube-music/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/spotify-vs-youtube-music/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/spotify-vs-youtube-music/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/ott-annual-vs-monthly/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/ott-annual-vs-monthly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/ott-annual-vs-monthly/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/app-store-vs-web-subscription-price/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/app-store-vs-web-subscription-price/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/app-store-vs-web-subscription-price/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aiplanmix.app/guides/how-to-find-hidden-subscriptions/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aiplanmix.app/guides/how-to-find-hidden-subscriptions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiplanmix.app/guides/how-to-find-hidden-subscriptions/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
